@@ -42,6 +42,11 @@ function detail(item,all,back){
     const quote=make('blockquote',preview);quote.dir='auto';
     main.append(make('div','Preview','eyebrow'),quote);
   }
+  if(item.tools.length){
+    const tools=make('ul');
+    for(const tool of item.tools)tools.append(make('li',tool.title+(tool.role==='script'?' · Script window':'')));
+    main.append(make('h3','Included in this course'),tools);
+  }
   const related=all.filter(({meta})=>belongs(m,meta)||belongs(meta,m));
   if(related.length){
     main.append(make('h3',m.kind==='translation'?'Original text':'Translations'));
@@ -78,9 +83,12 @@ function detail(item,all,back){
 }
 
 async function library(){
-  const response=await fetch('/api/catalog');
+  const [response,included]=await Promise.all([
+    fetch('/api/catalog'),fetch('/components.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+  ]);
   if(!response.ok)throw Error('Unavailable');
   const {catalog:{resources:all}}=await response.json();
+  for(const item of all)item.tools=included[item.sha256]||[];
   const originals=all.filter(({meta:m})=>m.kind!=='translation');
   const study=$('#study'),language=$('#output'),find=$('#search'),list=$('#shelf');
   const params=new URLSearchParams(full?location.search:'');
@@ -89,8 +97,9 @@ async function library(){
   const books=originals.filter(r=>r.meta.kind==='book');
   const translations=all.filter(r=>r.meta.kind==='translation');
   const children=new Map(books.map(b=>[b.meta.id,translations.filter(t=>belongs(b.meta,t.meta))]));
+  const category=(r,kind)=>r.meta.kind===kind||(kind==='script'&&r.tools.some(t=>t.role==='script'));
   for(const tab of tabs){
-    const count=originals.filter(r=>r.meta.kind===tab.dataset.kind).length;
+    const count=originals.filter(r=>category(r,tab.dataset.kind)).length;
     tab.hidden=!count;
     if(full)tab.append(make('small',' '+count));
   }
@@ -121,11 +130,12 @@ async function library(){
     const matches=text=>query.every(term=>normalize(text).includes(term));
     const inLanguage=m=>!language.value||output(m)===language.value;
     const selected=[];
-    for(const {meta:m} of originals){
-      if(m.kind!==kind||study.value&&subject(m)!==study.value)continue;
-      const title=fields(m);
+    for(const item of originals){
+      const {meta:m,tools}=item;
+      if(!category(item,kind)||study.value&&subject(m)!==study.value)continue;
+      const title=fields(m)+' '+tools.map(t=>t.role+' '+t.title).join(' ');
       const linked=(children.get(m.id)||[]).filter(t=>inLanguage(t.meta)&&matches(title+' '+fields(t.meta)));
-      if(linked.length||inLanguage(m)&&matches(title))selected.push([m,linked]);
+      if(linked.length||inLanguage(m)&&matches(title))selected.push([m,linked,tools]);
     }
     for(const tab of tabs)tab.setAttribute('aria-pressed',tab.dataset.kind===kind);
     const current=url();
@@ -138,10 +148,11 @@ async function library(){
     }
     const destination=id=>current+(current.includes('?')?'&':'?')+'edition='+encodeURIComponent(id);
     list.replaceChildren();
-    for(const [m,linked] of full?selected:selected.slice(0,5)){
+    for(const [m,linked,tools] of full?selected:selected.slice(0,5)){
       const row=make('article',null,'resource');
       const title=make('div');
       title.append(link(m.title,destination(m.id)),make('small',m.author));
+      if(tools.length)title.append(make('small',tools.some(t=>t.role==='script')?'Course with script window':'Structured course','tools-included'));
       row.append(title,make('span',m.language),make('small',m.license));
       for(const {meta:t} of linked){
         row.append(link([t.language,t.title,t.translator].filter(Boolean).join(' · '),destination(t.id),'trans'));

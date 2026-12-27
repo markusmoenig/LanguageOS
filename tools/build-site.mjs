@@ -52,11 +52,12 @@ async function build() {
   await mkdir('target/site',{recursive:true});
   for(const name of ['contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);
-  for(const name of ['white-watchword','parallel','notebook-clippings','widget-references','widget-notebook','widget-sticky','widget-parallel'])
+  for(const name of ['white-watchword','parallel','notebook-clippings','widget-references','widget-notebook','widget-script','widget-sticky','widget-parallel'])
     await copyFile('documentation/'+name+'.png','target/site/'+name+'.png');
   const {build:bundle}=await import('../backend/node_modules/esbuild/lib/main.js');
   await bundle({entryPoints:['backend/contribute.js'],bundle:true,format:'esm',platform:'browser',
     minify:true,outfile:'target/site/contribute.js'});
+  await writeFile('target/site/components.json',JSON.stringify(await components()));
   await writeFile('target/site/samples.json',JSON.stringify(await samples()));
   const controls=html.split('<!-- catalog -->')[1]?.split('<!-- /catalog -->')[0];
   if(!controls)throw Error('Missing Library controls');
@@ -90,4 +91,21 @@ async function samples(){
     selection('Xenophon','Anabasis','Book I · 1.1–3','xen','1.1.',3,['anabasisEN']),
     selection('John','Greek New Testament','John 1:1–5','nestle','4.1.',5,['berean','luther'])
   ]);
+}
+
+// The live catalog only uses these labels for an exact match to a reviewed package.
+async function components(){
+  const {unzipSync}=await import('../backend/node_modules/fflate/esm/index.mjs');
+  const {createHash}=await import('node:crypto');
+  const {catalog}=JSON.parse(await readFile('data/catalog/catalog.json','utf8'));
+  const included={};
+  for(const {meta,sha256} of catalog.resources){
+    if(meta.kind!=='book')continue;
+    if(!/^[a-f0-9]{64}$/.test(sha256))throw Error('Invalid catalog digest');
+    const zip=await readFile('data/catalog/packages/'+sha256+'.losbook.zip');
+    if(createHash('sha256').update(zip).digest('hex')!==sha256)throw Error('Mismatched archive '+meta.id);
+    const publication=unzipSync(zip,{filter:f=>f.name==='publication.json'})['publication.json'];
+    if(publication)included[sha256]=JSON.parse(new TextDecoder().decode(publication)).resources.map(({role,title})=>({role,title}));
+  }
+  return included;
 }

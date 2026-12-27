@@ -546,6 +546,7 @@ mod tests {
                         Ok(())
                     };
                     match view {
+                        "white" => capture("script", 2258, 88, 942, 1846)?,
                         "readings" => capture("notebook", 1378, 108, 1340, 1470)?,
                         "clippings" => {
                             capture("sticky", 1924, 748, 954, 1014)?;

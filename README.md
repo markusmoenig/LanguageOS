@@ -56,7 +56,7 @@ The first collections are **Latin and Ancient Greek**, from introductory courses
 
 A good textbook already contains much of what you need. Its vocabulary is at the back, its notes are at the foot of the page and the table you need today might be six lessons behind you.
 
-Open **The First Greek Book** by John Williams White in Study mode. The alphabet can stay in sight while you learn the script. White’s vocabulary and grammar sit beside the passage, and your Notebook is open for writing.
+Open **The First Greek Book** by John Williams White in Study mode. A [script window](documentation/widget-script.png) keeps the alphabet, letter names and sounds in sight while you read. White’s vocabulary and grammar sit beside the passage, and your Notebook is open for writing.
 
 [![White’s Greek text with the alphabet, dictionary, grammar and a linked quotation in the Notebook](documentation/white-watchword.png)](documentation/white-watchword.png)
 

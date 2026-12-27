@@ -32,6 +32,12 @@ try{
     for(const href of await p.locator('#shelf a').evaluateAll(links=>links.map(a=>a.href)))ids.add(new URL(href).searchParams.get('edition'));
   }
   assert.deepEqual(ids,new Set(library.map(r=>r.meta.id)));
+  await p.click('[data-kind=script]');
+  await p.locator('.resource a').filter({hasText:'First Greek Book'}).click();
+  await p.waitForSelector('#edition ul');
+  assert.match(await p.innerText('#edition ul'),/Alphabet · Script window/);
+  await p.click('#edition .back');
+  await p.waitForSelector('.resource');
   await p.click('[data-kind=book]');
   await p.fill('#search','Caesar');
   await p.selectOption('#study','Latin');

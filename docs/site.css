@@ -86,7 +86,7 @@ footer{padding:2.3rem 0}footer .brand{font-size:1.5rem}
 #features h3,#downloads h3{margin-top:1.35rem}
 .reading-feature,.features,.edition-layout{display:grid;gap:clamp(1.35rem,3vw,3rem)}
 .reading-feature{grid-template-columns:1fr 1.7fr;align-items:center}
-.features{grid-template-columns:.65fr 1.09fr 1.12fr;margin:3rem 0 2rem}
+.features{grid-template-columns:.6fr .56fr 1fr 1.03fr;margin:3rem 0 2rem}
 .features article,.edition-layout>*{min-width:0}
 #features blockquote{font:1.07rem/1.5 var(--serif);margin:1.2rem 0 0;color:var(--rust);padding-left:1rem;border-left:2px solid #c58969}
 .zoom{display:block;cursor:zoom-in;width:100%;overflow:hidden;border-radius:7px;box-shadow:0 4px 12px #41200a18}
@@ -118,15 +118,14 @@ nav [aria-current]{color:var(--rust);text-decoration:underline}
 .related{display:block;padding:.72rem 0;border-bottom:1px solid var(--rule)}
 @media(max-width:940px){
   .reading-feature{grid-template-columns:1fr}
-  .features{gap:1.2rem;grid-template-columns:.7fr 1fr 1fr}
+  .features{gap:2rem;grid-template-columns:repeat(2,minmax(0,1fr))}.features .zoom{width:fit-content;margin:auto}.features .zoom img{max-height:24rem;width:auto;max-width:100%}
   .features p{font-size:.93rem}
   #features p{max-width:100%}
 }
 @media(max-width:700px){
   .features,.edition-layout{grid-template-columns:1fr}
   .features{gap:2.3rem;margin-top:2.3rem}
-  .features .zoom{width:fit-content;margin:auto}
-  .features .zoom img{max-height:22rem;width:auto;max-width:100%}
+  .features .zoom img{max-height:24rem}
   .features p{font-size:1rem}
   #edition aside{padding:.8rem 0 0;border-left:0;border-top:1px solid var(--rule)}
   #edition blockquote{font-size:1.19rem;padding:1rem}
@@ -136,3 +135,7 @@ nav [aria-current]{color:var(--rust);text-decoration:underline}
   nav .brand{flex-basis:48%}
   nav a.outline{font-size:.76rem}
 }
+
+.resource .tools-included{color:var(--rust);font-size:.79rem;margin-top:.42rem}
+#edition ul{margin:.85rem 0 1.5rem;line-height:1.85;color:var(--muted);padding-left:1.3rem}
+@media(min-width:941px){.features{gap:clamp(1rem,2vw,2rem)}.features h3{font-size:clamp(1.14rem,1.65vw,1.4rem)}}
