@@ -1,6 +1,6 @@
 # LanguageOS architecture
 
-**Decision** — Use Neon Postgres and Neon Auth for the managed Library, Cloudflare Workers for the API, and Cloudflare R2 for package storage and catalog delivery. The website and review console use Workers Static Assets. GitHub Actions is planned for desktop releases.
+**Decision** — Use Neon Postgres and Neon Auth for the managed Library, Cloudflare Workers for the API, and Cloudflare R2 for package storage and catalog delivery. The website and review console use Workers Static Assets. GitHub Actions runs [checks and on-demand desktop builds](deployment.md#github-actions). Signed desktop releases and updates are planned.
 
 **Status** — The Desk uses a [signed catalog](book-packages.md#building-a-catalog), compressed resources, local search, manual updates and recovery. The [deployed Worker](deployment.md) publishes approved snapshots from Neon in Singapore and serves the catalog and books from private R2 storage. Readers need no account. The [contributor portal](contributing.md) uses verified Neon Auth accounts, private uploads and editorial review. The diagram below shows the longer-term design, including direct R2 delivery and automated desktop releases.
 

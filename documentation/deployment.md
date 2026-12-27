@@ -10,7 +10,13 @@ Revision 4 added four Latin starter books. Revision 5 introduced *Latin for Begi
 
 The Neon project `languageos` uses Singapore, the main branch and the `neondb` database. The `languageos-library` Worker serves public files from the private `languageos-library` R2 bucket. Only the publication route reads Neon and the separate private `languageos-staging` bucket. Both buckets were provisioned with the APAC location hint. Neither requires a public bucket URL.
 
-The website lives in `docs/`. All project guides and screenshots live in `documentation/`. There is no dependency on GitHub Pages. This checkout has no GitHub remote or publishing trigger.
+The website lives in `docs/`. All project guides and screenshots live in `documentation/`. The [GitHub repository](https://github.com/markusmoenig/LanguageOS) uses `main`. Cloudflare serves the website and API together. GitHub Pages is unused.
+
+## GitHub Actions
+
+[LanguageOS checks](../.github/workflows/checks.yml) runs the Rust checks on Linux, tests the Library and contributor portal, builds the website and checks the Worker bundle on pushes to main and pull requests. Jobs use read-only repository access. No production credentials are needed.
+
+Run [Desktop test builds](https://github.com/markusmoenig/LanguageOS/actions/workflows/desktop.yml) manually for macOS on Apple silicon and Intel, Linux x64 and Windows x64. The [workflow](../.github/workflows/desktop.yml) creates test binaries and includes the Gentium font licence. Download the artifact for the platform and extract the tarball. The artifacts expire after seven days. These are unsigned development builds. Signing, notarization, installers and automatic updates are separate release work.
 
 ## Deployment and credentials
 
@@ -55,4 +61,4 @@ With no release input the page displays a preview message. To build from an actu
 
 The generator recognizes uploaded assets named `LanguageOS-macos-arm64.zip`, `LanguageOS-macos-x64.zip`, `LanguageOS-windows-x64.zip` and `LanguageOS-linux-x64.zip`. It checks the release tag, asset status and download URL before rendering links. It rejects drafts and prereleases. It produces no application binaries itself.
 
-When a public repository is connected, run the generator after publishing the signed artifacts and deploy the website Worker with the new assets. GitHub Actions can trigger the build on release publication. This step should follow the release event because publishing a release does not necessarily change a source file. Keep application release credentials separate from Library credentials.
+Upload signed desktop archives to a draft GitHub release before publishing it. Publishing a stable release triggers the website job, which reads that exact release, validates the uploaded links and saves the resulting site as the `LanguageOS-website` artifact. The job does not deploy to Cloudflare. To update the live site locally, build from the release JSON or set `LOS_PUBLIC_REPOSITORY=markusmoenig/LanguageOS` for the latest release, then deploy the website Worker from `backend/` as above. Keep signing and publishing credentials out of the repository.

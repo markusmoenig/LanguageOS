@@ -1,0 +1,53 @@
+name: Desktop test builds
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-15
+            target: aarch64-apple-darwin
+          - platform: macos-x64
+            runner: macos-15
+            target: x86_64-apple-darwin
+          - platform: linux-x64
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - platform: windows-x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev
+      - name: Build the desktop binary
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          cargo +stable build --locked --release --bin languageos --target "$TARGET"
+          mkdir -p target/preview
+          suffix=""
+          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; fi
+          cp "target/$TARGET/release/languageos$suffix" target/preview/
+          cp data/fonts/gentium/OFL.txt target/preview/Gentium-OFL.txt
+          tar -czf "target/LanguageOS-${{ matrix.platform }}-test.tar.gz" -C target/preview .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LanguageOS-${{ matrix.platform }}-test
+          path: target/LanguageOS-*-test.tar.gz
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,14 @@
+name: Suggest an improvement
+description: A reading workflow, language, reference tool or book you would like to see.
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: How would you use it?
+      description: Tell us what you study, which books and tools you use together and where the Desk could help.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Source or example
+      description: For a book or correction, include a link to the original edition or passage if available.

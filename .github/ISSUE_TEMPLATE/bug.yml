@@ -1,0 +1,18 @@
+name: Report a problem
+description: Something went wrong on the Desk, in the Library or on the website.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include what you expected, what you saw and how we can reproduce it. Omit private notes and account details.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: System and version
+      description: Include your operating system and the version beside LanguageOS in the toolbar, or your browser for the website.
+  - type: input
+    attributes:
+      label: Book, tool or passage
+      description: If relevant, include the edition, language and reference.

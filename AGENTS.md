@@ -13,3 +13,6 @@ Do not add or publish AI-generated content in the LanguageOS Library. This inclu
 Treat `README.md` as the public vision and marketing copy for LanguageOS. It will serve as the basis for the website’s front page. Write for language learners and scholars. Show how the Desk works through concrete reading and study examples. Distinguish features people can use today from future plans.
 
 Keep the README and its screenshots current. When a change affects the experience described or shown there, update the copy and capture fresh screenshots from the running interface as part of the same change. Link to `documentation/` for usage instructions, setup and technical details.
+
+Lead with the vision of a personal reading desk for any language where texts, translations, dictionaries, grammars and notebooks can all stay open together. Use examples to show how the books work together. Keep grammar quizzes, invented dialogues and step-by-step tutorials out of the README.
+Present the current Library collections as examples. Keep the product vision open to every language and script, ancient or modern.
