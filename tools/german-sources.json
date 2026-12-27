@@ -1,0 +1,311 @@
+{
+ "ld.xml": {
+  "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/lat-deu/lat-deu.tei",
+  "sha256": "90aa478f4ae8abc7fe37ecdc7e41fae2704ce04bebd6c40ab323e19cc2174184"
+ },
+ "ldgpl.txt": {
+  "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/lat-deu/COPYING",
+  "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+ },
+ "ldwords.xml": {
+  "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/lat-deu/words.xml",
+  "sha256": "9eb0e20fe78808fc97f4b6625c4fd5b2748e8a347f201b24916096810f7919d4"
+ },
+ "luther.txt.zip": {
+  "url": "https://ebible.org/Scriptures/deu1912_vpl.zip",
+  "sha256": "076e9866b93308f96066b4fe92c1d72f223a383a3837e1a37c2e349e6090acc4"
+ },
+ "ld.xsl": {
+  "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/lat-deu/words.xsl",
+  "sha256": "d9f4614e23b4cee673225b3a644469d91ad7c67263f65786cb6ad863e5c96aa8"
+ },
+ "ld-head.xml": {
+  "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/lat-deu/lat-deu-header.tei",
+  "sha256": "7f4a42f3393984758fbbe61e06c7c84d1e2d9cd82f8bf8e7df3cedcac0a85640"
+ },
+ "lek-1.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_1&oldid=1020531"
+ },
+ "lek-2.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_2&oldid=1004028"
+ },
+ "lek-3.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_3&oldid=989368"
+ },
+ "lek-4.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_4&oldid=953294"
+ },
+ "lek-5.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_5&oldid=920453"
+ },
+ "lek-6.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_6&oldid=898197"
+ },
+ "lek-7.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_7&oldid=993935"
+ },
+ "lek-8.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_8&oldid=787360"
+ },
+ "lek-9.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_9&oldid=1002978"
+ },
+ "lek-10.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_10&oldid=1040037"
+ },
+ "lek-11.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_11&oldid=968352"
+ },
+ "lek-12.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_12&oldid=646898"
+ },
+ "lek-13.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_13&oldid=1076088"
+ },
+ "lek-14.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_14&oldid=587869"
+ },
+ "lek-15.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_15&oldid=643729"
+ },
+ "lek-16.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_16&oldid=944845"
+ },
+ "lek-17.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_17&oldid=648160"
+ },
+ "lek-18.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_18&oldid=1002804"
+ },
+ "lek-19.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_19&oldid=1079919"
+ },
+ "lek-20.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_20&oldid=968350"
+ },
+ "lek-21.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_21&oldid=1005848"
+ },
+ "lek-22.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_22&oldid=966357"
+ },
+ "lek-23.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_23&oldid=1014492"
+ },
+ "lek-24.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_24&oldid=968353"
+ },
+ "lek-25.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_25&oldid=637865"
+ },
+ "lek-26.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_26&oldid=645996"
+ },
+ "lek-27.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_27&oldid=947570"
+ },
+ "lek-28.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_28&oldid=999068"
+ },
+ "lek-29.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_29&oldid=806717"
+ },
+ "lek-30.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_30&oldid=862625"
+ },
+ "lek-31.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_31&oldid=1080107"
+ },
+ "lek-32.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_32&oldid=417046"
+ },
+ "lek-33.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_33&oldid=1080184"
+ },
+ "lek-34.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_34&oldid=678729"
+ },
+ "lek-35.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_35&oldid=889494"
+ },
+ "lek-36.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_36&oldid=1080002"
+ },
+ "lek-37.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_37&oldid=1080291"
+ },
+ "lek-38.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_38&oldid=1055686"
+ },
+ "lek-39.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_39&oldid=1080295"
+ },
+ "lek-40.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Anf%C3%A4ngerkurs/_Lektionen/_Lektion_40&oldid=870862"
+ },
+ "gram-0.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv&oldid=918570"
+ },
+ "gram-1.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv/_A-Deklination&oldid=744398"
+ },
+ "gram-2.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv/_O-Deklination&oldid=1055476"
+ },
+ "gram-3.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv/_Konsonantische_Deklination&oldid=875280"
+ },
+ "gram-4.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv/_Gemischte_Deklination&oldid=822481"
+ },
+ "gram-5.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv/_I-Deklination&oldid=652141"
+ },
+ "gram-6.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv/_U-Deklination&oldid=900210"
+ },
+ "gram-7.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Substantiv/_E-Deklination&oldid=349160"
+ },
+ "gram-8.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Adjektiv&oldid=308753"
+ },
+ "gram-9.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Adjektiv/_A-_und_O-Deklination&oldid=869407"
+ },
+ "gram-10.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Adjektiv/_Dritte_Deklination&oldid=940783"
+ },
+ "gram-11.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Adjektiv/_Steigerung&oldid=852972"
+ },
+ "gram-12.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Adverb&oldid=512258"
+ },
+ "gram-13.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina&oldid=405441"
+ },
+ "gram-14.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Demonstrativpronomina&oldid=971770"
+ },
+ "gram-15.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Indefinitpronomina&oldid=1002683"
+ },
+ "gram-16.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Interrogativpronomina&oldid=880985"
+ },
+ "gram-17.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Korrelativpronomina&oldid=1076089"
+ },
+ "gram-18.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Personalpronomina&oldid=548492"
+ },
+ "gram-19.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Possessivpronomina&oldid=1014829"
+ },
+ "gram-20.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Pronominaladjektive&oldid=308792"
+ },
+ "gram-21.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Pronomina/_Relativpronomina&oldid=951735"
+ },
+ "gram-22.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Zahlen&oldid=660770"
+ },
+ "gram-23.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Zahlentabelle&oldid=1068069"
+ },
+ "gram-24.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb&oldid=1092064"
+ },
+ "gram-25.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb/_Konjugationen/_a-Konjugation&oldid=778435"
+ },
+ "gram-26.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb/_Konjugationen/_e-Konjugation&oldid=308880"
+ },
+ "gram-27.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb/_Konjugationen/_i-Konjugation&oldid=308883"
+ },
+ "gram-28.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb/_Konjugationen/_Mischkonjugation&oldid=409394"
+ },
+ "gram-29.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb/_Konjugationen/_konsonantische_Konjugation&oldid=1029411"
+ },
+ "gram-30.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb/_Deponentia&oldid=409396"
+ },
+ "gram-31.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Verb/_Konjunktiv&oldid=947504"
+ },
+ "gram-32.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre&oldid=308798"
+ },
+ "gram-33.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Satzglieder&oldid=908336"
+ },
+ "gram-34.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Satzgliedteile&oldid=957592"
+ },
+ "gram-35.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Kasus/_Nominativ&oldid=308819"
+ },
+ "gram-36.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Kasus/_Genitiv&oldid=837041"
+ },
+ "gram-37.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Kasus/_Dativ&oldid=694644"
+ },
+ "gram-38.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Kasus/_Akkusativ&oldid=545276"
+ },
+ "gram-39.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Kasus/_Ablativ&oldid=788321"
+ },
+ "gram-40.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Kasus/_Vokativ&oldid=1016353"
+ },
+ "gram-41.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Kasus/_Lokativ&oldid=348441"
+ },
+ "gram-42.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Pr%C3%A4positionen/_Pr%C3%A4positionen_mit_Akkusativ&oldid=1076091"
+ },
+ "gram-43.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Pr%C3%A4positionen/_Pr%C3%A4positionen_mit_Ablativ&oldid=1076090"
+ },
+ "gram-44.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Pr%C3%A4positionen/_Pr%C3%A4positionen_mit_Akkusativ_und_Ablativ&oldid=1076092"
+ },
+ "gram-45.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Pr%C3%A4positionen/_Pr%C3%A4positionen_mit_Genitiv&oldid=347235"
+ },
+ "gram-46.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Nominalkonstruktionen/_accusativus_cum_infinitivo&oldid=599569"
+ },
+ "gram-47.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Nominalkonstruktionen/_nominativus_cum_infinitivo&oldid=675055"
+ },
+ "gram-48.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Nominalkonstruktionen/_participium_coniunctum&oldid=669015"
+ },
+ "gram-49.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Nominalkonstruktionen/_Gerundium&oldid=308936"
+ },
+ "gram-50.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Nominalkonstruktionen/_Gerundivum&oldid=1012797"
+ },
+ "gram-51.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Nominalkonstruktionen/_ablativus_absolutus&oldid=625567"
+ },
+ "gram-52.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Nominalkonstruktionen/_Supinum&oldid=978627"
+ },
+ "gram-53.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Modi&oldid=347248"
+ },
+ "gram-54.html": {
+  "url": "https://de.wikibooks.org/w/index.php?title=Latein/_Grammatik/_Satzlehre/_Tempora_und_Zeitenfolge&oldid=507619"
+ }
+}

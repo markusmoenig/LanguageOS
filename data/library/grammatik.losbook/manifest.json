@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "grammar",
+ "format": "topics",
+ "language": "Latin → German",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Wikibooks contributors",
+ "credit": "Wikibooks · Deutschsprachige Wikibooks-Autoren · CC BY-SA 4.0",
+ "id": "wikibooks.latein.grammatik",
+ "work": "wikibooks.latein.grammatik",
+ "scheme": "wikibooks.latein.grammatik",
+ "author": "Wikibooks-Autoren",
+ "title": "Latein · Grammatik",
+ "source": "https://de.wikibooks.org/wiki/Latein/_Grammatik",
+ "edition": "Wikibooks · Deutsch",
+ "citation": "Latein · Grammatik",
+ "aliases": [
+  "Deutsch",
+  "Wikibooks",
+  "Grammatik"
+ ],
+ "parts": null
+}

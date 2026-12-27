@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "grammar",
+ "format": "topics",
+ "language": "Ancient Greek → English",
+ "license": "CC BY-NC-SA 3.0 US",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · Alpheios · CC BY-NC-SA 3.0 US",
+ "id": "smyth.colleges",
+ "work": "smyth.colleges",
+ "scheme": "smyth.section",
+ "title": "A Greek Grammar for Colleges",
+ "author": "Herbert Weir Smyth",
+ "edition": "Alpheios · Perseus",
+ "citation": "Smyth",
+ "source": "https://raw.githubusercontent.com/alpheios-project/grammar-smyth/master/src/smyth_eng_u.xml"
+}

@@ -1,0 +1,56 @@
+[package]
+name = "languageos"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[features]
+default = ["desktop"]
+desktop = ["dep:winit", "dep:arboard", "dep:directories","dep:rfd"]
+
+[[bin]]
+name = "languageos"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[dependencies]
+getrandom = "0.4"
+crc32fast = "1"
+semver = "1"
+sha2 = "0.10"
+ed25519-dalek = "2"
+tempfile = "3"
+zip = { version = "6", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+unicode-segmentation = "1.14"
+unicode-normalization = "0.1"
+rfd = { version = "0.17.2", optional = true }
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+swash = "0.2.10"
+zeno = "0.3.3"
+pollster = "0.4"
+wgpu = { version = "30.0.2", default-features = false, features = ["std", "wgsl"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06","x11","wayland","wayland-dlopen"], optional = true }
+arboard = { version = "3.6", default-features = false, optional = true }
+directories = { version = "6", optional = true }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+wgpu = { version = "30.0.2", default-features = false, features = ["metal"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+wgpu = { version = "30.0.2", default-features = false, features = ["dx12", "vulkan"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+wgpu = { version = "30.0.2", default-features = false, features = ["vulkan", "gles"] }
+
+[dev-dependencies]
+png = "0.18"
+
+[profile.dev]
+debug = 0

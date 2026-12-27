@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "translation",
+ "format": "passages",
+ "language": "English",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "phi0690.phi001.perseus-eng2",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi001/phi0690.phi001.perseus-eng2.xml",
+ "translated_from": "phi0690.phi001.perseus-lat2",
+ "translator": "James Rhoades",
+ "edition": "James Rhoades, 1921",
+ "source_license": "CC BY-SA 4.0",
+ "work": "phi0690.phi001",
+ "title": "Eclogues",
+ "author": "Vergil",
+ "citation": "Verg. Ecl.",
+ "scheme": "classics.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "Poem"
+  }
+ ]
+}

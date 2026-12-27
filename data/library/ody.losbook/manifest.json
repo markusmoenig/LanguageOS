@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Ancient Greek",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "tlg0012.tlg002.perseus-grc2",
+ "editor": "A. T. Murray",
+ "edition": "A. T. Murray, 1919",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml",
+ "work": "tlg0012.tlg002",
+ "title": "Odyssey",
+ "author": "Homer",
+ "citation": "Hom. Od.",
+ "scheme": "classics.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "Book"
+  }
+ ]
+}

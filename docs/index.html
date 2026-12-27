@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LanguageOS — A reading desk for Latin and Greek</title>
+<meta name="description" content="Read Latin and Greek alongside translations, dictionaries and grammar. Try a passage in your browser and help shape the desktop app.">
+<meta property="og:title" content="LanguageOS · A desk for reading Latin and Greek">
+<meta property="og:description" content="Try Caesar, Xenophon or John with a translation beside the original.">
+<meta property="og:image" content="https://languageos.languageos-library.workers.dev/white-watchword.png">
+<link rel="icon" href="/book.svg"><link rel="stylesheet" href="/site.css">
+<script type="module" src="/site.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/"><img src="/book.svg" width="37" height="36" alt="">LanguageOS</a>
+<a href="#read">Try a passage</a><a href="#library">Library</a><a href="#feedback">Feedback</a>
+<a class="outline" href="/contribute">Contribute ↗</a></nav></header>
+<main>
+<section class="hero wrap">
+<div><div class="eyebrow"><i></i> Desktop preview</div>
+<h1>A reading desk for <em>Latin &amp; Greek.</em></h1>
+<p>Leave the original open. Look up a word, compare a translation and keep a grammar table beside the passage that made you wonder.</p>
+<div class="actions"><a class="btn" href="#read">Try a passage <span>↓</span></a><a href="#downloads">Desktop app</a></div>
+</div>
+<figure><button type="button" id="enlarge" aria-label="Enlarge the Desk screenshot"><img id="shot" src="/white-watchword.png" width="1600" height="1000" alt="White’s Lesson 76 beside Xenophon’s dictionary entry, the Greek alphabet and a linked quotation"><span>↗</span></button>
+<figcaption><div class="tabs" id="scenes"><button aria-pressed="true">Greek lesson</button><button aria-pressed="false">Latin notes</button><button aria-pressed="false">Parallel reading</button></div></figcaption>
+</figure>
+</section>
+<dialog id="viewer"><button class="outline">Close ×</button><img alt=""></dialog>
+<div class="desk" id="read">
+<section class="wrap">
+<div class="eyebrow">The reading room</div>
+<h2>Read a little, side by side.</h2>
+<p>A sample from the Library. Select a line to find its partner, then save a passage in this browser.</p>
+<div id="sampler" hidden>
+<div class="bar"><div class="tabs" id="works"></div><label>Translation <select id="translation"></select></label></div>
+<article class="spread"><div class="source"><h3 id="original"></h3><span id="citation"></span></div><div id="verses"></div>
+<div class="end"><button id="save" class="outline">+ Save passage</button><span id="saved" role="status"></span><small id="attribution"></small></div></article>
+<details id="notes" hidden><summary>Saved passages</summary><div></div></details>
+</div><p id="sampleStatus" role="status">Opening the texts…</p>
+</section></div>
+<section class="wrap block" id="library">
+<div class="eyebrow">The Library</div><h2>From first lessons to Homer.</h2>
+<p>Start with White’s alphabet or D’Ooge’s first Latin lesson. The desktop app keeps the books you install available offline. No account needed.</p>
+<div class="tools"><input type="search" id="search" aria-label="Search the Library" placeholder="Title, author or translator">
+<label>Study <select id="study"><option value="">Any language</option></select></label>
+<label>Read in <select id="output"><option value="">Any language</option></select></label></div>
+<div class="bar"><div class="tabs" id="kinds"><button data-kind="book" aria-pressed="true">Books</button><button data-kind="dictionary" aria-pressed="false">Dictionaries</button><button data-kind="grammar" aria-pressed="false">Grammars</button></div>
+<small id="count" role="status"></small></div><div id="shelf">Opening the Library…</div>
+<button class="outline" id="more" hidden>Show more</button>
+</section>
+<div class="lower"><div class="wrap duo">
+<section id="downloads"><div class="eyebrow">The desktop app</div><h2>Make the Desk yours.</h2>
+<p>Arrange books, choose a dictionary and drag a quotation into your notebook. On the desktop, the reference takes you back to the original. Personal notes stay on your computer.</p>
+<!-- releases --><p class="notice">Public desktop builds aren’t available yet. The <a href="#read">reading sample</a> works here without an installation.</p><!-- /releases -->
+<a href="/contribute">Contribute an edition ↗</a>
+</section>
+<section id="feedback"><div class="eyebrow">Early feedback</div><h2>What would help you read?</h2>
+<form id="feedbackForm"><label for="message">Tell us what you study, what got in the way or which book you’d like next.</label>
+<textarea id="message" name="message" rows="4" required minlength="5" maxlength="1800" placeholder="I’m reading…"></textarea>
+<input name="website" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+<small>Visible only to the editors. Please leave out personal details.</small>
+<div class="actions"><button class="btn">Send feedback</button><span role="status"></span></div></form>
+</section></div></div>
+</main>
+<footer class="wrap"><a class="brand" href="/">LanguageOS</a><a href="/contribute">Contributor account</a><a href="/privacy">Privacy &amp; credits</a></footer>
+</body></html>

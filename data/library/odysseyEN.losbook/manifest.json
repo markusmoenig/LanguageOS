@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "translation",
+ "format": "passages",
+ "language": "English",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "tlg0012.tlg002.perseus-eng3",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml",
+ "translated_from": "tlg0012.tlg002.perseus-grc2",
+ "translator": "A. T. Murray",
+ "edition": "A. T. Murray, 1919",
+ "source_license": "CC BY-SA 4.0",
+ "work": "tlg0012.tlg002",
+ "title": "Odyssey",
+ "author": "Homer",
+ "citation": "Hom. Od.",
+ "scheme": "classics.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "Book"
+  }
+ ]
+}

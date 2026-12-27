@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "gellius.stories.text.25861",
+  "work": "gellius.stories",
+  "scheme": "gellius.stories.parts",
+  "version": "1.0.0",
+  "dependencies": [],
+  "language": "Latin",
+  "title": "Stories from Aulus Gellius",
+  "author": "Aulus Gellius",
+  "publisher": "Macmillan and Co.",
+  "edition": "Text edition · Short stories",
+  "format": "sections",
+  "kind": "book",
+  "aliases": [
+    "starter",
+    "Latin reader",
+    "Short stories",
+    "1888",
+    "Noctes Atticae",
+    "intermediate"
+  ],
+  "credit": "Transcribed by Louise Hope, Anna Tuinman, Ted Garvin and the Online Distributed Proofreading Team · eBook 25861",
+  "license": "Public domain in the USA",
+  "rights_holder": "Public domain (US)",
+  "distribution": "community",
+  "source": "https://www.gutenberg.org/ebooks/25861",
+  "description": "Open Stories 1 for Vergil and his poems. Forty short adaptations with English introductions, notes, exercises and two vocabularies.",
+  "citation": "Stories from Aulus Gellius",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Intro"
+    },
+    {
+      "number": 2,
+      "label": "Stories"
+    },
+    {
+      "number": 3,
+      "label": "Notes"
+    },
+    {
+      "number": 4,
+      "label": "Exercises"
+    },
+    {
+      "number": 5,
+      "label": "Words"
+    },
+    {
+      "number": 6,
+      "label": "Index"
+    }
+  ],
+  "editor": "G. H. Nall"
+}

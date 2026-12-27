@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "lhomond.viri.text.33311",
+  "work": "lhomond.viri",
+  "scheme": "lhomond.viri.parts",
+  "version": "1.0.0",
+  "dependencies": [],
+  "language": "Latin",
+  "title": "Selections from Viri Romae",
+  "author": "C. F. L’Homond",
+  "publisher": "American Book Company",
+  "edition": "Text edition · Roman history",
+  "format": "sections",
+  "kind": "book",
+  "aliases": [
+    "starter",
+    "Latin reader",
+    "Roman history",
+    "biography",
+    "intermediate",
+    "Romulus"
+  ],
+  "credit": "Transcribed by Louise Hope, Juliet Sutherland and the Online Distributed Proofreading Team · eBook 33311",
+  "license": "Public domain in the USA",
+  "rights_holder": "Public domain (US)",
+  "distribution": "community",
+  "source": "https://www.gutenberg.org/ebooks/33311",
+  "description": "Open Lives 1 for Romulus and Remus. All 30 selections in this school edition, including the plain and annotated readings, exercises, vocabulary and references.",
+  "citation": "Selections from Viri Romae",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Intro"
+    },
+    {
+      "number": 2,
+      "label": "Lives"
+    },
+    {
+      "number": 3,
+      "label": "Words"
+    },
+    {
+      "number": 4,
+      "label": "References"
+    }
+  ],
+  "editor": "Robert Arrowsmith and Charles Knapp"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "languageos-library",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "r2_buckets": [
+    { "binding": "STAGING", "bucket_name": "languageos-staging" },
+    { "binding": "LIBRARY", "bucket_name": "languageos-library" }
+  ],
+  "rules": [{ "type": "Data", "globs": ["**/*.pub"], "fallthrough": true }]
+}

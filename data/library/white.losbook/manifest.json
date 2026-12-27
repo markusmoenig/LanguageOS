@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "version": "1.0.1",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Ancient Greek → English",
+ "license": "CC BY-NC-SA 4.0",
+ "rights_holder": "Jeff Rydberg-Cox · UMKC",
+ "credit": "Jeff Rydberg-Cox · University of Missouri–Kansas City · CC BY-NC-SA 4.0",
+ "id": "white.first.umkc",
+ "work": "white.first",
+ "title": "The First Greek Book",
+ "author": "John Williams White",
+ "editor": "Jeff Rydberg-Cox",
+ "scheme": "white.lesson.paragraph",
+ "edition": "1896 · UMKC digital tutorial",
+ "citation": "White",
+ "parts": [
+  {
+   "number": 1,
+   "label": "Lesson"
+  }
+ ],
+ "aliases": [
+  "Ancient Greek",
+  "Classical Greek",
+  "Attic",
+  "Xenophon",
+  "Anabasis",
+  "starter",
+  "beginner"
+ ],
+ "source": "https://daedalus.umkc.edu/FirstGreekBook/"
+}

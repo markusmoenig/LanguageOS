@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "dictionary",
+ "format": "entries",
+ "language": "Ancient Greek → English",
+ "license": "CC BY-SA 3.0 US · noncommercial use only per XML",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · The Annenberg CPB/Project · B. Linskey edition · CC BY-SA 3.0 US · noncommercial use only per XML",
+ "id": "liddell.scott.intermediate",
+ "work": "liddell.scott.intermediate",
+ "scheme": "headword",
+ "title": "An Intermediate Greek-English Lexicon",
+ "author": "H. G. Liddell and R. Scott",
+ "edition": "1889",
+ "citation": "Liddell & Scott",
+ "source": "https://raw.githubusercontent.com/blinskey/middle-liddell/master/Perseus_text_1999.04.0058.xml"
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Latin → German",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Wikibooks contributors",
+ "credit": "Wikibooks · Deutschsprachige Wikibooks-Autoren · CC BY-SA 4.0",
+ "id": "wikibooks.latein.anfang",
+ "work": "wikibooks.latein.anfang",
+ "scheme": "wikibooks.latein.anfang",
+ "author": "Wikibooks-Autoren",
+ "title": "Latein · Anfängerkurs",
+ "source": "https://de.wikibooks.org/wiki/Latein/_Anf%C3%A4ngerkurs/_Lektionen",
+ "edition": "Wikibooks · Deutsch",
+ "citation": "Latein · Anfängerkurs",
+ "aliases": [
+  "Deutsch",
+  "Wikibooks",
+  "Lateinkurs"
+ ],
+ "parts": [
+  {
+   "number": 1,
+   "label": "Lektion"
+  }
+ ]
+}

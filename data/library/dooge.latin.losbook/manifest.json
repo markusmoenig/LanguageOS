@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "dooge.latin.text.18251",
+  "work": "dooge.latin",
+  "scheme": "dooge.latin.parts",
+  "version": "1.4.1",
+  "dependencies": [],
+  "language": "Latin → English",
+  "title": "Latin for Beginners",
+  "author": "Benjamin L. D’Ooge",
+  "publisher": "Ginn and Company",
+  "edition": "Course · Beginner",
+  "format": "sections",
+  "kind": "book",
+  "aliases": [
+    "starter",
+    "Latin reader",
+    "Beginner",
+    "first lessons",
+    "exercises",
+    "1911",
+    "course",
+    "structured publication"
+  ],
+  "credit": "Transcribed by Louise Hope, Dave Maddock and the Online Distributed Proofreading Team · eBook 18251",
+  "license": "Public domain in the USA",
+  "rights_holder": "Public domain (US)",
+  "distribution": "community",
+  "source": "https://www.gutenberg.org/ebooks/18251",
+  "description": "Choose Study for a Desk with 79 Latin lessons, both dictionaries, grammar, footnotes, exercises and a Notebook. Read the complete text including readings and appendices.",
+  "citation": "Latin for Beginners",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Intro"
+    },
+    {
+      "number": 2,
+      "label": "Sounds"
+    },
+    {
+      "number": 3,
+      "label": "Lessons"
+    },
+    {
+      "number": 4,
+      "label": "Reading"
+    },
+    {
+      "number": 5,
+      "label": "Appendix"
+    },
+    {
+      "number": 6,
+      "label": "Words"
+    },
+    {
+      "number": 7,
+      "label": "Index"
+    }
+  ]
+}

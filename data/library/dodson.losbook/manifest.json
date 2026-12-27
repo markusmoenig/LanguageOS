@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "distribution": "community",
+  "dependencies": [],
+  "license": "Public domain",
+  "rights_holder": "None (public domain)",
+  "id": "dodson.nt",
+  "work": "dodson",
+  "scheme": "headword",
+  "kind": "dictionary",
+  "format": "entries",
+  "title": "Dodson · Greek–English",
+  "language": "Ancient Greek → English",
+  "author": "Jeffrey Dodson",
+  "aliases": [
+    "Koine",
+    "New Testament",
+    "morphology"
+  ],
+  "source": "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon",
+  "credit": "Jeffrey Dodson · conversion by Ulrik Sandborg-Petersen (public domain) · Nestle 1904 · Diego Renato dos Santos · Morphology by Ulrik Sandborg-Petersen after Maurice Robinson (CC0)",
+  "description": "Dodson definitions for Nestle 1904 lemmas. Look up inflected forms with or without accents. Analyses show possibilities across this edition."
+}

@@ -1,0 +1,2935 @@
+{
+  "catalog": {
+    "schema": 1,
+    "revision": 13,
+    "resources": [
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "moss.reader.exocortex",
+          "title": "A First Greek Reader",
+          "author": "Charles M. Moss",
+          "language": "Ancient Greek",
+          "edition": "Reading texts · Exocortex Ancient Greek Readers",
+          "credit": "Exocortex · Ancient Greek Readers · CC BY-NC 4.0",
+          "aliases": [
+            "Greek reader",
+            "starter"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "moss.reader",
+          "version": "1.0.0",
+          "scheme": "reader.section.paragraph",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-NC 4.0",
+          "rights_holder": "Exocortex",
+          "source": "https://raw.githubusercontent.com/exocortex-ancientgreek/exocortex-greek-readers/main/readers/moss-first-greek-reader/index.html",
+          "source_license": null,
+          "citation": "Moss",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Reading",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 56388,
+        "sha256": "2696e496075619d043dcbf1e403bb5fd41f87174617da2f8792b5dfdf2296fee",
+        "preview": "1. A PLEASANT VACATION. ὁ ἐμὸς ἀδελφὸς ἔχει χωρίον εἰς ὃ πολλάκις καταβαίνω · οὐ γὰρ μακρά ἐστιν ἡ ὁδὸς ἣ ἐξ Ἀθηνῶν εἰς Σούνιον ἄγει. ἐνταῦθα αὐτῷ εἰσιν οἰκία καλή, ἅμαξαι, καὶ ἵπποι οὓς γυμνάζει. ἐνίοτε οἱ οἰκέται εἰς τὴν θάλασσαν ἐλαύνουσιν αὐτούς · αὕτη γὰρ"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "rouse.reader.exocortex",
+          "title": "A Greek Boy at Home",
+          "author": "W. H. D. Rouse",
+          "language": "Ancient Greek",
+          "edition": "Reading texts · Exocortex Ancient Greek Readers",
+          "credit": "Exocortex · Ancient Greek Readers · CC BY-NC 4.0",
+          "aliases": [
+            "Greek reader",
+            "starter"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "rouse.reader",
+          "version": "1.0.0",
+          "scheme": "reader.section.paragraph",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-NC 4.0",
+          "rights_holder": "Exocortex",
+          "source": "https://raw.githubusercontent.com/exocortex-ancientgreek/exocortex-greek-readers/main/readers/rouse-greek-boy-at-home/index.html",
+          "source_license": null,
+          "citation": "Rouse",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Reading",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 101964,
+        "sha256": "0d2da7ec3e350b40f3473c5f34471fbb051f102c5c20484d3234818ecf683350",
+        "preview": "I. PRELIMINARY READ pp. 1–4 of Rouse’s First Greek Course, and · practise the alphabet as on p. 4. · The grammar for ch. II is found on pp. 4–6, with · the pronouns p. 13 and εἰμί p. 10. · For the other exercises see the corresponding · number in the First Gre"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "smyth.colleges",
+          "title": "A Greek Grammar for Colleges",
+          "author": "Herbert Weir Smyth",
+          "language": "Ancient Greek → English",
+          "edition": "Alpheios · Perseus",
+          "credit": "Perseus Digital Library · Tufts University · Alpheios · CC BY-NC-SA 3.0 US",
+          "aliases": null,
+          "format": "topics",
+          "kind": "grammar",
+          "work": "smyth.colleges",
+          "version": "1.0.0",
+          "scheme": "smyth.section",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-NC-SA 3.0 US",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/alpheios-project/grammar-smyth/master/src/smyth_eng_u.xml",
+          "source_license": null,
+          "citation": "Smyth",
+          "parts": null
+        },
+        "bytes": 828071,
+        "sha256": "40dab82fa7ab51ea599d9e361f789f0ae0e4c0c4cb62d423051fc9fec98b20d8",
+        "preview": "§1 The Alphabet The Greek alphabet has twenty-four letters. Form · Name · Equivalents · Sound as in Α · α · ἄλφα · alpha · a · ă: aha; ā: father Β · β · βῆτα · bēta · b · beg Γ · γ · γάμμα · gamma · g · go Δ · δ · δέλτα · delta · d · dig Ε · ε · εἶ, ἔ (ἒ ψῑλόν"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0690.phi003.perseus-eng2",
+          "title": "Aeneid",
+          "author": "Vergil",
+          "language": "English",
+          "edition": "Theodore C. Williams, 1910",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "passages",
+          "kind": "translation",
+          "work": "phi0690.phi003",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": "Theodore C. Williams",
+          "translated_from": "phi0690.phi003.perseus-lat2",
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-eng2.xml",
+          "source_license": "CC BY-SA 4.0",
+          "citation": "Verg. A.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 285653,
+        "sha256": "0b3c47e2c118a0ad9589420c10b8a8709590fe267c59156346a9cac7d2e242c0",
+        "preview": "Arms and the man I sing, who first made way, predestined exile, from the Trojan shore to Italy, the blest Lavinian strand. Smitten of storms he was on land and sea by violence of Heaven, to satisfy stern Juno's sleepless wrath; and much in war he suffered, see"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0690.phi003.perseus-lat2",
+          "title": "Aeneid",
+          "author": "Vergil",
+          "language": "Latin",
+          "edition": "J. B. Greenough, 1881",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0690.phi003",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "J. B. Greenough",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Verg. A.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 224334,
+        "sha256": "1cdb0099e2b2eee442d0e641d182888dbfc91b4d40c704808fab7c83c5a08d11",
+        "preview": "Arma virumque cano, Troiae qui primus ab oris Italiam, fato profugus, Laviniaque venit litora, multum ille et terris iactatus et alto vi superum saevae memorem Iunonis ob iram; multa quoque et bello passus, dum conderet urbem, inferretque deos Latio, genus und"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "lewis.elementary",
+          "title": "An Elementary Latin Dictionary",
+          "author": "Charlton T. Lewis",
+          "language": "Latin → English",
+          "edition": "1890",
+          "credit": "Perseus Digital Library · Tufts University · A gift in the name of Carol F. Ross · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "entries",
+          "kind": "dictionary",
+          "work": "lewis.elementary",
+          "version": "1.0.0",
+          "scheme": "headword",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/lexica/master/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml",
+          "source_license": null,
+          "citation": "Lewis",
+          "parts": null
+        },
+        "bytes": 2029846,
+        "sha256": "5218e5293da2dd60274677a7a9344fe541d861e37009ef0dc4ab09978b78f375",
+        "preview": "A A. a. as an abbreviation, 1. for the praenomen Aulus. 2. for Absolvo, on the voting-tablet of a judge; hence C. calls A littera salutaris. 3. for Antiquo on a voting-tablet in the Comitia. 4. a. d. for ante diem. 5. a.v.c. or a. u. c. for anno urbis conditae"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "liddell.scott.intermediate",
+          "title": "An Intermediate Greek-English Lexicon",
+          "author": "H. G. Liddell and R. Scott",
+          "language": "Ancient Greek → English",
+          "edition": "1889",
+          "credit": "Perseus Digital Library · Tufts University · The Annenberg CPB/Project · B. Linskey edition · CC BY-SA 3.0 US · noncommercial use only per XML",
+          "aliases": null,
+          "format": "entries",
+          "kind": "dictionary",
+          "work": "liddell.scott.intermediate",
+          "version": "1.0.0",
+          "scheme": "headword",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 3.0 US · noncommercial use only per XML",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/blinskey/middle-liddell/master/Perseus_text_1999.04.0058.xml",
+          "source_license": null,
+          "citation": "Liddell & Scott",
+          "parts": null
+        },
+        "bytes": 2157809,
+        "sha256": "92e164ca9c19c37322110bbb019b301d0ec592ee56eb0dfe593d9ab2fb29f593",
+        "preview": "ἀάατος ἀάᾱτος from α privat. ἀάω. ἀάᾱτος: in Il. with penult. long, not to be injured, inviolable, νῦν μοι ὄμοσσον ἀάᾱτον Στυγὸς ὕδωρ, because the gods swore their most binding oaths thereby. ἀάατος from α copulat. , ἀάω. ἀάατος: in Od. with penult. short, hur"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0032.tlg006.perseus-eng2",
+          "title": "Anabasis",
+          "author": "Xenophon",
+          "language": "English",
+          "edition": "Carleton L. Brownson, 1921–22",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "passages",
+          "kind": "translation",
+          "work": "tlg0032.tlg006",
+          "version": "1.0.0",
+          "scheme": "classics.book.division.passage",
+          "distribution": "community",
+          "translator": "Carleton L. Brownson",
+          "translated_from": "tlg0032.tlg006.perseus-grc2",
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg006/tlg0032.tlg006.perseus-eng2.xml",
+          "source_license": "CC BY-SA 4.0",
+          "citation": "Xen. An.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "1",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "2",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "4",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "5",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "6",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "7",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 184667,
+        "sha256": "447bb723b9d4d81cfa3057ba996b923a201c8915b4326c636b112b4358fd87db",
+        "preview": "Darius and Parysatis had two sons born to them, of whom the elder was Artaxerxes and the younger Cyrus. Now when Darius lay sick and suspected that the end of his life was near, he wished to have both his sons with him. The elder, as it chanced, was with him a"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0032.tlg006.perseus-grc2",
+          "title": "Anabasis",
+          "author": "Xenophon",
+          "language": "Ancient Greek",
+          "edition": "E. C. Marchant, 1904",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "tlg0032.tlg006",
+          "version": "1.0.0",
+          "scheme": "classics.book.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "E. C. Marchant",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg006/tlg0032.tlg006.perseus-grc2.xml",
+          "source_license": null,
+          "citation": "Xen. An.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "1",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "2",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "4",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "5",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "6",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "7",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 187324,
+        "sha256": "78b90a6ac800935875e730440936feb4db2036d9b21895d388e2a6626dbddafa",
+        "preview": "Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο, πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος· ἐπεὶ δὲ ἠσθένει Δαρεῖος καὶ ὑπώπτευε τελευτὴν τοῦ βίου, ἐβούλετο τὼ παῖδε ἀμφοτέρω παρεῖναι. ὁ μὲν οὖν πρεσβύτερος παρὼν ἐτύγχανε· Κῦρον δὲ μεταπέμπεται ἀπὸ τῆς ἀρχῆς "
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0059.tlg002.perseus-eng2",
+          "title": "Apology",
+          "author": "Plato",
+          "language": "English",
+          "edition": "Harold North Fowler, 1914",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "passages",
+          "kind": "translation",
+          "work": "tlg0059.tlg002",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": "Harold North Fowler",
+          "translated_from": "tlg0059.tlg002.perseus-grc2",
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-eng2.xml",
+          "source_license": "CC BY-SA 4.0",
+          "citation": "Plat. Ap.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Page",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 22955,
+        "sha256": "1970e03e4794c56c873309fbaa37cfa65e4f43b732e9716f0464b42b4938f141",
+        "preview": "How you, men of Athens, have been affected by my accusers, I do not know; but I, for my part, almost forgot my own identity, so persuasively did they talk; and yet there is hardly a word of truth in what they have said. But I was most amazed by one of the many"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0059.tlg002.perseus-grc2",
+          "title": "Apology",
+          "author": "Plato",
+          "language": "Ancient Greek",
+          "edition": "John Burnet, 1905",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "tlg0059.tlg002",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "John Burnet",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+          "source_license": null,
+          "citation": "Plat. Ap.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Page",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 28677,
+        "sha256": "0dc632b275518d2555d58a2b40e08c1420c331ba73d39ead70854d99d3a45901",
+        "preview": "ὅτι μὲν ὑμεῖς, ὦ ἄνδρες Ἀθηναῖοι, πεπόνθατε ὑπὸ τῶν ἐμῶν κατηγόρων, οὐκ οἶδα· ἐγὼ δʼ οὖν καὶ αὐτὸς ὑπʼ αὐτῶν ὀλίγου ἐμαυτοῦ ἐπελαθόμην, οὕτω πιθανῶς ἔλεγον. καίτοι ἀληθές γε ὡς ἔπος εἰπεῖν οὐδὲν εἰρήκασιν. μάλιστα δὲ αὐτῶν ἓν ἐθαύμασα τῶν πολλῶν ὧν ἐψεύσαντο, "
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "bible.nt.bsb",
+          "title": "Berean Standard Bible",
+          "author": "Various authors",
+          "language": "English",
+          "edition": null,
+          "credit": "Berean Standard Bible · public domain dedication, 2023",
+          "aliases": [
+            "Bible",
+            "Koine",
+            "New Testament",
+            "Matthew",
+            "Mark",
+            "Luke",
+            "John",
+            "Acts",
+            "Romans",
+            "1 Corinthians",
+            "2 Corinthians",
+            "Galatians",
+            "Ephesians",
+            "Philippians",
+            "Colossians",
+            "1 Thessalonians",
+            "2 Thessalonians",
+            "1 Timothy",
+            "2 Timothy",
+            "Titus",
+            "Philemon",
+            "Hebrews",
+            "James",
+            "1 Peter",
+            "2 Peter",
+            "1 John",
+            "2 John",
+            "3 John",
+            "Jude",
+            "Revelation"
+          ],
+          "format": "passages",
+          "kind": "translation",
+          "work": "bible.nt",
+          "version": "1.0.0",
+          "scheme": "bible.book-chapter-verse",
+          "distribution": "community",
+          "translator": "Berean Bible Translation Committee",
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": "New Testament. Companion English edition with its own textual basis and versification.",
+          "date": null,
+          "license": "Public domain",
+          "rights_holder": "None (public domain)",
+          "source": "https://bereanbible.com/bsb.txt",
+          "source_license": "Public domain",
+          "citation": null,
+          "parts": [
+            {
+              "number": 1,
+              "label": "Matthew",
+              "author": null,
+              "citation": "Matthew",
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "Mark",
+              "author": null,
+              "citation": "Mark",
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "Luke",
+              "author": null,
+              "citation": "Luke",
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "John",
+              "author": null,
+              "citation": "John",
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "Acts",
+              "author": null,
+              "citation": "Acts",
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "Romans",
+              "author": null,
+              "citation": "Romans",
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "1 Corinthians",
+              "author": null,
+              "citation": "1 Corinthians",
+              "zero_label": null
+            },
+            {
+              "number": 8,
+              "label": "2 Corinthians",
+              "author": null,
+              "citation": "2 Corinthians",
+              "zero_label": null
+            },
+            {
+              "number": 9,
+              "label": "Galatians",
+              "author": null,
+              "citation": "Galatians",
+              "zero_label": null
+            },
+            {
+              "number": 10,
+              "label": "Ephesians",
+              "author": null,
+              "citation": "Ephesians",
+              "zero_label": null
+            },
+            {
+              "number": 11,
+              "label": "Philippians",
+              "author": null,
+              "citation": "Philippians",
+              "zero_label": null
+            },
+            {
+              "number": 12,
+              "label": "Colossians",
+              "author": null,
+              "citation": "Colossians",
+              "zero_label": null
+            },
+            {
+              "number": 13,
+              "label": "1 Thessalonians",
+              "author": null,
+              "citation": "1 Thessalonians",
+              "zero_label": null
+            },
+            {
+              "number": 14,
+              "label": "2 Thessalonians",
+              "author": null,
+              "citation": "2 Thessalonians",
+              "zero_label": null
+            },
+            {
+              "number": 15,
+              "label": "1 Timothy",
+              "author": null,
+              "citation": "1 Timothy",
+              "zero_label": null
+            },
+            {
+              "number": 16,
+              "label": "2 Timothy",
+              "author": null,
+              "citation": "2 Timothy",
+              "zero_label": null
+            },
+            {
+              "number": 17,
+              "label": "Titus",
+              "author": null,
+              "citation": "Titus",
+              "zero_label": null
+            },
+            {
+              "number": 18,
+              "label": "Philemon",
+              "author": null,
+              "citation": "Philemon",
+              "zero_label": null
+            },
+            {
+              "number": 19,
+              "label": "Hebrews",
+              "author": null,
+              "citation": "Hebrews",
+              "zero_label": null
+            },
+            {
+              "number": 20,
+              "label": "James",
+              "author": null,
+              "citation": "James",
+              "zero_label": null
+            },
+            {
+              "number": 21,
+              "label": "1 Peter",
+              "author": null,
+              "citation": "1 Peter",
+              "zero_label": null
+            },
+            {
+              "number": 22,
+              "label": "2 Peter",
+              "author": null,
+              "citation": "2 Peter",
+              "zero_label": null
+            },
+            {
+              "number": 23,
+              "label": "1 John",
+              "author": null,
+              "citation": "1 John",
+              "zero_label": null
+            },
+            {
+              "number": 24,
+              "label": "2 John",
+              "author": null,
+              "citation": "2 John",
+              "zero_label": null
+            },
+            {
+              "number": 25,
+              "label": "3 John",
+              "author": null,
+              "citation": "3 John",
+              "zero_label": null
+            },
+            {
+              "number": 26,
+              "label": "Jude",
+              "author": null,
+              "citation": "Jude",
+              "zero_label": null
+            },
+            {
+              "number": 27,
+              "label": "Revelation",
+              "author": null,
+              "citation": "Revelation",
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 396661,
+        "sha256": "c83e337c11fb956fac4e146f2f4b553f6deef6c02d76cb3a92c634fd3a74753c",
+        "preview": "This is the record of the genealogy of Jesus Christ, the son of David, the son of Abraham: Abraham was the father of Isaac, Isaac the father of Jacob, and Jacob the father of Judah and his brothers. Judah was the father of Perez and Zerah by Tamar, Perez the f"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0472.phi001.perseus-lat2",
+          "title": "Carmina",
+          "author": "Catullus",
+          "language": "Latin",
+          "edition": "Elmer Truesdell Merrill, 1893",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0472.phi001",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Elmer Truesdell Merrill",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0472/phi001/phi0472.phi001.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Catull.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Poem",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 45972,
+        "sha256": "5a820d686abdb4d9842b7aff80f7817f758ddd2bd7f8a9426171d1f85f1e90dd",
+        "preview": "Cui dono lepidum novum libellum arido modo pumice expolitum? Corneli, tibi; namque tu solebas meas esse aliquid putare nugas, iam tum cum ausus es unus Italorum omne aevum tribus explicare chartis, doctis, Iuppiter, et laboriosis! quare habe tibi quidquid hoc "
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0631.phi001.perseus-lat3",
+          "title": "Catilinae coniuratio",
+          "author": "Sallust",
+          "language": "Latin",
+          "edition": "Axel W. Ahlberg, 1919",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0631.phi001",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Axel W. Ahlberg",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0631/phi001/phi0631.phi001.perseus-lat3.xml",
+          "source_license": null,
+          "citation": "Sall. Cat.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Chapter",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 31023,
+        "sha256": "f5af5eb1f671f1da33c4b12c217f8508ecf237e1e7bdf3e7246be0fc47097486",
+        "preview": "C. Sallusti Crispi Catilinae Coniuratio Omnis homines, qui sese student praestare ceteris animalibus, summa ope niti decet, ne vitam silentio transeant veluti pecora, quae natura prona atque ventri oboedientia finxit. sed nostra omnis vis in animo et corpore s"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0059.tlg003.perseus-eng2",
+          "title": "Crito",
+          "author": "Plato",
+          "language": "English",
+          "edition": "Harold North Fowler, 1914",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "passages",
+          "kind": "translation",
+          "work": "tlg0059.tlg003",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": "Harold North Fowler",
+          "translated_from": "tlg0059.tlg003.perseus-grc2",
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg003/tlg0059.tlg003.perseus-eng2.xml",
+          "source_license": "CC BY-SA 4.0",
+          "citation": "Plat. Cri.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Page",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 12993,
+        "sha256": "fa6cb9b5ed650f64d70497638df36889dd73bc50f708a995fdddaa9dc5579721",
+        "preview": "Socrates. Why have you come at this time, Crito? Or isn’t it still early? Crito. Yes, very early. Socrates. About what time? Crito. Just before dawn. Socrates. I am surprised that the watchman of the prison was willing to let you in. Crito. He is used to me by"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0059.tlg003.perseus-grc2",
+          "title": "Crito",
+          "author": "Plato",
+          "language": "Ancient Greek",
+          "edition": "John Burnet, 1905",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "tlg0059.tlg003",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "John Burnet",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg003/tlg0059.tlg003.perseus-grc2.xml",
+          "source_license": null,
+          "citation": "Plat. Cri.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Page",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 15162,
+        "sha256": "5f63fdaa70f5c6bb6c0f108ba8e0f146e6683735f71539099ae504e6b84029e6",
+        "preview": "ΣΩ. τί τηνικάδε ἀφῖξαι, ὦ Κρίτων; ἢ οὐ πρῲ ἔτι ἐστίν; ΚΡ. πάνυ μὲν οὖν. ΣΩ. πηνίκα μάλιστα; ΚΡ. ὄρθρος βαθύς. ΣΩ. θαυμάζω ὅπως ἠθέλησέ σοι ὁ τοῦ δεσμωτηρίου φύλαξ ὑπακοῦσαι. ΚΡ. συνήθης ἤδη μοί ἐστιν, ὦ Σώκρατες, διὰ τὸ πολλάκις δεῦρο φοιτᾶν, καί τι καὶ εὐεργέ"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0448.phi001.perseus-lat2.83130076",
+          "title": "De bello Gallico",
+          "author": "C. Iulius Caesar · A. Hirtius",
+          "language": "Latin",
+          "edition": "T. Rice Holmes, Oxford, 1914",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": [
+            "Julius Caesar",
+            "Gallic War",
+            "Bellum Gallicum"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0448.phi001",
+          "version": "1.0.0",
+          "scheme": "caes.gal.book-chapter-section",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "T. Rice Holmes",
+          "publisher": "Clarendon Press",
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0448/phi001/phi0448.phi001.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Caes. Gal.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "I",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "II",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "III",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "IV",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "V",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "VI",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "VII",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 8,
+              "label": "VIII",
+              "author": "A. Hirtius",
+              "citation": "Hirt. Gal.",
+              "zero_label": "Praef."
+            }
+          ]
+        },
+        "bytes": 144211,
+        "sha256": "9a329bdf40514c08f671fe9cf2012b70923f6f6957df1e3d6c32bb63ecd73ef8",
+        "preview": "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae, aliam Aquitani, tertiam qui ipsorum lingua Celtae, nostra Galli appellantur. Hi omnes lingua, institutis, legibus inter se differunt. Gallos ab Aquitanis Garumna flumen, a Belgis Matrona et S"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0448.phi002.perseus-lat2",
+          "title": "De bello civili",
+          "author": "Julius Caesar",
+          "language": "Latin",
+          "edition": "Renatus du Pontet, 1901",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0448.phi002",
+          "version": "1.0.0",
+          "scheme": "classics.book.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Renatus du Pontet",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi002/phi0448.phi002.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Caes. Civ.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "1",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "2",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 91763,
+        "sha256": "880dd088455cd1aa63c26faeeb4e8c72d56ae6b6a31ee6986a3d142520f0ec30",
+        "preview": "[…] Litteris [a Fabio] C. Caesaris consulibus redditis aegre ab his impetratum est summa tribunorum plebis contentione ut in senatu recitarentur; ut vero ex litteris ad senatum referretur, impetrari non potuit. referunt consules de re publica infinite. L. Lent"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "dodson.nt",
+          "title": "Dodson · Greek–English",
+          "author": "Jeffrey Dodson",
+          "language": "Ancient Greek → English",
+          "edition": null,
+          "credit": "Jeffrey Dodson · conversion by Ulrik Sandborg-Petersen (public domain) · Nestle 1904 · Diego Renato dos Santos · Morphology by Ulrik Sandborg-Petersen after Maurice Robinson (CC0)",
+          "aliases": [
+            "Koine",
+            "New Testament",
+            "morphology"
+          ],
+          "format": "entries",
+          "kind": "dictionary",
+          "work": "dodson",
+          "version": "1.0.0",
+          "scheme": "headword",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": "Dodson definitions for Nestle 1904 lemmas. Look up inflected forms with or without accents. Analyses show possibilities across this edition.",
+          "date": null,
+          "license": "Public domain",
+          "rights_holder": "None (public domain)",
+          "source": "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon",
+          "source_license": null,
+          "citation": null,
+          "parts": null
+        },
+        "bytes": 321992,
+        "sha256": "c2b7e567da33a8a98506949d61c1ad226ac940b7ef8f02e6ed309e12955d1a43",
+        "preview": "Αἰγύπτιος Egyptian. · G124 Αἰθίοψ an Ethiopian, Abyssinian. · G128 Αἰνέας Aeneas, a citizen of Lydda. · G132 Αἰνών Aenon; Eusebius and Jerome place this site 8 (Roman) miles south of Scythopolis near the Jordan. · G137 Αἴγυπτος Egypt. · G125 Αὐγοῦστος Augustus"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0690.phi001.perseus-eng2",
+          "title": "Eclogues",
+          "author": "Vergil",
+          "language": "English",
+          "edition": "James Rhoades, 1921",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "passages",
+          "kind": "translation",
+          "work": "phi0690.phi001",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": "James Rhoades",
+          "translated_from": "phi0690.phi001.perseus-lat2",
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi001/phi0690.phi001.perseus-eng2.xml",
+          "source_license": "CC BY-SA 4.0",
+          "citation": "Verg. Ecl.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Poem",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 25336,
+        "sha256": "b250784303bda61250415a2a898a6817bf6aa830f505823c5d78b603d4b9afe0",
+        "preview": "MELIBOEUS You, Tityrus, 'neath a broad beech-canopy reclining, on the slender oat rehearse your silvan ditties: I from my sweet fields, and home's familiar bounds, even now depart. Exiled from home am I; while, Tityrus, you sit careless in the shade, and, at y"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0690.phi001.perseus-lat2",
+          "title": "Eclogues",
+          "author": "Vergil",
+          "language": "Latin",
+          "edition": "J. B. Greenough, 1881",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0690.phi001",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "J. B. Greenough",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi001/phi0690.phi001.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Verg. Ecl.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Poem",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 21136,
+        "sha256": "e10c8107b9e1f55a5a8b61fb747e7ecff7c24d7bfbe528403f76707021abbd49",
+        "preview": "Meliboeus Tityre, tu patulae recubans sub tegmine fagi silvestrem tenui Musam meditaris avena; nos patriae fines et dulcia linquimus arva: nos patriam fugimus; tu, Tityre, lentus in umbra formosam resonare doces Amaryllida silvas. Tityrus O Meliboee, deus nobi"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "ritchie.fabulae.text.8997",
+          "title": "Fabulae Faciles: A First Latin Reader",
+          "author": "Francis Ritchie",
+          "language": "Latin",
+          "edition": "Text edition · Easy stories",
+          "credit": "Transcribed by Karl Hagen, Tapio Riikonen and the Online Distributed Proofreading Team · eBook 8997",
+          "aliases": [
+            "starter",
+            "Latin reader",
+            "Easy stories",
+            "beginner",
+            "mythology",
+            "Perseus",
+            "Hercules"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "ritchie.fabulae",
+          "version": "1.0.0",
+          "scheme": "ritchie.fabulae.parts",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "John Copeland Kirtland, Jr.",
+          "publisher": null,
+          "description": "Start with Perseus 1, The Ark. All 100 graded sections across four myths, with the editor’s notes and vocabulary.",
+          "date": null,
+          "license": "Public domain in the USA",
+          "rights_holder": "Public domain (US)",
+          "source": "https://www.gutenberg.org/ebooks/8997",
+          "source_license": null,
+          "citation": "Fabulae Faciles",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Intro",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "Perseus",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "Hercules",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "Argonauts",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "Ulysses",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "Notes",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "Words",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 98953,
+        "sha256": "ab4e8a1c964735a732471f8e572875c393482b0881d75c83b9323f24e8668572",
+        "preview": "RITCHIE'S FABULAE FACILES A FIRST LATIN READER EDITED WITH NOTES AND A VOCABULARY BY JOHN COPELAND KIRTLAND, Jr. Professor of Latin in The Phillips Exeter Academy THE LITTLE THAT IS MINE IN THIS LITTLE BOOK I GRATEFULLY DEDICATE TO PROFESSOR JOSEPH HETHERINGTO"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0690.phi002.perseus-lat2",
+          "title": "Georgics",
+          "author": "Vergil",
+          "language": "Latin",
+          "edition": "J. B. Greenough, 1881",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0690.phi002",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "J. B. Greenough",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Verg. G.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 51720,
+        "sha256": "87d16168654cd3c2c8560404c80cfc078eb7421fd6634f26e6bebd0cff9fef3b",
+        "preview": "Quid faciat laetas segetes, quo sidere terram vertere, Maecenas, ulmisque adiungere vitis conveniat, quae cura boum, qui cultus habendo sit pecori, apibus quanta experientia parcis, hinc canere incipiam. Vos, o clarissima mundi lumina, labentem caelo quae duci"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "bible.nt.nestle1904",
+          "title": "Greek New Testament",
+          "author": "Various authors",
+          "language": "Ancient Greek",
+          "edition": "Nestle 1904",
+          "credit": "Nestle 1904 · Diego Renato dos Santos · Morphology by Ulrik Sandborg-Petersen after Maurice Robinson (CC0)",
+          "aliases": [
+            "Bible",
+            "Koine",
+            "New Testament",
+            "Matthew",
+            "Mark",
+            "Luke",
+            "John",
+            "Acts",
+            "Romans",
+            "1 Corinthians",
+            "2 Corinthians",
+            "Galatians",
+            "Ephesians",
+            "Philippians",
+            "Colossians",
+            "1 Thessalonians",
+            "2 Thessalonians",
+            "1 Timothy",
+            "2 Timothy",
+            "Titus",
+            "Philemon",
+            "Hebrews",
+            "James",
+            "1 Peter",
+            "2 Peter",
+            "1 John",
+            "2 John",
+            "3 John",
+            "Jude",
+            "Revelation"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "bible.nt",
+          "version": "1.0.0",
+          "scheme": "bible.book-chapter-verse",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Eberhard Nestle",
+          "publisher": null,
+          "description": "All 27 books in Koine Greek. Pair with the Berean Standard Bible and Dodson’s lexicon.",
+          "date": null,
+          "license": "Public domain",
+          "rights_holder": "None (public domain)",
+          "source": "https://github.com/biblicalhumanities/Nestle1904/tree/713f28a3b7d4d66132f5aa809fa223fe79762e5d/morph",
+          "source_license": null,
+          "citation": null,
+          "parts": [
+            {
+              "number": 1,
+              "label": "Matthew",
+              "author": null,
+              "citation": "Matthew",
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "Mark",
+              "author": null,
+              "citation": "Mark",
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "Luke",
+              "author": null,
+              "citation": "Luke",
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "John",
+              "author": null,
+              "citation": "John",
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "Acts",
+              "author": null,
+              "citation": "Acts",
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "Romans",
+              "author": null,
+              "citation": "Romans",
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "1 Corinthians",
+              "author": null,
+              "citation": "1 Corinthians",
+              "zero_label": null
+            },
+            {
+              "number": 8,
+              "label": "2 Corinthians",
+              "author": null,
+              "citation": "2 Corinthians",
+              "zero_label": null
+            },
+            {
+              "number": 9,
+              "label": "Galatians",
+              "author": null,
+              "citation": "Galatians",
+              "zero_label": null
+            },
+            {
+              "number": 10,
+              "label": "Ephesians",
+              "author": null,
+              "citation": "Ephesians",
+              "zero_label": null
+            },
+            {
+              "number": 11,
+              "label": "Philippians",
+              "author": null,
+              "citation": "Philippians",
+              "zero_label": null
+            },
+            {
+              "number": 12,
+              "label": "Colossians",
+              "author": null,
+              "citation": "Colossians",
+              "zero_label": null
+            },
+            {
+              "number": 13,
+              "label": "1 Thessalonians",
+              "author": null,
+              "citation": "1 Thessalonians",
+              "zero_label": null
+            },
+            {
+              "number": 14,
+              "label": "2 Thessalonians",
+              "author": null,
+              "citation": "2 Thessalonians",
+              "zero_label": null
+            },
+            {
+              "number": 15,
+              "label": "1 Timothy",
+              "author": null,
+              "citation": "1 Timothy",
+              "zero_label": null
+            },
+            {
+              "number": 16,
+              "label": "2 Timothy",
+              "author": null,
+              "citation": "2 Timothy",
+              "zero_label": null
+            },
+            {
+              "number": 17,
+              "label": "Titus",
+              "author": null,
+              "citation": "Titus",
+              "zero_label": null
+            },
+            {
+              "number": 18,
+              "label": "Philemon",
+              "author": null,
+              "citation": "Philemon",
+              "zero_label": null
+            },
+            {
+              "number": 19,
+              "label": "Hebrews",
+              "author": null,
+              "citation": "Hebrews",
+              "zero_label": null
+            },
+            {
+              "number": 20,
+              "label": "James",
+              "author": null,
+              "citation": "James",
+              "zero_label": null
+            },
+            {
+              "number": 21,
+              "label": "1 Peter",
+              "author": null,
+              "citation": "1 Peter",
+              "zero_label": null
+            },
+            {
+              "number": 22,
+              "label": "2 Peter",
+              "author": null,
+              "citation": "2 Peter",
+              "zero_label": null
+            },
+            {
+              "number": 23,
+              "label": "1 John",
+              "author": null,
+              "citation": "1 John",
+              "zero_label": null
+            },
+            {
+              "number": 24,
+              "label": "2 John",
+              "author": null,
+              "citation": "2 John",
+              "zero_label": null
+            },
+            {
+              "number": 25,
+              "label": "3 John",
+              "author": null,
+              "citation": "3 John",
+              "zero_label": null
+            },
+            {
+              "number": 26,
+              "label": "Jude",
+              "author": null,
+              "citation": "Jude",
+              "zero_label": null
+            },
+            {
+              "number": 27,
+              "label": "Revelation",
+              "author": null,
+              "citation": "Revelation",
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 425798,
+        "sha256": "2f0bc2d49e086dc406748d3694449b5d744908fdbb16fa36dec5850fb70f1896",
+        "preview": "Βίβλος γενέσεως Ἰησοῦ Χριστοῦ υἱοῦ Δαυεὶδ υἱοῦ Ἀβραάμ. Ἀβραὰμ ἐγέννησεν τὸν Ἰσαάκ, Ἰσαὰκ δὲ ἐγέννησεν τὸν Ἰακώβ, Ἰακὼβ δὲ ἐγέννησεν τὸν Ἰούδαν καὶ τοὺς ἀδελφοὺς αὐτοῦ, Ἰούδας δὲ ἐγέννησεν τὸν Φαρὲς καὶ τὸν Ζαρὰ ἐκ τῆς Θάμαρ, Φαρὲς δὲ ἐγέννησεν τὸν Ἐσρώμ, Ἐσρὼμ"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0016.tlg001.perseus-grc2",
+          "title": "Histories",
+          "author": "Herodotus",
+          "language": "Ancient Greek",
+          "edition": "A. D. Godley, 1920–25",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "tlg0016.tlg001",
+          "version": "1.0.0",
+          "scheme": "classics.book.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "A. D. Godley",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-grc2.xml",
+          "source_license": null,
+          "citation": "Hdt.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "1",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "2",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "4",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "5",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "6",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "7",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 8,
+              "label": "8",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 9,
+              "label": "9",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 618246,
+        "sha256": "ab273b6457c98c2d1ddc60af58e57611a1ade8c4cd254fb56803b81114ea683b",
+        "preview": "Ἡροδότου Ἁλικαρνησσέος ἱστορίης ἀπόδεξις ἥδε, ὡς μήτε τὰ γενόμενα ἐξ ἀνθρώπων τῷ χρόνῳ ἐξίτηλα γένηται, μήτε ἔργα μεγάλα τε καὶ θωμαστά, τὰ μὲν Ἕλλησι τὰ δὲ βαρβάροισι ἀποδεχθέντα, ἀκλεᾶ γένηται, τά τε ἄλλα καὶ διʼ ἣν αἰτίην ἐπολέμησαν ἀλλήλοισι. Περσέων μέν ν"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0012.tlg001.perseus-eng3",
+          "title": "Iliad",
+          "author": "Homer",
+          "language": "English",
+          "edition": "A. T. Murray, 1924–25",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "passages",
+          "kind": "translation",
+          "work": "tlg0012.tlg001",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": "A. T. Murray",
+          "translated_from": "tlg0012.tlg001.perseus-grc2",
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml",
+          "source_license": "CC BY-SA 4.0",
+          "citation": "Hom. Il.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 393338,
+        "sha256": "34fa1890ca663a14481a34d93f123fa4d9053748a742700df3299e4c6fb21f4b",
+        "preview": "The wrath sing, goddess, of Peleus' son, Achilles, that destructive wrath which brought countless woes upon the Achaeans, and sent forth to Hades many valiant souls of heroes, and made them themselves spoil for dogs and every bird; thus the plan of Zeus came t"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0012.tlg001.perseus-grc2",
+          "title": "Iliad",
+          "author": "Homer",
+          "language": "Ancient Greek",
+          "edition": "D. B. Monro and T. W. Allen, 1908–20",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "tlg0012.tlg001",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "D. B. Monro and T. W. Allen",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml",
+          "source_license": null,
+          "citation": "Hom. Il.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 436481,
+        "sha256": "03038f94dc01c20d24b30505f83d0b2144c1b159b90573ef4a51aba842ffffec",
+        "preview": "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος οὐλομένην, ἣ μυρίʼ Ἀχαιοῖς ἄλγεʼ ἔθηκε, πολλὰς δʼ ἰφθίμους ψυχὰς Ἄϊδι προΐαψεν ἡρώων, αὐτοὺς δὲ ἑλώρια τεῦχε κύνεσσιν οἰωνοῖσί τε πᾶσι, Διὸς δʼ ἐτελείετο βουλή, ἐξ οὗ δὴ τὰ πρῶτα διαστήτην ἐρίσαντε Ἀτρεΐδης τε ἄναξ ἀνδρῶν καὶ "
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0474.phi013.perseus-lat2",
+          "title": "In Catilinam",
+          "author": "Marcus Tullius Cicero",
+          "language": "Latin",
+          "edition": "A. C. Clark, 1908",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0474.phi013",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "A. C. Clark",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Cic. Catil.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Speech",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 34383,
+        "sha256": "84913714ebc535f2ca78d907ef999f5872e01a7e3c86e076dba5b10f6aeeb2e3",
+        "preview": "quo usque tandem abutere, Catilina, patientia nostra? quam diu etiam furor iste tuus nos eludet? quem ad finem sese effrenata iactabit audacia? nihilne te nocturnum praesidium Palati, nihil urbis vigiliae, nihil timor populi, nihil concursus bonorum omnium, ni"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "wikibooks.latein.anfang",
+          "title": "Latein · Anfängerkurs",
+          "author": "Wikibooks-Autoren",
+          "language": "Latin → German",
+          "edition": "Wikibooks · Deutsch",
+          "credit": "Wikibooks · Deutschsprachige Wikibooks-Autoren · CC BY-SA 4.0",
+          "aliases": [
+            "Deutsch",
+            "Wikibooks",
+            "Lateinkurs"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "wikibooks.latein.anfang",
+          "version": "1.0.0",
+          "scheme": "wikibooks.latein.anfang",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Wikibooks contributors",
+          "source": "https://de.wikibooks.org/wiki/Latein/_Anf%C3%A4ngerkurs/_Lektionen",
+          "source_license": null,
+          "citation": "Latein · Anfängerkurs",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Lektion",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 72950,
+        "sha256": "782a8d3af05de8d0c43fa509faec1dcc5a1c5f6b996ddc21169ddb0c717551ca",
+        "preview": "Latein: Lektion 1 Willkommen in der ersten Lektion. Bevor Sie beginnen, ist es ratsam sich die Einführung durchzulesen. Hier lernen Sie die ersten Sätze zusammen mit der deutschen Übersetzung kennen. Hodie Tullia et Iulius in forum properant. Ibi Marcus amicus"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "wikibooks.latein.grammatik",
+          "title": "Latein · Grammatik",
+          "author": "Wikibooks-Autoren",
+          "language": "Latin → German",
+          "edition": "Wikibooks · Deutsch",
+          "credit": "Wikibooks · Deutschsprachige Wikibooks-Autoren · CC BY-SA 4.0",
+          "aliases": [
+            "Deutsch",
+            "Wikibooks",
+            "Grammatik"
+          ],
+          "format": "topics",
+          "kind": "grammar",
+          "work": "wikibooks.latein.grammatik",
+          "version": "1.0.0",
+          "scheme": "wikibooks.latein.grammatik",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Wikibooks contributors",
+          "source": "https://de.wikibooks.org/wiki/Latein/_Grammatik",
+          "source_license": null,
+          "citation": "Latein · Grammatik",
+          "parts": null
+        },
+        "bytes": 62520,
+        "sha256": "d82a550902b71a724b56a30707b3d0d0bf922920486d675b9c8a1cc0c4fbd52e",
+        "preview": "1 Substantiv Übersicht der Deklinationen Im Lateinischen gibt es 7 verschiedene Arten, Substantive zu deklinieren: 1. A-Deklination (1. Deklination): diese Deklination ist meist weiblich und hat Nom. Sg. typischer Weise die Endung -a (z.B. domin-a = „die Herri"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "freedict.lat-deu",
+          "title": "Lateinisch-Deutsch · FreeDict",
+          "author": "Sebastian Humenda",
+          "language": "Latin → German",
+          "edition": "FreeDict 1.0.3",
+          "credit": "© 2009–2017 Sebastian Humenda · FreeDict · GPL-3.0-or-later",
+          "aliases": null,
+          "format": "entries",
+          "kind": "dictionary",
+          "work": "freedict.lat-deu",
+          "version": "1.0.0",
+          "scheme": "headword",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "GPL-3.0-or-later",
+          "rights_holder": "Sebastian Humenda",
+          "source": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/lat-deu/lat-deu.tei",
+          "source_license": null,
+          "citation": "FreeDict",
+          "parts": null
+        },
+        "bytes": 259009,
+        "sha256": "367197fe664b700cd661161c3fd73ac005d998a6a2de3c99777a0cc048fd3fbc",
+        "preview": "ne nachgestellter Partikel zum Anzeigen einer Frage, Fragepartikel ? ve Wortsuffix zur Fragebildung, oder optimus adj am Besten, bonus Aethiopicus adj m äthiopisch, afrikanisch Afer n sg m Ägypter wurden nicht mit diesem Begriff bezeichnet, Nordafrikaner, Kart"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "dooge.latin.text.18251",
+          "title": "Latin for Beginners",
+          "author": "Benjamin L. D’Ooge",
+          "language": "Latin → English",
+          "edition": "Course · Beginner",
+          "credit": "Transcribed by Louise Hope, Dave Maddock and the Online Distributed Proofreading Team · eBook 18251",
+          "aliases": [
+            "starter",
+            "Latin reader",
+            "Beginner",
+            "first lessons",
+            "exercises",
+            "1911",
+            "course",
+            "structured publication"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "dooge.latin",
+          "version": "1.4.1",
+          "scheme": "dooge.latin.parts",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": "Ginn and Company",
+          "description": "Choose Study for a Desk with 79 Latin lessons, both dictionaries, grammar, footnotes, exercises and a Notebook. Read the complete text including readings and appendices.",
+          "date": null,
+          "license": "Public domain in the USA",
+          "rights_holder": "Public domain (US)",
+          "source": "https://www.gutenberg.org/ebooks/18251",
+          "source_license": null,
+          "citation": "Latin for Beginners",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Intro",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "Sounds",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "Lessons",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "Reading",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "Appendix",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "Words",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "Index",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 460568,
+        "sha256": "a34080d2beb24d116904a0cbf054fd1494286f9f73c4ed81137c3196b2e45a96",
+        "preview": "LATIN FOR BEGINNERS BY BENJAMIN L. D’OOGE, Ph.D. Professor in the Michigan State Normal College Ginn and Company Boston · New York · Chicago · London Copyright, 1909, 1911 by Benjamin L. D’Ooge Entered at Stationers’ Hall All Rights Reserved 013.4 The Athenæum"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "bible.nt.luther1912",
+          "title": "Lutherbibel · Neues Testament",
+          "author": "Verschiedene Autoren",
+          "language": "German",
+          "edition": "1912",
+          "credit": "Lutherbibel 1912 · eBible.org · Public domain",
+          "aliases": [
+            "Deutsch",
+            "Bible",
+            "Bibel",
+            "Matthäus",
+            "Markus",
+            "Lukas",
+            "Johannes",
+            "Apostelgeschichte",
+            "Römer",
+            "1. Korinther",
+            "2. Korinther",
+            "Galater",
+            "Epheser",
+            "Philipper",
+            "Kolosser",
+            "1. Thessalonicher",
+            "2. Thessalonicher",
+            "1. Timotheus",
+            "2. Timotheus",
+            "Titus",
+            "Philemon",
+            "Hebräer",
+            "Jakobus",
+            "1. Petrus",
+            "2. Petrus",
+            "1. Johannes",
+            "2. Johannes",
+            "3. Johannes",
+            "Judas",
+            "Offenbarung"
+          ],
+          "format": "passages",
+          "kind": "translation",
+          "work": "bible.nt",
+          "version": "1.0.0",
+          "scheme": "bible.book-chapter-verse",
+          "distribution": "community",
+          "translator": "Martin Luther",
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "Public domain",
+          "rights_holder": "None (public domain)",
+          "source": "https://ebible.org/deu1912/",
+          "source_license": "Public domain",
+          "citation": null,
+          "parts": [
+            {
+              "number": 1,
+              "label": "Matthäus",
+              "author": null,
+              "citation": "Matthäus",
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "Markus",
+              "author": null,
+              "citation": "Markus",
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "Lukas",
+              "author": null,
+              "citation": "Lukas",
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "Johannes",
+              "author": null,
+              "citation": "Johannes",
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "Apostelgeschichte",
+              "author": null,
+              "citation": "Apostelgeschichte",
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "Römer",
+              "author": null,
+              "citation": "Römer",
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "1. Korinther",
+              "author": null,
+              "citation": "1. Korinther",
+              "zero_label": null
+            },
+            {
+              "number": 8,
+              "label": "2. Korinther",
+              "author": null,
+              "citation": "2. Korinther",
+              "zero_label": null
+            },
+            {
+              "number": 9,
+              "label": "Galater",
+              "author": null,
+              "citation": "Galater",
+              "zero_label": null
+            },
+            {
+              "number": 10,
+              "label": "Epheser",
+              "author": null,
+              "citation": "Epheser",
+              "zero_label": null
+            },
+            {
+              "number": 11,
+              "label": "Philipper",
+              "author": null,
+              "citation": "Philipper",
+              "zero_label": null
+            },
+            {
+              "number": 12,
+              "label": "Kolosser",
+              "author": null,
+              "citation": "Kolosser",
+              "zero_label": null
+            },
+            {
+              "number": 13,
+              "label": "1. Thessalonicher",
+              "author": null,
+              "citation": "1. Thessalonicher",
+              "zero_label": null
+            },
+            {
+              "number": 14,
+              "label": "2. Thessalonicher",
+              "author": null,
+              "citation": "2. Thessalonicher",
+              "zero_label": null
+            },
+            {
+              "number": 15,
+              "label": "1. Timotheus",
+              "author": null,
+              "citation": "1. Timotheus",
+              "zero_label": null
+            },
+            {
+              "number": 16,
+              "label": "2. Timotheus",
+              "author": null,
+              "citation": "2. Timotheus",
+              "zero_label": null
+            },
+            {
+              "number": 17,
+              "label": "Titus",
+              "author": null,
+              "citation": "Titus",
+              "zero_label": null
+            },
+            {
+              "number": 18,
+              "label": "Philemon",
+              "author": null,
+              "citation": "Philemon",
+              "zero_label": null
+            },
+            {
+              "number": 19,
+              "label": "Hebräer",
+              "author": null,
+              "citation": "Hebräer",
+              "zero_label": null
+            },
+            {
+              "number": 20,
+              "label": "Jakobus",
+              "author": null,
+              "citation": "Jakobus",
+              "zero_label": null
+            },
+            {
+              "number": 21,
+              "label": "1. Petrus",
+              "author": null,
+              "citation": "1. Petrus",
+              "zero_label": null
+            },
+            {
+              "number": 22,
+              "label": "2. Petrus",
+              "author": null,
+              "citation": "2. Petrus",
+              "zero_label": null
+            },
+            {
+              "number": 23,
+              "label": "1. Johannes",
+              "author": null,
+              "citation": "1. Johannes",
+              "zero_label": null
+            },
+            {
+              "number": 24,
+              "label": "2. Johannes",
+              "author": null,
+              "citation": "2. Johannes",
+              "zero_label": null
+            },
+            {
+              "number": 25,
+              "label": "3. Johannes",
+              "author": null,
+              "citation": "3. Johannes",
+              "zero_label": null
+            },
+            {
+              "number": 26,
+              "label": "Judas",
+              "author": null,
+              "citation": "Judas",
+              "zero_label": null
+            },
+            {
+              "number": 27,
+              "label": "Offenbarung",
+              "author": null,
+              "citation": "Offenbarung",
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 411313,
+        "sha256": "69b8c8615956535a7b42db4931a13abf77f7d4cb229ebfa6903d33845e44fc82",
+        "preview": "Dies ist das Buch von der Geburt Jesu Christi, der da ist ein Sohn Davids, des Sohnes Abrahams. Abraham zeugte Isaak. Isaak zeugte Jakob. Jakob zeugte Juda und seine Brüder. Juda zeugte Perez und Serah von Thamar. Perez zeugte Hezron. Hezron zeugte Ram. Ram ze"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0959.phi006.perseus-lat2",
+          "title": "Metamorphoses",
+          "author": "Ovid",
+          "language": "Latin",
+          "edition": "Hugo Magnus, 1892",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0959.phi006",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Hugo Magnus",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Ov. Met.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 279028,
+        "sha256": "bbd720cce14ba92e8574ee74db4ac7954610c57fcccce34b061fbc65a7c52c6e",
+        "preview": "In nova fert animus mutatas dicere formas corpora; di, coeptis (nam vos mutastis et illas) adspirate meis primaque ab origine mundi ad mea perpetuum deducite tempora carmen. Ante mare et terras et quod tegit omnia caelum unus erat toto naturae vultus in orbe, "
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "bennett.latin.1918",
+          "title": "New Latin Grammar",
+          "author": "Charles E. Bennett",
+          "language": "Latin → English",
+          "edition": null,
+          "credit": "Charles E. Bennett, 1918 · Transcribed by Nathan Gibson, Keith Edkins and the Online Distributed Proofreading Team · eBook 15665",
+          "aliases": null,
+          "format": "topics",
+          "kind": "grammar",
+          "work": "bennett.latin.1918",
+          "version": "1.0.0",
+          "scheme": "bennett.latin.1918",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": "Latin grammar in English. Includes the introduction, §§ 1–375, indexes and footnotes. Search by section number or phrase.",
+          "date": null,
+          "license": "Public domain in the USA",
+          "rights_holder": "Public domain (US)",
+          "source": "https://www.gutenberg.org/ebooks/15665",
+          "source_license": null,
+          "citation": "Bennett",
+          "parts": null
+        },
+        "bytes": 192339,
+        "sha256": "11c532b893bc6153108f86b3791515590b2f4a63b5ad44e14ef19c910072e57d",
+        "preview": "Preface New Latin Grammar NEW LATIN GRAMMAR BY CHARLES E. BENNETT Goldwin Smith Professor of Latin in Cornell University Quicquid praecipies, esto brevis, ut cito dicta Percipiant animi dociles teneantque fideles: Omne supervacuum pleno de pectore manat. —HORA"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0893.phi001.perseus-lat2",
+          "title": "Odes",
+          "author": "Horace",
+          "language": "Latin",
+          "edition": "Paul Shorey and Gordon Laing, 1919",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "phi0893.phi001",
+          "version": "1.0.0",
+          "scheme": "classics.book.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Paul Shorey and Gordon Laing",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0893/phi001/phi0893.phi001.perseus-lat2.xml",
+          "source_license": null,
+          "citation": "Hor. Carm.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "1",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "2",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "4",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 52696,
+        "sha256": "dd7a3bd72c13870cb3d944986afb0e855296a080f6af9b56be187138ba91efe1",
+        "preview": "Maecenas atavis edite regibus, o et praesidium et dulce decus meum: sunt quos curriculo pulverem Olympicum collegisse iuvat metaque fervidis evitata rotis palmaque nobilis terrarum dominos evehit ad deos; hunc, si mobilium turba Quiritium certat tergeminis tol"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0012.tlg002.perseus-eng3",
+          "title": "Odyssey",
+          "author": "Homer",
+          "language": "English",
+          "edition": "A. T. Murray, 1919",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "passages",
+          "kind": "translation",
+          "work": "tlg0012.tlg002",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": "A. T. Murray",
+          "translated_from": "tlg0012.tlg002.perseus-grc2",
+          "editor": null,
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml",
+          "source_license": "CC BY-SA 4.0",
+          "citation": "Hom. Od.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 292628,
+        "sha256": "f2eb94408913b02b16ba227f1308394b42335a1457e35ffbe421e7690e92c22b",
+        "preview": "Tell me, O Muse, of the man of many devices, who wandered full many ways after he had sacked the sacred citadel of Troy. Many were the men whose cities he saw and whose mind he learned, aye, and many the woes he suffered in his heart upon the sea,seeking to wi"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "tlg0012.tlg002.perseus-grc2",
+          "title": "Odyssey",
+          "author": "Homer",
+          "language": "Ancient Greek",
+          "edition": "A. T. Murray, 1919",
+          "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+          "aliases": null,
+          "format": "sections",
+          "kind": "book",
+          "work": "tlg0012.tlg002",
+          "version": "1.0.0",
+          "scheme": "classics.division.passage",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "A. T. Murray",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-SA 4.0",
+          "rights_holder": "Trustees of Tufts University",
+          "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml",
+          "source_license": null,
+          "citation": "Hom. Od.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Book",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 333479,
+        "sha256": "1419dbd597233958bef3bd576cd7a27c9f734d61b89709acc4517f61e7fb878b",
+        "preview": "ἄνδρα μοι ἔννεπε, μοῦσα, πολύτροπον, ὃς μάλα πολλὰ πλάγχθη, ἐπεὶ Τροίης ἱερὸν πτολίεθρον ἔπερσεν· πολλῶν δʼ ἀνθρώπων ἴδεν ἄστεα καὶ νόον ἔγνω, πολλὰ δʼ ὅ γʼ ἐν πόντῳ πάθεν ἄλγεα ὃν κατὰ θυμόν, ἀρνύμενος ἥν τε ψυχὴν καὶ νόστον ἑταίρων. ἀλλʼ οὐδʼ ὣς ἑτάρους ἐρρύ"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "lhomond.viri.text.33311",
+          "title": "Selections from Viri Romae",
+          "author": "C. F. L’Homond",
+          "language": "Latin",
+          "edition": "Text edition · Roman history",
+          "credit": "Transcribed by Louise Hope, Juliet Sutherland and the Online Distributed Proofreading Team · eBook 33311",
+          "aliases": [
+            "starter",
+            "Latin reader",
+            "Roman history",
+            "biography",
+            "intermediate",
+            "Romulus"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "lhomond.viri",
+          "version": "1.0.0",
+          "scheme": "lhomond.viri.parts",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Robert Arrowsmith and Charles Knapp",
+          "publisher": "American Book Company",
+          "description": "Open Lives 1 for Romulus and Remus. All 30 selections in this school edition, including the plain and annotated readings, exercises, vocabulary and references.",
+          "date": null,
+          "license": "Public domain in the USA",
+          "rights_holder": "Public domain (US)",
+          "source": "https://www.gutenberg.org/ebooks/33311",
+          "source_license": null,
+          "citation": "Selections from Viri Romae",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Intro",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "Lives",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "Words",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "References",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 314030,
+        "sha256": "fc88f57e700e8d6f2432641b6da9f04943888957a8707bf7b9149e0e3d666db0",
+        "preview": "SELECTIONS from VIRI ROMAE Edited By ROBERT ARROWSMITH, Ph.D. Late Professor Of Greek And Latin, Teachers College and CHARLES KNAPP, Ph.D. Instructor In Latin, Barnard College [Decoration] New York ·:· Cincinnati ·:· Chicago AMERICAN BOOK COMPANY Copyright, 18"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "gellius.stories.text.25861",
+          "title": "Stories from Aulus Gellius",
+          "author": "Aulus Gellius",
+          "language": "Latin",
+          "edition": "Text edition · Short stories",
+          "credit": "Transcribed by Louise Hope, Anna Tuinman, Ted Garvin and the Online Distributed Proofreading Team · eBook 25861",
+          "aliases": [
+            "starter",
+            "Latin reader",
+            "Short stories",
+            "1888",
+            "Noctes Atticae",
+            "intermediate"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "gellius.stories",
+          "version": "1.0.0",
+          "scheme": "gellius.stories.parts",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "G. H. Nall",
+          "publisher": "Macmillan and Co.",
+          "description": "Open Stories 1 for Vergil and his poems. Forty short adaptations with English introductions, notes, exercises and two vocabularies.",
+          "date": null,
+          "license": "Public domain in the USA",
+          "rights_holder": "Public domain (US)",
+          "source": "https://www.gutenberg.org/ebooks/25861",
+          "source_license": null,
+          "citation": "Stories from Aulus Gellius",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Intro",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "Stories",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "Notes",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "Exercises",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "Words",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "Index",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 120795,
+        "sha256": "42598d4d1be18130186a4ba39467e7934645b28d5b475485673fcfdd6ddfe716",
+        "preview": "STORIES FROM AULUS GELLIUS, Being Selections And Adaptations From The NOCTES ATTICAE, Edited With Notes Exercises And Vocabularies For The Use Of Lower Forms By The REV. G. H. NALL, M.A., Assistant Master At Westminster School. +London:+ MACMILLAN AND CO., AND"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "white.first.umkc",
+          "title": "The First Greek Book",
+          "author": "John Williams White",
+          "language": "Ancient Greek → English",
+          "edition": "1896 · UMKC digital tutorial",
+          "credit": "Jeff Rydberg-Cox · University of Missouri–Kansas City · CC BY-NC-SA 4.0",
+          "aliases": [
+            "Ancient Greek",
+            "Classical Greek",
+            "Attic",
+            "Xenophon",
+            "Anabasis",
+            "starter",
+            "beginner"
+          ],
+          "format": "sections",
+          "kind": "book",
+          "work": "white.first",
+          "version": "1.0.1",
+          "scheme": "white.lesson.paragraph",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": "Jeff Rydberg-Cox",
+          "publisher": null,
+          "description": null,
+          "date": null,
+          "license": "CC BY-NC-SA 4.0",
+          "rights_holder": "Jeff Rydberg-Cox · UMKC",
+          "source": "https://daedalus.umkc.edu/FirstGreekBook/",
+          "source_license": null,
+          "citation": "White",
+          "parts": [
+            {
+              "number": 1,
+              "label": "Lesson",
+              "author": null,
+              "citation": null,
+              "zero_label": null
+            }
+          ]
+        },
+        "bytes": 496889,
+        "sha256": "48e47abdf106ad11113c19eddf3aeb27cadf9c5a9874034b153cbb00a0f5d540",
+        "preview": "Lesson 1: The Greek Alphabet, Vowels, Consonants, and Diphthongs The Greek Alphabet 1. The Greek Alphabet has twenty-four letters. Form Phonetic Value Name Α, α papa, father Alpha Β, β bed Beta Γ, γ go or sing (10) Gamma Δ, δ do Delta Ε, ε met Epsilon Ζ, ζ adz"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "phi0448.phi001.mcdevitte.10657",
+          "title": "The War in Gaul",
+          "author": "C. Iulius Caesar · A. Hirtius",
+          "language": "English",
+          "edition": "Everyman’s Library 702, 1915 · Books I–VIII",
+          "credit": "W. A. McDevitte · eBook 10657 · Public domain in the USA",
+          "aliases": [
+            "De bello Gallico",
+            "Bellum Gallicum",
+            "Gallic War",
+            "Julius Caesar",
+            "W. A. MacDevitt"
+          ],
+          "format": "passages",
+          "kind": "translation",
+          "work": "phi0448.phi001",
+          "version": "1.0.1",
+          "scheme": "caes.gal.book-chapter-section",
+          "distribution": "community",
+          "translator": "W. A. McDevitte",
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": "Parallel reading uses estimated Latin section breaks. English citations follow the printed chapter numbering.",
+          "date": null,
+          "license": "Public domain in the USA",
+          "rights_holder": "None (US public domain)",
+          "source": "https://www.gutenberg.org/ebooks/10657",
+          "source_license": "Public domain in the USA",
+          "citation": "Caes. Gal.",
+          "parts": [
+            {
+              "number": 1,
+              "label": "I",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 2,
+              "label": "II",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 3,
+              "label": "III",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 4,
+              "label": "IV",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 5,
+              "label": "V",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 6,
+              "label": "VI",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 7,
+              "label": "VII",
+              "author": "C. Iulius Caesar",
+              "citation": null,
+              "zero_label": null
+            },
+            {
+              "number": 8,
+              "label": "VIII",
+              "author": "A. Hirtius",
+              "citation": "Hirt. Gal.",
+              "zero_label": "Pref."
+            }
+          ]
+        },
+        "bytes": 187567,
+        "sha256": "17265370c2e753097c6a25b12183226e6144f5cce90f271214cb47d371e72ba4",
+        "preview": "All Gaul is divided into three parts, one of which the Belgae inhabit, the Aquitani another, those who in their own language are called Celts, in ours Gauls, the third. All these differ from each other in language, customs and laws. The river Garonne separates"
+      },
+      {
+        "meta": {
+          "schema": 1,
+          "dependencies": [],
+          "id": "whitaker.words.la.en",
+          "title": "Whitaker’s WORDS",
+          "author": "William A. Whitaker",
+          "language": "Latin → English",
+          "edition": null,
+          "credit": "William A. Whitaker · WORDS · e958a5b",
+          "aliases": null,
+          "format": "words",
+          "kind": "dictionary",
+          "work": "whitaker.words.la.en",
+          "version": "1.0.0",
+          "scheme": "whitaker.words.la.en",
+          "distribution": "community",
+          "translator": null,
+          "translated_from": null,
+          "editor": null,
+          "publisher": null,
+          "description": "Latin–English definitions, inflection analysis, declensions and conjugations. Uses the LanguageOS implementation of a subset of WORDS.",
+          "date": null,
+          "license": "Permission for all uses · see LICENCE.txt",
+          "rights_holder": "William A. Whitaker",
+          "source": "https://github.com/mk270/whitakers-words/tree/e958a5bbc17327884dacfcfe8ec5df789a30eaa4",
+          "source_license": null,
+          "citation": "WORDS",
+          "parts": null
+        },
+        "bytes": 1160689,
+        "sha256": "81f7784ec2392a1fe224aa668e5f65cc2143d3b2b9a66d16aa66000d1bfbe897",
+        "preview": "Latin–English definitions, inflection analysis, declensions and conjugations. Uses the LanguageOS implementation of a subset of WORDS."
+      }
+    ]
+  },
+  "signature": [
+    78,
+    215,
+    107,
+    168,
+    14,
+    189,
+    244,
+    160,
+    215,
+    232,
+    156,
+    46,
+    29,
+    167,
+    137,
+    188,
+    220,
+    150,
+    234,
+    93,
+    163,
+    159,
+    102,
+    100,
+    189,
+    196,
+    203,
+    9,
+    27,
+    73,
+    16,
+    77,
+    125,
+    0,
+    161,
+    222,
+    95,
+    19,
+    66,
+    171,
+    199,
+    106,
+    210,
+    143,
+    125,
+    43,
+    23,
+    5,
+    4,
+    135,
+    162,
+    216,
+    215,
+    69,
+    254,
+    251,
+    98,
+    10,
+    88,
+    58,
+    17,
+    227,
+    221,
+    13
+  ]
+}

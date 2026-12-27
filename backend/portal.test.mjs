@@ -1,0 +1,127 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PGlite} from '@electric-sql/pglite';
+import {api} from './portal.mjs';
+import {validate} from './intake.mjs';
+
+const read = name => readFileSync(new URL(name,import.meta.url),'utf8');
+const m={schema:1,id:'test.author',work:'test.work',scheme:'plain',title:'Sample',language:'Latin',version:'1.0.0',
+  dependencies:[],kind:'book',format:'plain',author:'Example',source:'Example',rights_holder:'Example',credit:'Example',license:'CC0',distribution:'community'};
+const form = (meta=m)=>({files:{'manifest.json':JSON.stringify(meta),'text.txt':'Gallia est omnis divisa.'},evidence:'Test data',human:true,rights:true});
+
+test('intake rejects private, oversized, executable, malformed or incomplete packages',()=>{
+  for(const patch of [{distribution:'private'},{version:'0.1'},{source:''},{kind:'dictionary'},{id:'../x'},{kind:'translation'}]){
+    assert.throws(()=>validate(form({...m,...patch}).files));
+  }
+  for(const bad of [{'../a':'x'},{'demo.html':'x'},{'text.txt':'\0'},{'text.txt':'a'.repeat(8388609)}]){
+    assert.throws(()=>validate({...form().files,...bad}));
+  }
+});
+
+test('private review, ownership, editor decisions, quotas, feedback and edition history',async t=>{
+  const db=new PGlite();
+  t.after(()=>db.close());
+  await db.exec(read('schema.sql'));
+  await db.query('INSERT INTO library.snapshots(revision,document) VALUES (13,$1)',[read('../data/catalog/catalog.json')]);
+  await db.exec(read('portal.sql'));
+  await db.exec("CREATE ROLE los_portal; INSERT INTO community.editors VALUES ('ed',now());");
+  await db.exec(read('portal-grants.sql'));
+  await db.exec("SET ROLE los_portal");
+  await assert.rejects(db.exec("SELECT * FROM library.snapshots"));
+  await assert.rejects(db.exec("INSERT INTO community.editors VALUES ('evil',now())"));
+  const sql=async (strings,...args)=>(await db.query(strings.reduce((s,v,i)=>s+'$'+i+v),args)).rows;
+  const objects=new Map();
+  const limit={limit:async()=>({success:true})};
+  const env={ORIGIN:'https://example.test',WRITE_LIMIT:limit,FEEDBACK_LIMIT:limit,UPLOADS:{
+    async put(k,v){assert(!objects.has(k)); objects.set(k,v);return {};},
+    async get(k){return objects.has(k)?{arrayBuffer:()=>objects.get(k)}:null;},
+    async delete(k){objects.delete(k);}
+  }};
+  const call=async (id,path,body,origin=env.ORIGIN)=>{
+    const req=new Request(env.ORIGIN+'/api/'+path,{method:body?'POST':'GET',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const res=await api(req,env,()=>sql,async()=>id?{id}:null);
+    return res.json();
+  };
+  await assert.rejects(call(null,'me'),{status:401});
+  await assert.rejects(call('bob','submissions',form(),'https://evil.example'),{status:403});
+  await assert.rejects(call('bob','submissions',{...form(),human:false}),{status:400});
+  await assert.rejects(call('bob','submissions',form({...m,id:'bible.nt.nestle1904',version:'4.0.0'})),{status:409});
+  assert.equal(objects.size,0);
+  const a=await call('alice','submissions',form());
+  const path='submissions/'+a.id;
+  assert.equal((await call('ed','queue')).length,1);
+  assert.equal((await call('bob','submissions')).length,0);
+  await assert.rejects(call('bob',path),{status:404});
+  await assert.rejects(call('bob','queue'),{status:404});
+  await assert.rejects(call('bob','submissions',form()),{status:409});
+  assert.equal(objects.size,1);
+  assert.deepEqual(await call('ed',path),form().files);
+  const decision={state:'approved',sha:a.digest,reason:'Reviewed'};
+  await assert.rejects(call('alice',path,decision),{status:403});
+  await assert.rejects(call('ed',path,{...decision,sha:'other'}),{status:409});
+  await call('ed',path,{...decision,state:'changes'});
+  await assert.rejects(call('ed',path,decision),{status:409});
+  const b=await call('alice','submissions',form());
+  await call('ed','submissions/'+b.id,decision);
+  assert.equal((await call('alice','submissions')).find(r=>r.id===b.id).state,'approved');
+  const c=await call('ed','submissions',form({...m,id:'other'}));
+  await assert.rejects(call('ed','submissions/'+c.id,{...decision,sha:c.digest}),{status:403});
+  await call('ed','submissions/'+c.id,{state:'withdrawn',sha:c.digest});
+  assert(!objects.has('submissions/'+c.id));
+  await call(null,'feedback',{message:'Bigger Greek letters'});
+  assert.equal((await call('ed','feedback')).length,1);
+  await assert.rejects(call('bob','feedback'),{status:404});
+  for(let i=0;i<4;i++)await call('alice','submissions',form({...m,id:'test.'+i}));
+  await assert.rejects(call('alice','submissions',form({...m,id:'last'})),{status:429});
+});
+
+import {zipSync,strToU8} from 'fflate';
+import {matchesReview,reviewedFiles} from './review.mjs';
+import {digest} from './intake.mjs';
+test('only the approved file set matches a release',()=>{
+  const {files}=form(),{bytes,sha}=validate(files);
+  const row={edition:m.id,version:m.version,bytes:bytes.length,digest:sha,state:'approved'};
+  assert.deepEqual(reviewedFiles(row,bytes),files);
+  assert.throws(()=>reviewedFiles(row,bytes.subarray(1)));
+  function matches(data){
+    const archive=zipSync(Object.fromEntries(Object.entries(data).map(([key,value])=>[key,strToU8(value)])));
+    return matchesReview(row,files,{meta:m,bytes:archive.length,sha256:digest(archive)},archive);
+  }
+  assert.ok(matches(files));
+  assert.ok(!matches({...files,'README.md':'additional'}));
+  assert.ok(!matches({...files,'text.txt':'different'}));
+  row.state='pending';
+  assert.ok(!matches(files));
+});
+
+test('auth proxy scopes managed cookies and private routes require a matching verified session',async t=>{
+  const env={ORIGIN:'https://desk.example',AUTH_URL:'https://service.example/auth',
+    WRITE_LIMIT:{limit:async()=>({success:true})}};
+  const token='__Secure-neon-auth.session_token=test-session';
+  let identity={user:{id:'alice',emailVerified:true},session:{userId:'alice'}};
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    assert.equal(init.headers.get('Origin'),env.ORIGIN);
+    if(url===env.AUTH_URL+'/email-otp/verify-email'){
+      return Response.json({status:true},{headers:{'Set-Cookie':token+'; Domain=service.example; Path=/auth; Secure'}});
+    }
+    assert.equal(url,env.AUTH_URL+'/get-session');
+    assert.equal(init.headers.get('Cookie'),token);
+    return Response.json(identity);
+  });
+  const response=await api(new Request(env.ORIGIN+'/api/auth/email-otp/verify-email',
+    {method:'POST',headers:{origin:env.ORIGIN,'Content-Type':'application/json'},body:'{}'}),env);
+  const [cookie]=response.headers.getSetCookie();
+  assert.ok(cookie.startsWith(token+';'));
+  assert.doesNotMatch(cookie,/domain=/i);
+  assert.match(cookie,/HttpOnly/);
+  const me=async()=>api(new Request(env.ORIGIN+'/api/me',{headers:{cookie:token+'; unrelated=cookie'}}),
+    env,()=>async()=>[{editor:false}]);
+  assert.equal((await (await me()).json()).id,'alice');
+  identity.session.userId='someone-else';
+  await assert.rejects(me(),{status:401});
+  identity={user:{id:'alice',emailVerified:false},session:{userId:'alice'}};
+  await assert.rejects(me(),{status:401});
+  identity=null;
+  await assert.rejects(me(),{status:401});
+});

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "ritchie.fabulae.text.8997",
+  "work": "ritchie.fabulae",
+  "scheme": "ritchie.fabulae.parts",
+  "version": "1.0.0",
+  "dependencies": [],
+  "language": "Latin",
+  "title": "Fabulae Faciles: A First Latin Reader",
+  "author": "Francis Ritchie",
+  "edition": "Text edition · Easy stories",
+  "format": "sections",
+  "kind": "book",
+  "aliases": [
+    "starter",
+    "Latin reader",
+    "Easy stories",
+    "beginner",
+    "mythology",
+    "Perseus",
+    "Hercules"
+  ],
+  "credit": "Transcribed by Karl Hagen, Tapio Riikonen and the Online Distributed Proofreading Team · eBook 8997",
+  "license": "Public domain in the USA",
+  "rights_holder": "Public domain (US)",
+  "distribution": "community",
+  "source": "https://www.gutenberg.org/ebooks/8997",
+  "description": "Start with Perseus 1, The Ark. All 100 graded sections across four myths, with the editor’s notes and vocabulary.",
+  "citation": "Fabulae Faciles",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Intro"
+    },
+    {
+      "number": 2,
+      "label": "Perseus"
+    },
+    {
+      "number": 3,
+      "label": "Hercules"
+    },
+    {
+      "number": 4,
+      "label": "Argonauts"
+    },
+    {
+      "number": 5,
+      "label": "Ulysses"
+    },
+    {
+      "number": 6,
+      "label": "Notes"
+    },
+    {
+      "number": 7,
+      "label": "Words"
+    }
+  ],
+  "editor": "John Copeland Kirtland, Jr."
+}

@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "translation",
+ "format": "passages",
+ "language": "English",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "tlg0032.tlg006.perseus-eng2",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg006/tlg0032.tlg006.perseus-eng2.xml",
+ "translated_from": "tlg0032.tlg006.perseus-grc2",
+ "translator": "Carleton L. Brownson",
+ "edition": "Carleton L. Brownson, 1921–22",
+ "source_license": "CC BY-SA 4.0",
+ "work": "tlg0032.tlg006",
+ "title": "Anabasis",
+ "author": "Xenophon",
+ "citation": "Xen. An.",
+ "scheme": "classics.book.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "1"
+  },
+  {
+   "number": 2,
+   "label": "2"
+  },
+  {
+   "number": 3,
+   "label": "3"
+  },
+  {
+   "number": 4,
+   "label": "4"
+  },
+  {
+   "number": 5,
+   "label": "5"
+  },
+  {
+   "number": 6,
+   "label": "6"
+  },
+  {
+   "number": 7,
+   "label": "7"
+  }
+ ]
+}

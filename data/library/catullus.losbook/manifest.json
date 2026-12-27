@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Latin",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "phi0472.phi001.perseus-lat2",
+ "editor": "Elmer Truesdell Merrill",
+ "edition": "Elmer Truesdell Merrill, 1893",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0472/phi001/phi0472.phi001.perseus-lat2.xml",
+ "work": "phi0472.phi001",
+ "title": "Carmina",
+ "author": "Catullus",
+ "citation": "Catull.",
+ "scheme": "classics.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "Poem"
+  }
+ ]
+}

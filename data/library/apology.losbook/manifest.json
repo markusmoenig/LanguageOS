@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Ancient Greek",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "tlg0059.tlg002.perseus-grc2",
+ "editor": "John Burnet",
+ "edition": "John Burnet, 1905",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+ "work": "tlg0059.tlg002",
+ "title": "Apology",
+ "author": "Plato",
+ "citation": "Plat. Ap.",
+ "scheme": "classics.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "Page"
+  }
+ ]
+}

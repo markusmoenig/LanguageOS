@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "distribution": "community",
+  "dependencies": [],
+  "license": "Public domain",
+  "rights_holder": "None (public domain)",
+  "work": "bible.nt",
+  "scheme": "bible.book-chapter-verse",
+  "author": "Various authors",
+  "aliases": [
+    "Bible",
+    "Koine",
+    "New Testament",
+    "Matthew",
+    "Mark",
+    "Luke",
+    "John",
+    "Acts",
+    "Romans",
+    "1 Corinthians",
+    "2 Corinthians",
+    "Galatians",
+    "Ephesians",
+    "Philippians",
+    "Colossians",
+    "1 Thessalonians",
+    "2 Thessalonians",
+    "1 Timothy",
+    "2 Timothy",
+    "Titus",
+    "Philemon",
+    "Hebrews",
+    "James",
+    "1 Peter",
+    "2 Peter",
+    "1 John",
+    "2 John",
+    "3 John",
+    "Jude",
+    "Revelation"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "label": "Matthew",
+      "citation": "Matthew"
+    },
+    {
+      "number": 2,
+      "label": "Mark",
+      "citation": "Mark"
+    },
+    {
+      "number": 3,
+      "label": "Luke",
+      "citation": "Luke"
+    },
+    {
+      "number": 4,
+      "label": "John",
+      "citation": "John"
+    },
+    {
+      "number": 5,
+      "label": "Acts",
+      "citation": "Acts"
+    },
+    {
+      "number": 6,
+      "label": "Romans",
+      "citation": "Romans"
+    },
+    {
+      "number": 7,
+      "label": "1 Corinthians",
+      "citation": "1 Corinthians"
+    },
+    {
+      "number": 8,
+      "label": "2 Corinthians",
+      "citation": "2 Corinthians"
+    },
+    {
+      "number": 9,
+      "label": "Galatians",
+      "citation": "Galatians"
+    },
+    {
+      "number": 10,
+      "label": "Ephesians",
+      "citation": "Ephesians"
+    },
+    {
+      "number": 11,
+      "label": "Philippians",
+      "citation": "Philippians"
+    },
+    {
+      "number": 12,
+      "label": "Colossians",
+      "citation": "Colossians"
+    },
+    {
+      "number": 13,
+      "label": "1 Thessalonians",
+      "citation": "1 Thessalonians"
+    },
+    {
+      "number": 14,
+      "label": "2 Thessalonians",
+      "citation": "2 Thessalonians"
+    },
+    {
+      "number": 15,
+      "label": "1 Timothy",
+      "citation": "1 Timothy"
+    },
+    {
+      "number": 16,
+      "label": "2 Timothy",
+      "citation": "2 Timothy"
+    },
+    {
+      "number": 17,
+      "label": "Titus",
+      "citation": "Titus"
+    },
+    {
+      "number": 18,
+      "label": "Philemon",
+      "citation": "Philemon"
+    },
+    {
+      "number": 19,
+      "label": "Hebrews",
+      "citation": "Hebrews"
+    },
+    {
+      "number": 20,
+      "label": "James",
+      "citation": "James"
+    },
+    {
+      "number": 21,
+      "label": "1 Peter",
+      "citation": "1 Peter"
+    },
+    {
+      "number": 22,
+      "label": "2 Peter",
+      "citation": "2 Peter"
+    },
+    {
+      "number": 23,
+      "label": "1 John",
+      "citation": "1 John"
+    },
+    {
+      "number": 24,
+      "label": "2 John",
+      "citation": "2 John"
+    },
+    {
+      "number": 25,
+      "label": "3 John",
+      "citation": "3 John"
+    },
+    {
+      "number": 26,
+      "label": "Jude",
+      "citation": "Jude"
+    },
+    {
+      "number": 27,
+      "label": "Revelation",
+      "citation": "Revelation"
+    }
+  ],
+  "id": "bible.nt.nestle1904",
+  "kind": "book",
+  "format": "sections",
+  "language": "Ancient Greek",
+  "title": "Greek New Testament",
+  "editor": "Eberhard Nestle",
+  "edition": "Nestle 1904",
+  "source": "https://github.com/biblicalhumanities/Nestle1904/tree/713f28a3b7d4d66132f5aa809fa223fe79762e5d/morph",
+  "credit": "Nestle 1904 · Diego Renato dos Santos · Morphology by Ulrik Sandborg-Petersen after Maurice Robinson (CC0)",
+  "description": "All 27 books in Koine Greek. Pair with the Berean Standard Bible and Dodson’s lexicon."
+}

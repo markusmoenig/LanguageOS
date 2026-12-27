@@ -1,0 +1,31 @@
+# Rust and local development
+/target/
+/.local/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+
+# Worker dependencies, local emulation and credentials
+node_modules/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.p8
+
+# Apple build products and personal workspace settings
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Local Desk sessions and resource receipts
+resource-desk.json
+library-desk.json
+installed.json
+language-desk.json
+desks.json

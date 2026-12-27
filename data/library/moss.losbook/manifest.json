@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Ancient Greek",
+ "license": "CC BY-NC 4.0",
+ "rights_holder": "Exocortex",
+ "credit": "Exocortex · Ancient Greek Readers · CC BY-NC 4.0",
+ "title": "A First Greek Reader",
+ "author": "Charles M. Moss",
+ "work": "moss.reader",
+ "id": "moss.reader.exocortex",
+ "citation": "Moss",
+ "scheme": "reader.section.paragraph",
+ "edition": "Reading texts · Exocortex Ancient Greek Readers",
+ "aliases": [
+  "Greek reader",
+  "starter"
+ ],
+ "parts": [
+  {
+   "number": 1,
+   "label": "Reading"
+  }
+ ],
+ "source": "https://raw.githubusercontent.com/exocortex-ancientgreek/exocortex-greek-readers/main/readers/moss-first-greek-reader/index.html"
+}

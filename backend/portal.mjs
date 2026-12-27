@@ -1,0 +1,120 @@
+import {neon} from '@neondatabase/serverless';
+import {handleAuthRequest,NEON_AUTH_SESSION_COOKIE_NAME,parseCookieValue} from '@neon/auth/server';
+import {Problem,parse,requireThat,submit,digest,limit} from './intake.mjs';
+
+const actions = new Set(['sign-in/email','sign-up/email','sign-out','email-otp/send-verification-otp',
+  'email-otp/verify-email','email-otp/reset-password','email-otp/request-password-reset','forget-password/email-otp']);
+const json = value => Response.json(value,{headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+async function read(request,max){
+  requireThat(request.headers.get('content-type')?.split(';')[0]==='application/json','Use JSON.',415);
+  requireThat(Number(request.headers.get('content-length')||0)<=max,'Upload is too large.',413);
+  let size=0;
+  const chunks=[];
+  for await(const chunk of request.body??[]){
+    size+=chunk.byteLength;
+    requireThat(size<=max,'Upload is too large.',413);
+    chunks.push(chunk);
+  }
+  const obj=parse(Buffer.concat(chunks).toString('utf8'));
+  requireThat(obj && typeof obj==='object' && !Array.isArray(obj),'Expected a form.');
+  return obj;
+}
+
+async function session(request,env){
+  const token=parseCookieValue(request.headers.get('cookie')||'',NEON_AUTH_SESSION_COOKIE_NAME);
+  if(!token) return null;
+  // Look up the live session on each private request. Browser-supplied identity fields are never used.
+  const check=new Request(env.ORIGIN+'/api/auth/get-session',{headers:{cookie:NEON_AUTH_SESSION_COOKIE_NAME+'='+token}});
+  const response=await handleAuthRequest(env.AUTH_URL,check,'get-session');
+  if(response.status===401) return null;
+  requireThat(response.ok,'Login service unavailable.',503);
+  const current=await response.json();
+  return current?.session && current.user?.emailVerified===true && current.user.id===current.session.userId ? current.user : null;
+}
+
+async function auth(request,env,path){
+  const permitted=request.method==='GET'?path==='get-session'||path==='token':actions.has(path);
+  requireThat(permitted,'Unknown account operation.',404);
+  if(request.method==='POST'){
+    const data=await read(request,16384);
+    request=new Request(env.ORIGIN+'/api/auth/'+path,{method:'POST',body:JSON.stringify(data),
+      headers:{'Content-Type':'application/json',Origin:env.ORIGIN,Cookie:request.headers.get('cookie')||''}});
+  }
+  const response=await handleAuthRequest(env.AUTH_URL,request,path);
+  const headers=new Headers({'Cache-Control':'private, no-store','Content-Type':'application/json','X-Content-Type-Options':'nosniff'});
+  for(const value of response.headers.getSetCookie()){
+    // Scope the managed session to this host, including in browsers that block third-party cookies.
+    if(value.startsWith('__Secure-neon-auth.')) headers.append('Set-Cookie',value.replace(/;\s*Domain=[^;]+/ig,'').replace(/;\s*Path=[^;]+/ig,'')+'; Path=/; Secure; HttpOnly; SameSite=Lax');
+  }
+  return new Response(response.body,{status:response.status,headers});
+}
+
+export async function api(request,env,connect=neon,identify=session){
+  const url=new URL(request.url);
+  const post=request.method==='POST';
+  requireThat(post || request.method==='GET','Unknown method.',405);
+  requireThat(url.origin===env.ORIGIN && (!post || request.headers.get('origin')===env.ORIGIN)
+    && !['cross-site','same-site'].includes(request.headers.get('sec-fetch-site')),'Open the form on LanguageOS.',403);
+  const route=url.pathname.slice(5);
+  if(post){
+    const limiter=route==='feedback'?env.FEEDBACK_LIMIT:env.WRITE_LIMIT;
+    const {success}=await limiter.limit({key:request.headers.get('cf-connecting-ip')||'local'});
+    requireThat(success,'Please wait a minute before trying again.',429);
+  }
+  if(route.startsWith('auth/')) return auth(request,env,route.slice(5));
+  if(route==='catalog'&&!post) return env.PUBLIC_LIBRARY.fetch('https://library/catalog.json');
+  const sql=connect(env.PORTAL_DATABASE);
+  if(route==='feedback' && post){
+    const {message,website}=await read(request,10000);
+    requireThat(!website && typeof message==='string' && message.trim().length>=5 && message.length<=1800,'Please write 5–1,800 characters.');
+    await sql`INSERT INTO community.feedback(message) VALUES(${message.trim()})`;
+    return json({sent:true});
+  }
+  const user=await identify(request,env);
+  requireThat(user,'Sign in with a verified email address.',401);
+  const [role]=await sql`SELECT EXISTS(SELECT FROM community.editors WHERE user_id=${user.id}) AS editor`;
+  const editor=role.editor===true;
+  if(route==='me'&&!post) return json({id:user.id,name:user.name,email:user.email,editor});
+  if(route==='submissions'){
+    if(post) return json(await submit(sql,env.UPLOADS,user.id,await read(request,limit+16384)));
+    return json(await sql`SELECT id,version,manifest,state,digest,bytes,decision,declared_at,published_revision FROM community.submissions
+      WHERE contributor=${user.id} ORDER BY declared_at DESC LIMIT 100`);
+  }
+  if(route==='queue'&&!post && editor) return json(await sql`SELECT id,version,manifest,state,digest,bytes,decision,evidence,declared_at,contributor,published_revision
+      FROM community.submissions ORDER BY (state='pending') DESC,declared_at DESC LIMIT 200`);
+  if(route==='feedback'&&!post && editor) return json(await sql`SELECT message,created_at FROM community.feedback ORDER BY id DESC LIMIT 200`);
+  const match=/^submissions\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/.exec(route);
+  requireThat(match,'Resource unavailable.',404);
+  const id=match[1];
+  const [row]=await sql`SELECT digest,contributor,state FROM community.submissions WHERE id=${id} AND (contributor=${user.id} OR ${editor})`;
+  requireThat(row,'Resource unavailable.',404);
+  if(!post){
+    const object=await env.UPLOADS.get('submissions/'+id);
+    requireThat(object,'Upload unavailable.',404);
+    const bytes=Buffer.from(await object.arrayBuffer());
+    requireThat(digest(bytes)===row.digest,'Stored file failed verification.',409);
+    return json(parse(bytes.toString('utf8')));
+  }
+  const {state,reason,sha}=await read(request,8192);
+  const own=row.contributor===user.id;
+  requireThat(own?state==='withdrawn':editor&&['approved','changes','rejected'].includes(state),'Decision unavailable.',403);
+  requireThat(sha===row.digest,'Reopen the reviewed edition.',409);
+  requireThat(own || typeof reason==='string'&&reason.trim().length>=3&&reason.length<=1500,'Enter a review note.');
+  const decided=await sql`UPDATE community.submissions SET state=${state},decision=${own?null:reason.trim()},
+      reviewer=${own?null:user.id},decided_at=now()
+      WHERE id=${id} AND digest=${sha} AND state='pending' RETURNING id`;
+  requireThat(decided.length===1,'This submission has already changed.',409);
+  if(own) await env.UPLOADS.delete('submissions/'+id);
+  return json({state});
+}
+
+export default {async fetch(request,env){
+  try{
+    if(new URL(request.url).pathname.startsWith('/api/'))return await api(request,env);
+    return await env.ASSETS.fetch(request);
+  }catch(err){
+    const handled=err instanceof Problem;
+    return Response.json({error:handled?err.message:'Service unavailable. Please try again later.'},
+        {status:handled?err.status:503,headers:{'Cache-Control':'no-store'}});
+  }
+}};

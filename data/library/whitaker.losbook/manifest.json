@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "whitaker.words.la.en",
+  "work": "whitaker.words.la.en",
+  "version": "1.0.0",
+  "dependencies": [],
+  "language": "Latin → English",
+  "title": "Whitaker’s WORDS",
+  "author": "William A. Whitaker",
+  "scheme": "whitaker.words.la.en",
+  "format": "words",
+  "kind": "dictionary",
+  "credit": "William A. Whitaker · WORDS · e958a5b",
+  "license": "Permission for all uses · see LICENCE.txt",
+  "rights_holder": "William A. Whitaker",
+  "distribution": "community",
+  "source": "https://github.com/mk270/whitakers-words/tree/e958a5bbc17327884dacfcfe8ec5df789a30eaa4",
+  "description": "Latin–English definitions, inflection analysis, declensions and conjugations. Uses the LanguageOS implementation of a subset of WORDS.",
+  "citation": "WORDS"
+}

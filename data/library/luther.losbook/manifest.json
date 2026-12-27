@@ -1,0 +1,190 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "translation",
+ "format": "passages",
+ "language": "German",
+ "license": "Public domain",
+ "rights_holder": "None (public domain)",
+ "credit": "Lutherbibel 1912 · eBible.org · Public domain",
+ "id": "bible.nt.luther1912",
+ "work": "bible.nt",
+ "scheme": "bible.book-chapter-verse",
+ "title": "Lutherbibel · Neues Testament",
+ "author": "Verschiedene Autoren",
+ "translator": "Martin Luther",
+ "edition": "1912",
+ "source_license": "Public domain",
+ "source": "https://ebible.org/deu1912/",
+ "aliases": [
+  "Deutsch",
+  "Bible",
+  "Bibel",
+  "Matthäus",
+  "Markus",
+  "Lukas",
+  "Johannes",
+  "Apostelgeschichte",
+  "Römer",
+  "1. Korinther",
+  "2. Korinther",
+  "Galater",
+  "Epheser",
+  "Philipper",
+  "Kolosser",
+  "1. Thessalonicher",
+  "2. Thessalonicher",
+  "1. Timotheus",
+  "2. Timotheus",
+  "Titus",
+  "Philemon",
+  "Hebräer",
+  "Jakobus",
+  "1. Petrus",
+  "2. Petrus",
+  "1. Johannes",
+  "2. Johannes",
+  "3. Johannes",
+  "Judas",
+  "Offenbarung"
+ ],
+ "parts": [
+  {
+   "number": 1,
+   "label": "Matthäus",
+   "citation": "Matthäus"
+  },
+  {
+   "number": 2,
+   "label": "Markus",
+   "citation": "Markus"
+  },
+  {
+   "number": 3,
+   "label": "Lukas",
+   "citation": "Lukas"
+  },
+  {
+   "number": 4,
+   "label": "Johannes",
+   "citation": "Johannes"
+  },
+  {
+   "number": 5,
+   "label": "Apostelgeschichte",
+   "citation": "Apostelgeschichte"
+  },
+  {
+   "number": 6,
+   "label": "Römer",
+   "citation": "Römer"
+  },
+  {
+   "number": 7,
+   "label": "1. Korinther",
+   "citation": "1. Korinther"
+  },
+  {
+   "number": 8,
+   "label": "2. Korinther",
+   "citation": "2. Korinther"
+  },
+  {
+   "number": 9,
+   "label": "Galater",
+   "citation": "Galater"
+  },
+  {
+   "number": 10,
+   "label": "Epheser",
+   "citation": "Epheser"
+  },
+  {
+   "number": 11,
+   "label": "Philipper",
+   "citation": "Philipper"
+  },
+  {
+   "number": 12,
+   "label": "Kolosser",
+   "citation": "Kolosser"
+  },
+  {
+   "number": 13,
+   "label": "1. Thessalonicher",
+   "citation": "1. Thessalonicher"
+  },
+  {
+   "number": 14,
+   "label": "2. Thessalonicher",
+   "citation": "2. Thessalonicher"
+  },
+  {
+   "number": 15,
+   "label": "1. Timotheus",
+   "citation": "1. Timotheus"
+  },
+  {
+   "number": 16,
+   "label": "2. Timotheus",
+   "citation": "2. Timotheus"
+  },
+  {
+   "number": 17,
+   "label": "Titus",
+   "citation": "Titus"
+  },
+  {
+   "number": 18,
+   "label": "Philemon",
+   "citation": "Philemon"
+  },
+  {
+   "number": 19,
+   "label": "Hebräer",
+   "citation": "Hebräer"
+  },
+  {
+   "number": 20,
+   "label": "Jakobus",
+   "citation": "Jakobus"
+  },
+  {
+   "number": 21,
+   "label": "1. Petrus",
+   "citation": "1. Petrus"
+  },
+  {
+   "number": 22,
+   "label": "2. Petrus",
+   "citation": "2. Petrus"
+  },
+  {
+   "number": 23,
+   "label": "1. Johannes",
+   "citation": "1. Johannes"
+  },
+  {
+   "number": 24,
+   "label": "2. Johannes",
+   "citation": "2. Johannes"
+  },
+  {
+   "number": 25,
+   "label": "3. Johannes",
+   "citation": "3. Johannes"
+  },
+  {
+   "number": 26,
+   "label": "Judas",
+   "citation": "Judas"
+  },
+  {
+   "number": 27,
+   "label": "Offenbarung",
+   "citation": "Offenbarung"
+  }
+ ]
+}

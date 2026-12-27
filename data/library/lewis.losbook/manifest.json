@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "dictionary",
+ "format": "entries",
+ "language": "Latin → English",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · A gift in the name of Carol F. Ross · CC BY-SA 4.0",
+ "id": "lewis.elementary",
+ "work": "lewis.elementary",
+ "scheme": "headword",
+ "title": "An Elementary Latin Dictionary",
+ "author": "Charlton T. Lewis",
+ "edition": "1890",
+ "citation": "Lewis",
+ "source": "https://raw.githubusercontent.com/PerseusDL/lexica/master/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml"
+}

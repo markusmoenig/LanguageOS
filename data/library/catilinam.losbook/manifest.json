@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Latin",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "phi0474.phi013.perseus-lat2",
+ "editor": "A. C. Clark",
+ "edition": "A. C. Clark, 1908",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi013/phi0474.phi013.perseus-lat2.xml",
+ "work": "phi0474.phi013",
+ "title": "In Catilinam",
+ "author": "Marcus Tullius Cicero",
+ "citation": "Cic. Catil.",
+ "scheme": "classics.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "Speech"
+  }
+ ]
+}

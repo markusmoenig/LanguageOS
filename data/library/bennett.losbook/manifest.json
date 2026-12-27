@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "bennett.latin.1918",
+  "work": "bennett.latin.1918",
+  "version": "1.0.0",
+  "dependencies": [],
+  "language": "Latin → English",
+  "title": "New Latin Grammar",
+  "author": "Charles E. Bennett",
+  "scheme": "bennett.latin.1918",
+  "format": "topics",
+  "kind": "grammar",
+  "credit": "Charles E. Bennett, 1918 · Transcribed by Nathan Gibson, Keith Edkins and the Online Distributed Proofreading Team · eBook 15665",
+  "license": "Public domain in the USA",
+  "rights_holder": "Public domain (US)",
+  "distribution": "community",
+  "source": "https://www.gutenberg.org/ebooks/15665",
+  "description": "Latin grammar in English. Includes the introduction, §§ 1–375, indexes and footnotes. Search by section number or phrase.",
+  "citation": "Bennett"
+}

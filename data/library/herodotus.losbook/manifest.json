@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "dependencies": [],
+ "distribution": "community",
+ "kind": "book",
+ "format": "sections",
+ "language": "Ancient Greek",
+ "license": "CC BY-SA 4.0",
+ "rights_holder": "Trustees of Tufts University",
+ "credit": "Perseus Digital Library · Tufts University · CC BY-SA 4.0",
+ "id": "tlg0016.tlg001.perseus-grc2",
+ "editor": "A. D. Godley",
+ "edition": "A. D. Godley, 1920–25",
+ "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-grc2.xml",
+ "work": "tlg0016.tlg001",
+ "title": "Histories",
+ "author": "Herodotus",
+ "citation": "Hdt.",
+ "scheme": "classics.book.division.passage",
+ "parts": [
+  {
+   "number": 1,
+   "label": "1"
+  },
+  {
+   "number": 2,
+   "label": "2"
+  },
+  {
+   "number": 3,
+   "label": "3"
+  },
+  {
+   "number": 4,
+   "label": "4"
+  },
+  {
+   "number": 5,
+   "label": "5"
+  },
+  {
+   "number": 6,
+   "label": "6"
+  },
+  {
+   "number": 7,
+   "label": "7"
+  },
+  {
+   "number": 8,
+   "label": "8"
+  },
+  {
+   "number": 9,
+   "label": "9"
+  }
+ ]
+}
