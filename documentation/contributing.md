@@ -1,8 +1,8 @@
 # Contributing to the Library
 
-[Website](https://languageos.languageos-library.workers.dev/) · [Contributor account](https://languageos.languageos-library.workers.dev/contribute) · [Privacy and credits](https://languageos.languageos-library.workers.dev/privacy)
+[Website](https://languageos.org/) · [Contributor account](https://languageos.org/contribute) · [Privacy and credits](https://languageos.org/privacy)
 
-Anyone can browse, read a sample or send [feedback](https://languageos.languageos-library.workers.dev/#feedback) without signing in. **Saved passages** on the website belong to that browser. The desktop Notebook, annotations and drafts stay on your computer.
+Anyone can browse, read a sample or send [feedback](https://languageos.org/#feedback) without signing in. **Saved passages** on the website belong to that browser. The desktop Notebook, annotations and drafts stay on your computer.
 
 ## Submit a human-authored edition
 

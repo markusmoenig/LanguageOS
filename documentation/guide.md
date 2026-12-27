@@ -10,7 +10,7 @@ A local reading desk for working with texts and independent reference books. See
 
 Run `cargo run --locked` in the project directory. The initial build needs the Cargo dependencies. Reading, lookup and annotations work offline.
 
-The toolbar shows the build version beside **LanguageOS**. Include it with [feedback](https://languageos.languageos-library.workers.dev/#feedback).
+The toolbar shows the build version beside **LanguageOS**. Include it with [feedback](https://languageos.org/#feedback).
 
 A fresh Desk opens **Library → Books** and fetches the [signed Library catalog](https://languageos-library.languageos-library.workers.dev/catalog.json) in the background. Browsing and installing public editions require no account. The Desk keeps the last verified catalog and installed books on this computer. For an entirely offline first run from the checkout, use `LANGUAGEOS_CATALOG="$PWD/data/catalog" cargo run --locked`.
 
@@ -20,6 +20,12 @@ For a first Latin lesson, [start with D’Ooge](#study-latin-for-beginners). For
 2. Select the indented **Translation · English** link under *De bello Gallico*, install McDevitte’s *The War in Gaul*, then return to the Latin book.
 3. In **Library**, open **De bello Gallico** again. Under **Recommended references**, install **Whitaker’s WORDS** and **New Latin Grammar** separately. Use Back to return to Caesar between installs.
 4. Choose **Local → Books → De bello Gallico → Study**. Select *Gallia* to look it up on the Desk. Choose the linked English edition on the book’s details page when you want to read in parallel.
+
+### Desktop updates
+
+The portable builds for macOS (Apple silicon and Intel), Linux x64 and Windows x64 check for updates shortly after you open the Desk and every twelve hours while it stays open. Use [**File → Check for Updates…**](updates.png) any time. Builds from source only check when you ask and leave your checkout untouched.
+
+Accept the prompt to download a new version in the background. Wait for the verification message, then quit normally and reopen LanguageOS. The Desk saves first. Keep the extracted application in a folder you can write to. The previous executable stays beside it as `languageos.previous` or `languageos.exe.previous`. If you need to switch back, close LanguageOS, move the new executable aside and remove the `.previous` suffix from the backup. Library packages update separately.
 
 ### Study Latin for Beginners
 
@@ -149,7 +155,7 @@ Installed package text stays in the package. A draft remains in the session afte
 - Latin lookup uses the [original WORDS data and licence](../data/library/whitaker.losbook/README.md). The [Rust reader](../src/latin.rs) indexes stems and joins them to a subset of inflections, plus entries from the irregular forms file. Lookup folds case, macrons and j/i. This is a partial implementation. Some forms, spellings and enclitics are missed, and some matches may be spurious. Tables show common endings. Results are candidates, with no sentence-level interpretation or generated explanations.
 - Latin and polytonic Greek can share a Desk. Greek uses bundled Gentium Plus. Other scripts, long unbroken strings and very large documents need more work. Basic Desk commands have English, German and Latin labels. Reference content remains in English. The annotation editor is single-line and uses keyboard navigation.
 - The new authoring forms use English labels. Button help follows the Desk language. TSV dictionaries can index headwords and inflected forms. Submit Community exports through the [contributor website](contributing.md). Paid editions and direct uploads from the Desk remain future work.
-- The desktop build runs on macOS with Metal. Windows and Linux are unverified. See [font loading](../src/paint.rs) for local system font requirements. The shared Rust library builds without winit for a future Apple host. A Swift bridge, Xcode project and EPUB support remain future work.
+- The desktop build runs on macOS with Metal. The Windows and Linux graphical interfaces still need hands-on testing. See [font loading](../src/paint.rs) for local system font requirements. The shared Rust library builds without winit for a future Apple host. A Swift bridge, Xcode project and EPUB support remain future work.
 
 ## Capture the README screenshots
 

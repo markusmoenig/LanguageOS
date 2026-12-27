@@ -16,7 +16,7 @@ The website lives in `docs/`. All project guides and screenshots live in `docume
 
 [LanguageOS checks](../.github/workflows/checks.yml) runs the Rust checks on Linux, tests the Library and contributor portal, builds the website and checks the Worker bundle on pushes to main and pull requests. Jobs use read-only repository access. No production credentials are needed.
 
-Run [Desktop test builds](https://github.com/markusmoenig/LanguageOS/actions/workflows/desktop.yml) manually for macOS on Apple silicon and Intel, Linux x64 and Windows x64. The [workflow](../.github/workflows/desktop.yml) creates test binaries and includes the Gentium font licence. Download the artifact for the platform and extract the tarball. The artifacts expire after seven days. These are unsigned development builds. Signing, notarization, installers and automatic updates are separate release work.
+Run [Desktop test builds](https://github.com/markusmoenig/LanguageOS/actions/workflows/desktop.yml) manually for macOS on Apple silicon and Intel, Linux x64 and Windows x64. The [workflow](../.github/workflows/desktop.yml) creates test binaries and includes the Gentium font licence. Extract the artifact and its inner ZIP into a writable folder. The artifacts expire after seven days. The builds include the [portable updater](guide.md#desktop-updates). The workflow has no release key and does not publish a release, sign with a platform certificate or notarize the binaries.
 
 ## Deployment and credentials
 
@@ -37,7 +37,9 @@ For community editions, follow the [editor checks](contributing.md#from-review-t
 
 ## Website and application downloads
 
-The [preview](https://languageos.languageos-library.workers.dev/) is deployed as the separate `languageos` Worker. The live catalog comes through a service binding to `languageos-library`. Static assets include the website, prepared reading samples, three actual Desk screenshots and the contributor client. Build from the repository root with a current Node.js installation.
+The [website](https://languageos.org/) runs on the `languageos` Worker. DirectNIC is the registrar. Cloudflare hosts DNS and manages the certificates and records for both Worker custom domains in [portal.jsonc](../backend/portal.jsonc). Use `https://languageos.org` as the Neon Auth trusted origin. The website redirects links from `www` and the original Workers address to the HTTPS root domain with the same path and query. Forms and uploads only accept same-origin requests on that root domain. Browser storage and cookies belong to each origin, so saved web passages and contributor sessions do not transfer between hosts. Desktop notes and downloads are unaffected.
+
+The desktop catalog keeps its separate address in [library-origin.txt](../data/library-origin.txt). The live catalog comes through a service binding to `languageos-library`. Static assets include the website, prepared reading samples, three actual Desk screenshots and the contributor client. Build from the repository root with a current Node.js installation.
 
 ```sh
 npm ci --prefix backend
@@ -57,8 +59,26 @@ See [editor access](contributing.md#editor-access) for reading feedback and gran
 
 ### Public desktop downloads
 
-With no release input the page displays a preview message. To build from an actual release, pass a saved [GitHub release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) JSON file as the first argument or set `LOS_PUBLIC_REPOSITORY=owner/repository` to fetch the latest public release.
+The [stable feed](https://languageos.org/updates/stable.json) starts with a signed empty release. Until the first release the website offers the browser sample. Both the Rust client and the site builder verify the feed against [the desktop public key](../data/updates.pub). Keep the matching private key in `.local/updates.key` with owner-only access, backed up securely offline. Never put it in Git, the website, GitHub Actions or the Library publisher.
 
-The generator recognizes uploaded assets named `LanguageOS-macos-arm64.zip`, `LanguageOS-macos-x64.zip`, `LanguageOS-windows-x64.zip` and `LanguageOS-linux-x64.zip`. It checks the release tag, asset status and download URL before rendering links. It rejects drafts and prereleases. It produces no application binaries itself.
+1. Set a new stable Cargo version, update the lockfile, commit and run **Desktop test builds** on that commit. Check the four jobs and their source SHA. Download the four artifacts, for example with the following commands.
 
-Upload signed desktop archives to a draft GitHub release before publishing it. Publishing a stable release triggers the website job, which reads that exact release, validates the uploaded links and saves the resulting site as the `LanguageOS-website` artifact. The job does not deploy to Cloudflare. To update the live site locally, build from the release JSON or set `LOS_PUBLIC_REPOSITORY=markusmoenig/LanguageOS` for the latest release, then deploy the website Worker from `backend/` as above. Keep signing and publishing credentials out of the repository.
+```sh
+gh run download "$RUN_ID" --dir ".local/builds/$RUN_ID"
+mkdir -p ".local/candidates/$RUN_ID"
+cp .local/builds/"$RUN_ID"/*/LanguageOS-*.zip ".local/candidates/$RUN_ID/"
+cargo run --locked --example update_feed -- --check ".local/candidates/$RUN_ID"
+```
+
+2. Test the builds and complete platform signing and notarization as appropriate before final packaging. Preserve the executable, `LICENSE`, `SOURCE.txt` and `Gentium-OFL.txt` at ZIP root. The updater targets the standalone executable. An Apple application bundle needs its own distribution mechanism.
+3. Attach the final `LanguageOS-macos-arm64.zip`, `LanguageOS-macos-x64.zip`, `LanguageOS-linux-x64.zip` and `LanguageOS-windows-x64.zip` to a GitHub release tagged `vX.Y.Z` at the tested commit. Check the final ZIPs again. Publish the release and verify that the four public assets match those bytes. The GitHub release workflow produces a website preview artifact only.
+4. Sign the exact final archives locally. Set `REVISION` to the reviewed 40-character commit SHA. Signing checks the source revision, version and target across all four builds and refuses to reuse a published version.
+
+```sh
+cargo run --locked --example update_feed -- --sign ".local/candidates/$RUN_ID" "$REVISION"
+node tools/build-site.mjs
+```
+
+5. Review and commit `docs/updates/stable.json`. Deploy the website Worker using the commands above with the default site build. The same signed index provides the website download links and the app update. Verify with `cargo run --locked --example update_feed -- --check-live` and test an upgrade from the preceding portable release. Keep old assets available. Correct a bad release with a higher version.
+
+The Worker redirects `/updates/vX.Y.Z/LanguageOS-<platform>.zip` to the corresponding release asset in `markusmoenig/LanguageOS`. For a website preview only, pass a saved GitHub release response to `node tools/build-site.mjs`. This previews links without changing the signed feed.

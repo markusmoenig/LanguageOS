@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PGlite} from '@electric-sql/pglite';
-import {api} from './portal.mjs';
+import portal,{api} from './portal.mjs';
 import {validate} from './intake.mjs';
 
 const read = name => readFileSync(new URL(name,import.meta.url),'utf8');
@@ -125,4 +125,36 @@ test('auth proxy scopes managed cookies and private routes require a matching ve
   await assert.rejects(me(),{status:401});
   identity=null;
   await assert.rejects(me(),{status:401});
+});
+
+test('one secure website origin for pages, authentication and uploads',async()=>{
+  const env={ORIGIN:'https://languageos.org',ASSETS:{fetch:()=>new Response('Desk')}};
+  for(const alias of ['https://www.languageos.org','http://languageos.org','https://languageos.languageos-library.workers.dev']){
+    const redirect=await portal.fetch(new Request(alias+'/contribute?edition=1'),env);
+    assert.equal(redirect.status,308);
+    assert.equal(redirect.headers.get('location'),env.ORIGIN+'/contribute?edition=1');
+    const post=await portal.fetch(new Request(alias+'/api/submissions',{method:'POST'}),env);
+    assert.equal(post.status,403);
+    assert.equal(post.headers.get('location'),null);
+  }
+  const target=await portal.fetch(new Request('https://www.languageos.org//example.com/'),env);
+  assert.equal(new URL(target.headers.get('location')).origin,env.ORIGIN);
+  assert.equal(await (await portal.fetch(new Request(env.ORIGIN+'/'),env)).text(),'Desk');
+  assert.equal((await portal.fetch(new Request(env.ORIGIN+'/api/me'),env)).status,401);
+});
+
+test('desktop feed stays fresh and portable assets redirect only to the fixed release project',async()=>{
+  const env={ORIGIN:'https://languageos.org',ASSETS:{fetch:()=>new Response(read('../docs/updates/stable.json'))}};
+  const call=path=>portal.fetch(new Request(env.ORIGIN+'/updates/'+path),env);
+  const index=await call('stable.json');
+  assert.equal(index.headers.get('Cache-Control'),'no-store');
+  assert.equal((await index.json()).feed.schema,1);
+  for(const id of ['macos-arm64','macos-x64','linux-x64','windows-x64']){
+    const path='v1.0.0/LanguageOS-'+id+'.zip';
+    const response=await call(path);
+    assert.equal(response.status,302);
+    assert.equal(response.headers.get('location'),'https://github.com/markusmoenig/LanguageOS/releases/download/'+path);
+  }
+  assert.equal((await call('v1.0.0/other.zip')).status,404);
+  assert.equal((await call('v1.0.0/LanguageOS-linux-x64.zip/extra')).status,404);
 });

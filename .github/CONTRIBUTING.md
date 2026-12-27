@@ -1,12 +1,12 @@
 # Contributing to LanguageOS
 
-[Try a passage](https://languageos.languageos-library.workers.dev/#read) or [run the desktop prototype](../documentation/guide.md#try-it). Tell us which languages you work with and what you keep open while you read. [Private feedback](https://languageos.languageos-library.workers.dev/#feedback) goes to the editors.
+[Try a passage](https://languageos.org/#read) or [run the desktop prototype](../documentation/guide.md#try-it). Tell us which languages you work with and what you keep open while you read. [Private feedback](https://languageos.org/#feedback) goes to the editors.
 
 ## Reading and Library contributions
 
 Use [GitHub Issues](https://github.com/markusmoenig/LanguageOS/issues/new/choose) for public bug reports, feature ideas and corrections. Include the edition, language and passage reference for a text issue. Please leave personal notes, email addresses, unpublished work and credentials out of public reports.
 
-Submit new books, translations, dictionaries and grammars through the [contributor portal](https://languageos.languageos-library.workers.dev/contribute). Read the [submission guide](../documentation/contributing.md) and [content policy](../documentation/publishing.md#library-content-policy) first. Only human-authored works with traceable sources and redistribution rights can enter the Library. Keep private rights evidence in the portal.
+Submit new books, translations, dictionaries and grammars through the [contributor portal](https://languageos.org/contribute). Read the [submission guide](../documentation/contributing.md) and [content policy](../documentation/publishing.md#library-content-policy) first. Only human-authored works with traceable sources and redistribution rights can enter the Library. Keep private rights evidence in the portal.
 
 ## Software and Library contributions
 

@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Contribute a book or reference work
-    url: https://languageos.languageos-library.workers.dev/contribute
+    url: https://languageos.org/contribute
     about: Submit human-authored editions and private rights evidence to the editors.
   - name: Private feedback
-    url: https://languageos.languageos-library.workers.dev/#feedback
+    url: https://languageos.org/#feedback
     about: Share your experience without opening a public issue.

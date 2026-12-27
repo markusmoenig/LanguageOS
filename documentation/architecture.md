@@ -1,6 +1,6 @@
 # LanguageOS architecture
 
-**Decision** — Use Neon Postgres and Neon Auth for the managed Library, Cloudflare Workers for the API, and Cloudflare R2 for package storage and catalog delivery. The website and review console use Workers Static Assets. GitHub Actions runs [checks and on-demand desktop builds](deployment.md#github-actions). Signed desktop releases and updates are planned.
+**Decision** — Use Neon Postgres and Neon Auth for the managed Library, Cloudflare Workers for the API, and Cloudflare R2 for package storage and catalog delivery. The website and review console use Workers Static Assets. GitHub Actions runs [checks and on-demand desktop builds](deployment.md#github-actions). Portable builds check the [signed desktop feed](deployment.md#public-desktop-downloads) on languageos.org.
 
 **Status** — The Desk uses a [signed catalog](book-packages.md#building-a-catalog), compressed resources, local search, manual updates and recovery. The [deployed Worker](deployment.md) publishes approved snapshots from Neon in Singapore and serves the catalog and books from private R2 storage. Readers need no account. The [contributor portal](contributing.md) uses verified Neon Auth accounts, private uploads and editorial review. The diagram below shows the longer-term design, including direct R2 delivery and automated desktop releases.
 
@@ -15,7 +15,7 @@ The application and its contents have independent release cycles. The public cat
 ```text
 Application releases
 
-  GitHub Actions ──► signed desktop builds + update feed ──► desktop updater
+  GitHub Actions ──► reviewed ZIPs + signed update feed ──► desktop updater
                               │
                               └──► website downloads
 
@@ -48,8 +48,8 @@ Keep the cross-platform application and the online Library in the same repositor
 
 - **Desktop.** The Rust core owns text, references, the Library, Desk interactions and rendering. The default desktop host uses winit and wgpu on macOS, Windows and Linux. Keep network checks, downloads, validation and indexing off the rendering thread.
 - **Apple.** Keep the core buildable as a static library without the desktop host. The planned Xcode host calls the Rust API and hands over a Metal surface. It can use the same Library protocol and package loader. Each distribution channel owns its application updates.
-- **Releases.** A tagged GitHub Actions build tests the core, produces platform artifacts, signs them and publishes release metadata. The website and desktop updater read the same release information, including platform, architecture, version, download URL and integrity information. Keep the last working build available for recovery.
-- **Trust.** Use an established signed update mechanism with rollback protection, such as [The Update Framework](https://theupdateframework.io/docs/overview/). Keep application signing credentials separate from Library publishing permissions. Community packages contain data only.
+- **Releases.** GitHub Actions produces four portable ZIPs. The maintainer checks and signs the release index locally. The website build and the desktop updater verify that index. The website Worker serves the index and redirects versioned downloads to GitHub Releases. A portable build checks in the background, asks before downloading and replaces its executable on a clean exit. It retains one backup.
+- **Trust.** The Desk pins a dedicated Ed25519 public key, accepts only a higher stable version and checks the ZIP size and SHA-256 digest before extracting the expected executable. Library keys cannot authorize software updates. The feed currently has one key and no expiry or key rotation. A stale feed can delay an update. OS code signing and notarization are separate release steps.
 
 ## Service responsibilities
 
@@ -151,5 +151,5 @@ Back up the Postgres records and release objects independently. Test restoring t
 2. **Complete.** The Worker published Neon revision 2 to private R2 storage. A fresh Desk installed both editions over HTTPS and reopened the saved parallel readers offline.
    - **Phase 2.5 complete.** Revision 3 adds two independent downloads, Whitaker’s WORDS and Bennett’s *New Latin Grammar*. The Library filters by kind and language, groups translations under books and recommends matching references. **Study** opens the reader with installed tools. All lookups and grammar searches run locally.
 3. Add contributor sign-in, submission validation, the admin review queue and publication history. Test an alignment correction end to end.
-4. Automate signed desktop releases, website downloads and app updates independently. Test that a content release needs no application rebuild.
+4. Portable builds, signed feed verification and desktop updates are implemented. Finish platform signing and publish the first release. Test that a content release needs no application rebuild.
 5. Expand supported resource types, language-specific moderation and shared Desks as demand grows.

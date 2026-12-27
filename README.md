@@ -8,7 +8,7 @@ LanguageOS brings that desk to your computer. Keep your texts, translations, dic
 
 [![A Latin Desk with Caesar open alongside a notebook, Whitaker’s dictionary, Bennett’s grammar and two sticky notes](documentation/caesar-desk.png)](documentation/caesar-desk.png)
 
-[Try a passage in your browser](https://languageos.languageos-library.workers.dev/#read) · [Browse the Library](https://languageos.languageos-library.workers.dev/#library) · [Explore the desktop prototype](documentation/guide.md#try-it)
+[Try a passage in your browser](https://languageos.org/#read) · [Browse the Library](https://languageos.org/#library) · [Explore the desktop prototype](documentation/guide.md#try-it)
 
 ## Leave everything open
 
@@ -42,8 +42,8 @@ That’s where we want to take LanguageOS. Books and reference tools come in ind
 
 A teacher shares a short reader. A translator adds a parallel edition in another language. Someone else contributes a dictionary that works with every story in the collection. Each person can add one piece, and every reader can choose which pieces to keep on their Desk.
 
-- **Readers** can [suggest a book or report a correction](https://languageos.languageos-library.workers.dev/#feedback). A passage reference and a link to the source are particularly helpful.
-- **Teachers, authors and translators** can [share an edition](https://languageos.languageos-library.workers.dev/contribute). Editors check human-authored contributions against their sources and review the rights before publication. [How review works](documentation/contributing.md).
+- **Readers** can [suggest a book or report a correction](https://languageos.org/#feedback). A passage reference and a link to the source are particularly helpful.
+- **Teachers, authors and translators** can [share an edition](https://languageos.org/contribute). Editors check human-authored contributions against their sources and review the rights before publication. [How review works](documentation/contributing.md).
 - **Developers** can [improve the Desk](.github/CONTRIBUTING.md), from text rendering and input to the way a dictionary handles a particular language.
 
 ## In the Library today
@@ -62,7 +62,7 @@ D’Ooge’s **Latin for Beginners** brings its [lessons, exercises, dictionarie
 
 ## Try LanguageOS
 
-LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.languageos-library.workers.dev/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). Public desktop downloads are in preparation.
+LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.org/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). Public desktop downloads are in preparation. The [portable builds](documentation/guide.md#desktop-updates) check for new versions and let you finish your reading before installing an update.
 
 ## Software and content licenses
 

@@ -6,7 +6,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
-  "assets": {"directory":"../target/site","binding":"ASSETS","run_worker_first":["/api/*"]},
+  "routes": [
+    {"pattern":"languageos.org","custom_domain":true},
+    {"pattern":"www.languageos.org","custom_domain":true}
+  ],
+  "assets": {"directory":"../target/site","binding":"ASSETS","run_worker_first":true},
   "services": [{"binding":"PUBLIC_LIBRARY","service":"languageos-library"}],
   "r2_buckets": [{"binding":"UPLOADS","bucket_name":"languageos-submissions"}],
   "ratelimits": [
@@ -15,6 +19,6 @@
   ],
   "vars":{
     "AUTH_URL":"https://ep-curly-forest-br014des.neonauth.c-6.ap-southeast-1.aws.neon.tech/neondb/auth",
-    "ORIGIN":"https://languageos.languageos-library.workers.dev"
+    "ORIGIN":"https://languageos.org"
   }
 }

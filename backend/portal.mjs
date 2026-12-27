@@ -111,7 +111,25 @@ export async function api(request,env,connect=neon,identify=session){
 
 export default {async fetch(request,env){
   try{
-    if(new URL(request.url).pathname.startsWith('/api/'))return await api(request,env);
+    const url=new URL(request.url);
+    if(url.origin!==env.ORIGIN){
+      // Keep old links and www on one HTTPS origin. Never forward an account or upload body.
+      requireThat(request.method==='GET'||request.method==='HEAD','Use the secure LanguageOS site.',403);
+      return Response.redirect(env.ORIGIN+url.pathname+url.search,308);
+    }
+    if(url.pathname.startsWith('/api/'))return await api(request,env);
+    if(url.pathname.startsWith('/updates/')){
+      requireThat(['GET','HEAD'].includes(request.method),'Unknown method.',405);
+      if(url.pathname==='/updates/stable.json'){
+        const asset=await env.ASSETS.fetch(request);
+        const response=new Response(asset.body,asset);
+        response.headers.set('Cache-Control','no-store');
+        return response;
+      }
+      const asset=/^\/updates\/(v\d+\.\d+\.\d+)\/(LanguageOS-(?:macos-arm64|macos-x64|linux-x64|windows-x64)\.zip)$/.exec(url.pathname);
+      requireThat(asset,'Unknown update path.',404);
+      return Response.redirect('https://github.com/markusmoenig/LanguageOS/releases/download/'+asset[1]+'/'+asset[2],302);
+    }
     return await env.ASSETS.fetch(request);
   }catch(err){
     const handled=err instanceof Problem;

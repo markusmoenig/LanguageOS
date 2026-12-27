@@ -3,7 +3,7 @@
 import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
 import {validate} from './intake.mjs';
-const url='https://languageos.languageos-library.workers.dev';
+const url='https://languageos.org';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
   const p=await browser.newPage({viewport:{width:1380,height:950}});
