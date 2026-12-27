@@ -229,6 +229,7 @@ mod tests {
             } else {
                 &[
                     (1280, 820, 1., "desk"),
+                    (1280, 820, 1., "updates"),
                     (1280, 820, 1., "writing"),
                     (1280, 820, 1., "notebook"),
                     (1280, 820, 1., "reference"),
@@ -259,6 +260,7 @@ mod tests {
                 }
                 // Leather and oak share all of the paper and control rendering.
                 let menu = match view {
+                    "updates" => Some(0),
                     "appearance" => Some(3),
                     "notes" => Some(4),
                     "study" => Some(1),

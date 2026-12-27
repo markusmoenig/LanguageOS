@@ -34,7 +34,21 @@ async function build() {
     if (!res.ok) throw Error('Release lookup failed: '+res.status);
     release=await res.json();
   }
-  const html=render(await readFile('docs/index.html','utf8'),release);
+  const signed=JSON.parse(await readFile('docs/updates/stable.json','utf8'));
+  const key=await crypto.subtle.importKey('raw',await readFile('data/updates.pub'),'Ed25519',false,['verify']);
+  if(!await crypto.subtle.verify('Ed25519',key,Uint8Array.from(signed.signature),Buffer.from(JSON.stringify(signed.feed))))throw Error('Invalid desktop feed signature');
+  const current=signed.feed.release;
+  let html=render(await readFile('docs/index.html','utf8'),release);
+  if(!release && current){
+    if(!/^\d+\.\d+\.\d+$/.test(current.version))throw Error('Expected a stable version');
+    const links=[...platforms].map(([id,label])=>{
+      if(!current.files[id])throw Error('Incomplete desktop release');
+      return `<a href="/updates/v${current.version}/LanguageOS-${id}.zip">${label}</a>`;
+    });
+    html=html.replace(/<!-- releases -->[\s\S]*?<!-- \/releases -->/,`<p>Release v${current.version}</p>${links.join('\n')}`);
+  }
+  await mkdir('target/site/updates',{recursive:true});
+  await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
   await mkdir('target/site',{recursive:true});
   for(const name of ['contribute.html','privacy.html','site.css','site.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);

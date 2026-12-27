@@ -38,18 +38,14 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           rustup toolchain install stable --profile minimal --target "$TARGET"
-          cargo +stable build --locked --release --bin languageos --target "$TARGET"
-          mkdir -p target/preview
-          suffix=""
-          if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; fi
-          cp "target/$TARGET/release/languageos$suffix" target/preview/
-          cp LICENSE target/preview/
-          echo "LanguageOS source code (MPL 2.0): https://github.com/markusmoenig/LanguageOS/tree/$GITHUB_SHA" > target/preview/SOURCE.txt
-          cp data/fonts/gentium/OFL.txt target/preview/Gentium-OFL.txt
-          tar -czf "target/LanguageOS-${{ matrix.platform }}-test.tar.gz" -C target/preview .
+          cargo +stable build --locked --features portable --release --bin languageos --target "$TARGET"
+          if [ "$TARGET" = "$(rustc +stable -vV | sed -n 's/^host: //p')" ]; then
+            cargo +stable test --locked --features portable --bin languageos --release --target "$TARGET"
+          fi
+          python3 tools/package-desktop.py "$TARGET"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: LanguageOS-${{ matrix.platform }}-test
-          path: target/LanguageOS-*-test.tar.gz
+          path: target/LanguageOS-*.zip
           if-no-files-found: error
           retention-days: 7

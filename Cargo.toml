@@ -12,6 +12,7 @@ crate-type = ["rlib", "staticlib"]
 [features]
 default = ["desktop"]
 desktop = ["dep:winit", "dep:arboard", "dep:directories","dep:rfd"]
+portable = ["desktop", "dep:self-replace"]
 
 [[bin]]
 name = "languageos"
@@ -41,6 +42,7 @@ serde_json = "1"
 winit = { version = "0.30.13", default-features = false, features = ["rwh_06","x11","wayland","wayland-dlopen"], optional = true }
 arboard = { version = "3.6", default-features = false, optional = true }
 directories = { version = "6", optional = true }
+self-replace = { version = "1", optional = true }
 
 [target.'cfg(target_vendor = "apple")'.dependencies]
 wgpu = { version = "30.0.2", default-features = false, features = ["metal"] }

@@ -151,6 +151,11 @@ impl Ui<'_> {
                 "Haftnotiz entfernen",
                 "Schedulam dēlē",
             ),
+            CheckUpdates => self.t(
+                "Check for a new version of LanguageOS",
+                "Nach einer neuen LanguageOS-Version suchen",
+                "Novam LanguageOS versiōnem quaere",
+            ),
             File => self.t("Open a UTF-8 text", "UTF-8-Text öffnen", "Textum aperī"),
             Paste => self.t(
                 "Read from clipboard",

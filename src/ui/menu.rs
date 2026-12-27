@@ -160,6 +160,18 @@ impl Ui<'_> {
                         ));
                     }
                 }
+                #[cfg(feature = "desktop")]
+                rows.extend([
+                    Rule,
+                    item(
+                        self.t(
+                            "Check for Updates…",
+                            "Nach Updates suchen…",
+                            "Novam versiōnem quaere…",
+                        ),
+                        CheckUpdates,
+                    ),
+                ]);
                 rows
             }
             1 => {

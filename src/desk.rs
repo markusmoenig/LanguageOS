@@ -374,6 +374,7 @@ pub enum Action {
     KeepSlip,
     CloseSlip(usize),
     File,
+    CheckUpdates,
     Paste,
     Bring(usize),
     Library,
@@ -2222,7 +2223,7 @@ impl Desk {
             File => {
                 return Some(File);
             }
-            Copy | CopyReference | Paste => return Some(hit.action),
+            CheckUpdates | Copy | CopyReference | Paste => return Some(hit.action),
             Focus => self.focus = !self.focus,
             History(delta) => {
                 let w = s.windows.last_mut()?;

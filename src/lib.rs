@@ -22,3 +22,4 @@ pub use desk::{Action, Desk, Edit, PageCopy, Session, WritingKey};
 pub use gpu::Display;
 pub use paint::Canvas;
 pub use skin::Skin;
+pub mod updates;

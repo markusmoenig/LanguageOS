@@ -3,3 +3,5 @@ data/library/whitaker.losbook/*.LAT -text
 data/library/**/*.tsv text eol=lf
 data/catalog.pub binary
 data/catalog/packages/*.zip binary
+
+data/updates.pub binary

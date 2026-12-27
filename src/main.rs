@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+mod desktop_update;
 use anyhow::{Context, Result};
 
 use languageos::{Action, Canvas, Desk, Display, Session, WritingKey};
@@ -24,6 +25,7 @@ struct State {
     display: Display,
     canvas: Canvas,
     desk: Desk,
+    updates: desktop_update::Updater,
     path: Option<PathBuf>,
     mods: ModifiersState,
     clipboard: Option<arboard::Clipboard>,
@@ -82,6 +84,7 @@ impl State {
             display,
             canvas: Canvas::new()?,
             desk,
+            updates: desktop_update::Updater::new(),
             path,
             mods: ModifiersState::default(),
             clipboard: None,
@@ -436,6 +439,9 @@ impl State {
                                 self.desk.export_book(&folder);
                             }
                         }
+                        Some(Action::CheckUpdates) => {
+                            self.updates.check(&mut self.desk, &self.window)
+                        }
                         Some(Action::File) => self.open(),
                         Some(Action::Paste) => self.paste(),
                         _ => {}
@@ -524,35 +530,43 @@ impl ApplicationHandler for Host {
         }
     }
     fn about_to_wait(&mut self, el: &ActiveEventLoop) {
-        if let Some(s) = &self.state
-            && s.desk.downloading()
-        {
+        let Some(s) = &mut self.state else { return };
+        let now = Instant::now();
+        let mut wake = s.updates.poll(&mut s.desk, &s.window);
+        if s.desk.downloading() {
             if s.desk.download_ready() {
                 s.window.request_redraw();
             }
-            el.set_control_flow(ControlFlow::WaitUntil(
-                Instant::now() + Duration::from_millis(40),
-            ));
-            return;
+            let at = now + Duration::from_millis(40);
+            wake = Some(wake.map_or(at, |w| w.min(at)));
         }
-        if let Some(s) = &mut self.state
-            && let Some(at) = s.hover
-        {
-            if Instant::now() < at {
-                el.set_control_flow(ControlFlow::WaitUntil(at));
-                return;
+        if let Some(at) = s.hover {
+            if now < at {
+                wake = Some(wake.map_or(at, |w| w.min(at)));
+            } else {
+                s.hover = None;
+                s.desk.show_help = true;
+                s.window.request_redraw();
             }
-            s.hover = None;
-            s.desk.show_help = true;
-            s.window.request_redraw();
         }
-        el.set_control_flow(ControlFlow::Wait);
+        el.set_control_flow(wake.map_or(ControlFlow::Wait, ControlFlow::WaitUntil));
     }
     fn exiting(&mut self, _: &ActiveEventLoop) {
-        if let Some(s) = &self.state
-            && let Err(e) = s.save()
-        {
-            eprintln!("Saving Desk: {e}")
+        if let Some(s) = &mut self.state {
+            if let Err(e) = s.save() {
+                eprintln!("Saving Desk: {e}");
+                #[cfg(feature = "portable")]
+                return;
+            }
+            #[cfg(feature = "portable")]
+            if self.error.is_none()
+                && let Err(e) = s.updates.finish()
+            {
+                rfd::MessageDialog::new()
+                    .set_title("LanguageOS")
+                    .set_description(format!("Could not install the update. {e}"))
+                    .show();
+            }
         }
     }
 }
