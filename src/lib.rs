@@ -4,6 +4,8 @@ mod author;
 mod desk;
 mod document;
 mod gpu;
+#[cfg(target_os = "ios")]
+mod ipad;
 mod languages;
 mod latin;
 mod lexicon;

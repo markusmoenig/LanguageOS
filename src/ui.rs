@@ -333,6 +333,10 @@ impl Ui<'_> {
         };
         let show_sections = doc.is_none() && page.listing.is_none();
         let mut search_right = right - if session.issues.is_empty() { 0. } else { 100. };
+        #[cfg(target_os = "ios")]
+        if show_sections {
+            self.hit(Rect(l, sy - 14., search_right - l, 28.), LibraryKeyboard);
+        }
         if !show_sections {
             self.hit(
                 Rect(l, sy - 14., search_right - l, 28.),

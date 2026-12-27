@@ -72,14 +72,16 @@ impl Font {
         })
     }
     fn load(files: [&str; 4]) -> Result<Self> {
-        let roots = [
-            "/System/Library/Fonts/Supplemental",
-            "C:/Windows/Fonts",
-            "/usr/share/fonts/truetype/liberation2",
-            "/usr/share/fonts/truetype/dejavu",
-        ];
-        for (dir, file) in roots.iter().zip(files) {
-            if let Ok(data) = std::fs::read(std::path::Path::new(dir).join(file))
+        #[cfg(target_os = "ios")]
+        {
+            // Resolve system faces through Core Text. iPadOS does not have the Mac font folders.
+            let name = files[0]
+                .split('.')
+                .next()
+                .unwrap_or_default()
+                .replace(' ', "-");
+            if let Some(path) = crate::ipad::font_path(&name)
+                && let Ok(data) = std::fs::read(path)
                 && let Some(font) = FontRef::from_index(&data, 0)
             {
                 return Ok(Self {
@@ -88,8 +90,33 @@ impl Font {
                     data,
                 });
             }
+            Self::embedded(if name.ends_with("-Bold") {
+                include_bytes!("../data/fonts/gentium/GentiumPlus-Bold.ttf")
+            } else {
+                include_bytes!("../data/fonts/gentium/GentiumPlus-Regular.ttf")
+            })
         }
-        anyhow::bail!("Missing system font. Tried {files:?}")
+        #[cfg(not(target_os = "ios"))]
+        {
+            let roots = [
+                "/System/Library/Fonts/Supplemental",
+                "C:/Windows/Fonts",
+                "/usr/share/fonts/truetype/liberation2",
+                "/usr/share/fonts/truetype/dejavu",
+            ];
+            for (dir, file) in roots.iter().zip(files) {
+                if let Ok(data) = std::fs::read(std::path::Path::new(dir).join(file))
+                    && let Some(font) = FontRef::from_index(&data, 0)
+                {
+                    return Ok(Self {
+                        offset: font.offset,
+                        key: font.key,
+                        data,
+                    });
+                }
+            }
+            anyhow::bail!("Missing system font. Tried {files:?}")
+        }
     }
     fn get(&self) -> FontRef<'_> {
         FontRef {

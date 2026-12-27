@@ -422,6 +422,8 @@ pub enum Action {
     Chapter(usize),
     Read(bool),
     Turn(i32),
+    #[cfg(target_os = "ios")]
+    LibraryKeyboard,
     ClearFilter,
     History(i32),
     Search,
@@ -1118,20 +1120,26 @@ impl Desk {
         self.marker = None;
     }
     pub fn scroll(&mut self, dy: f32) {
+        self.scroll_by(dy);
+    }
+    pub(crate) fn scroll_by(&mut self, dy: f32) -> bool {
+        let advance = |offset: &mut f32, limit: f32| {
+            let old = *offset;
+            *offset = (old + dy).clamp(0., limit);
+            old != *offset
+        };
         if let Some(p) = &mut self.picker {
-            p.scroll = (p.scroll + dy).clamp(0., p.limit);
-            return;
+            return advance(&mut p.scroll, p.limit);
         }
         if self.menu.is_some() {
-            self.menu_offset = (self.menu_offset + dy).clamp(0., self.menu_limit);
-            return;
+            return advance(&mut self.menu_offset, self.menu_limit);
         }
         if self
             .editor
             .as_ref()
             .is_some_and(|e| e.search_window().is_none())
         {
-            return;
+            return false;
         }
         if let Some(Hit {
             action:
@@ -1144,8 +1152,7 @@ impl Desk {
         }) = self.hit()
         {
             let v = &mut self.session.slips[i];
-            v.scroll = (v.scroll + dy).clamp(0., v.limit);
-            return;
+            return advance(&mut v.scroll, v.limit);
         }
         if let Some(i) = self.hit().and_then(|hit| hit.window)
             && let Some(win) = self.session.windows.get_mut(i)
@@ -1155,7 +1162,7 @@ impl Desk {
             } else {
                 &mut win.scroll
             };
-            *scroll = (*scroll + dy).clamp(0., win.limit);
+            let changed = advance(scroll, win.limit);
             if let Some(peer) = win.layout.peer {
                 let scroll = win.scroll;
                 if let Some(other) = self
@@ -1177,7 +1184,9 @@ impl Desk {
                     self.sync_readers(i, start);
                 }
             }
+            return changed;
         }
+        false
     }
     pub fn reader(&self) -> Option<usize> {
         self.session.windows.iter().rposition(|w| w.kind == Reader)
@@ -2208,6 +2217,8 @@ impl Desk {
                 self.message(msg)
             }
             AddPackage => return Some(AddPackage),
+            #[cfg(target_os = "ios")]
+            LibraryKeyboard => return Some(LibraryKeyboard),
             ClearFilter => {
                 let b = self.browser()?;
                 b.current = b.current.list();

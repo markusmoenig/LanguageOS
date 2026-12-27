@@ -81,8 +81,15 @@ impl Gpu {
         ))?)
     }
     fn new(adapter: &w::Adapter, format: w::TextureFormat) -> Result<Self> {
-        let (device, queue) =
-            pollster::block_on(adapter.request_device(&w::DeviceDescriptor::default()))?;
+        let (device, queue) = pollster::block_on(adapter.request_device(&w::DeviceDescriptor {
+            // Quad passes five locations between shader stages. Some Metal devices
+            // expose fewer than the WebGPU default of sixteen.
+            required_limits: w::Limits {
+                max_inter_stage_shader_variables: 5,
+                ..Default::default()
+            },
+            ..Default::default()
+        }))?;
         let code = include_str!("desk.wgsl").replace("SRGB_TARGET", &format.is_srgb().to_string());
         let module = device.create_shader_module(w::ShaderModuleDescriptor {
             label: Some("Desk"),

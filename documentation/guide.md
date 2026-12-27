@@ -33,6 +33,12 @@ The portable builds for macOS (Apple silicon and Intel), Linux x64 and Windows x
 
 Accept the prompt to download a new version in the background. Wait for the verification message, then quit normally and reopen LanguageOS. The Desk saves first. Keep the extracted application in a folder you can write to. The previous executable stays beside it as `languageos.previous` or `languageos.exe.previous`. If you need to switch back, close LanguageOS, move the new executable aside and remove the `.previous` suffix from the backup. Library packages update separately.
 
+### iPad development build
+
+The iPad host is for local Xcode testing. Open [LanguageOS.xcodeproj](../apple/LanguageOS.xcodeproj), choose a signing team and an iPad running iPadOS 17 or later, then run the LanguageOS scheme. Install the Rust target with `rustup target add aarch64-apple-ios`. For an Apple silicon simulator use `aarch64-apple-ios-sim`. Xcode builds the shared core with the desktop feature disabled. Development builds are updated through Xcode and require a valid provisioning profile.
+
+Landscape gives the Desk the most room. Tap a word for lookup. Swipe or use a trackpad to scroll. A flick coasts to a stop. Touch the Desk to stop it immediately. Hold briefly before dragging to select text. Drag a title to move a window. Tap a text field or notebook page to bring up the keyboard. **Done** hides it. The Desk and installed resources stay in the app’s local storage, independent of any desktop installation.
+
 ### Study Latin for Beginners
 
 In **Library → Books**, search for **Latin for Beginners** and install D’Ooge’s course. If you already have the book, choose **Library → Updates** and install version **1.4.1** for the course layouts, tables and diagrams. Select **Local → Books → Latin for Beginners**. **Read** opens the complete text, including its front matter. **Study** creates a separate Desk starting at Lesson I. Choose it again to resume your work.
@@ -161,7 +167,7 @@ Installed package text stays in the package. A draft remains in the session afte
 - Latin lookup uses the [original WORDS data and licence](../data/library/whitaker.losbook/README.md). The [Rust reader](../src/latin.rs) indexes stems and joins them to a subset of inflections, plus entries from the irregular forms file. Lookup folds case, macrons and j/i. This is a partial implementation. Some forms, spellings and enclitics are missed, and some matches may be spurious. Tables show common endings. Results are candidates, with no sentence-level interpretation or generated explanations.
 - Latin and polytonic Greek can share a Desk. Greek uses bundled Gentium Plus. Swash shapes mixed scripts with installed fonts. Reader lines use bidirectional ordering and ICU segments Japanese, Chinese and Thai. Test your fonts and edition before sharing. Right-to-left editing, very long words and large documents still need work. Basic Desk commands have English, German and Latin labels. Reference content remains in English. The annotation editor is single-line and uses keyboard navigation.
 - The new authoring forms use English labels. Button help follows the Desk language. TSV dictionaries can index headwords and inflected forms. Submit Community editions from the Share tab or through the [contributor website](contributing.md). Paid editions remain future work.
-- The desktop build runs on macOS with Metal. The Windows and Linux graphical interfaces still need hands-on testing. See [font loading](../src/paint.rs) for local system font requirements. The shared Rust library builds without winit for a future Apple host. A Swift bridge, Xcode project and EPUB support remain future work.
+- The desktop build runs on macOS with Metal. The Windows and Linux graphical interfaces still need hands-on testing. See [font loading](../src/paint.rs) for local system font requirements. The iPad development host uses the shared Rust library without winit through a Swift bridge. EPUB support remains future work.
 
 ## Capture the README screenshots
 

@@ -15,6 +15,8 @@ impl Ui<'_> {
             ConfirmHuman => "Confirm there is no AI-generated material",
             Submit => "Send this edition to the Library editors",
             PickLanguage(..) => "Select this language",
+            #[cfg(target_os = "ios")]
+            LibraryKeyboard => return,
             Raise | Word(_) | Move | MoveSlip(_) | BookField(_) => return,
             QuoteInNotebook => self.t(
                 "Keep the selection with a link to its source",

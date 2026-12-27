@@ -212,6 +212,11 @@ impl Desk {
         }
     }
 }
+#[cfg(target_os = "ios")]
+fn open_portal(path: &str) -> bool {
+    crate::ipad::open_url(&format!("{ORIGIN}/contribute{path}"))
+}
+#[cfg(not(target_os = "ios"))]
 fn open_portal(path: &str) -> bool {
     let url = format!("{ORIGIN}/contribute{path}");
     #[cfg(target_os = "macos")]
