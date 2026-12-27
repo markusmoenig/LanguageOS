@@ -8,7 +8,9 @@ A local reading desk for working with texts and independent reference books. See
 
 ## Try it
 
-Run `cargo run --locked` in the project directory. The initial build needs the Cargo dependencies. Reading, lookup and annotations work offline.
+[Download the desktop preview](https://languageos.org/download). On macOS, open the signed universal DMG and drag LanguageOS into Applications. On Windows or Linux, extract the ZIP into a writable folder and run `languageos.exe` or `./languageos`. The Windows build is unsigned and may show a publisher warning. Keep separate copies of important work during the preview.
+
+To build from source, run `cargo run --locked` in the project directory. The initial build needs the Cargo dependencies. Reading, lookup and annotations work offline.
 
 Use [Account](account.png) at the top right to sign in or create an account. LanguageOS opens the website for verification. Enter the ten characters shown on the Desk to connect it. You can browse, download and study without an account. [Sharing editions](contributing.md) is optional.
 

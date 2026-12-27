@@ -57,7 +57,7 @@ The smoke test uses Chrome. It checks the published layout, catalog coverage, ed
 
 The [initial setup](../backend/portal-setup.mjs) created the [community tables](../backend/portal.sql), [limited login](../backend/portal-grants.sql) and Worker secret `PORTAL_DATABASE`. Use the normal deploy command above to preserve the secret. The private `languageos-submissions` R2 bucket is separate from staging and public distribution. Only verified Neon Auth sessions can submit. The preview uses Neon’s shared test mail service. Configure a production sender following the [Neon Auth checklist](https://neon.com/docs/auth/production-checklist) before broad recruitment. If the hostname changes, update the trusted origin in Neon Auth, Worker configuration, social preview URL, smoke test and public links.
 
-See [editor access](contributing.md#editor-access) for reading feedback and granting reviewers. Commercial sales and automatic desktop release builds remain planned.
+See [editor access](contributing.md#editor-access) for reading feedback, granting access and publishing approved uploads. Preserve community editions when preparing a curated snapshot. A pending delivery blocks the next snapshot. Commercial sales and automatic desktop release builds remain planned.
 
 ### Mac signing
 
@@ -71,7 +71,7 @@ The `mac-release` GitHub environment permits only the `main` branch. Treat chang
 
 ### Public desktop downloads
 
-The [stable feed](https://languageos.org/updates/stable.json) starts with a signed empty release. Until the first release the [Download page](https://languageos.org/download) offers the source ZIP and browser sample. The signed [Mac feed](https://languageos.org/updates/mac/appcast.xml) also starts empty. Both the Rust client and the site builder verify the feed against [the desktop public key](../data/updates.pub). Keep the matching private key in `.local/updates.key` with owner-only access, backed up securely offline. Never put it in Git, the website, GitHub Actions or the Library publisher.
+The [Download page](https://languageos.org/download) is built from the signed [portable feed](https://languageos.org/updates/stable.json) and [Mac feed](https://languageos.org/updates/mac/appcast.xml). Both must describe the same release. Both the Rust client and the site builder verify the feed against [the desktop public key](../data/updates.pub). Keep the matching private key in `.local/updates.key` with owner-only access, backed up securely offline. Never put it in Git, the website, GitHub Actions or the Library publisher.
 
 1. Set a new stable Cargo version, update the lockfile, commit and run **Desktop test builds** on that commit. Check all jobs and their source SHA. Download the four artifacts, for example with the following commands.
 

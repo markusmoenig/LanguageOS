@@ -47,7 +47,7 @@ A teacher shares a short reader. A translator adds a parallel edition in another
 You can read without an account. When you’re ready to contribute, [connect your Desk](documentation/account.png) and send a finished edition straight to the editors. A textbook can teach Japanese in Spanish, a dictionary can explain Greek in German, and the menus can stay in your preferred interface language. Search by a language’s name, its native spelling or its code.
 
 - **Readers** can [suggest a book or report a correction](https://languageos.org/#feedback). A passage reference and a link to the source are particularly helpful.
-- **Teachers, authors and translators** can [share an edition](https://languageos.org/contribute). Editors check human-authored contributions against their sources and review the rights before publication. [How review works](documentation/contributing.md).
+- **Teachers, authors and translators** can [share an edition](https://languageos.org/contribute). Editors check the sources and rights for human-authored contributions. You can follow your submission and read the editor’s decision in your account. [How review works](documentation/contributing.md).
 - **Developers** can [improve the Desk](.github/CONTRIBUTING.md), from text rendering and input to the way a dictionary handles a particular language.
 
 ## In the Library today
@@ -66,7 +66,11 @@ D’Ooge’s **Latin for Beginners** brings its [lessons, exercises, dictionarie
 
 ## Try LanguageOS
 
-LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.org/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). The desktop prototype supports macOS, Windows and Linux. The [Download page](https://languageos.org/download) offers the source ZIP while we prepare the first public builds. The [portable builds](documentation/guide.md#desktop-updates) check for new versions and let you finish your reading before installing an update.
+[**Download LanguageOS for macOS, Windows or Linux**](https://languageos.org/download) · [Try a passage in your browser](https://languageos.org/#read) · [Build from source](documentation/guide.md#try-it)
+
+The first public desktop preview is here. [Open the Library](https://languageos.org/library), find a book you’d like to read and try a few pages on your Desk. No account required. We’d love to hear [what helped and what got in the way](https://languageos.org/#feedback).
+
+The Mac app is signed and notarized. Windows and Linux come as portable ZIPs. The Windows build is unsigned and may show a publisher warning. [Desktop updates](documentation/guide.md#desktop-updates) are separate from updates to your books.
 
 We plan to offer a free iPad version at 1.0 and are exploring e-ink readers.
 
