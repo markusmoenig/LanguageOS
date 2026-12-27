@@ -390,9 +390,13 @@ fn open_english_from_latin_and_navigate_both_ways() {
     click(&mut d, &mut c, AlignSection(third));
     draw(&mut d, &mut c);
     assert_eq!(d.session.position(0), second);
-    assert_eq!(
-        d.session.windows[english].scroll,
-        d.session.windows[latin].scroll
+    // A jump uses each reader's own typeset coordinates. At different font
+    // sizes their aligned rows can round to adjacent f32 values.
+    let original = d.session.windows[latin].scroll;
+    let translation = d.session.windows[english].scroll;
+    assert!(
+        (original.next_down()..=original.next_up()).contains(&translation),
+        "aligned scroll positions differ: {original} vs {translation}"
     );
     d.raise(english);
     click(&mut d, &mut c, Link);
