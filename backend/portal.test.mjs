@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PGlite} from '@electric-sql/pglite';
 import portal,{api} from './portal.mjs';
+import {recordReview} from './editorial.mjs';
 import {validate} from './intake.mjs';
 
 const read = name => readFileSync(new URL(name,import.meta.url),'utf8');
@@ -28,6 +29,7 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   await db.exec(read('portal.sql'));
   await db.exec("CREATE ROLE los_portal; INSERT INTO community.editors VALUES ('ed',now());");
   await db.exec(read('portal-grants.sql'));
+  await db.exec(read('editorial.sql'));
   await db.exec("SET ROLE los_portal");
   await assert.rejects(db.exec("SELECT * FROM library.snapshots"));
   await assert.rejects(db.exec("INSERT INTO community.editors VALUES ('evil',now())"));
@@ -37,7 +39,8 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   const env={ORIGIN:'https://example.test',WRITE_LIMIT:limit,FEEDBACK_LIMIT:limit,UPLOADS:{
     async put(k,v){assert(!objects.has(k)); objects.set(k,v);return {};},
     async get(k){return objects.has(k)?{arrayBuffer:()=>objects.get(k)}:null;},
-    async delete(k){objects.delete(k);}
+    async list({prefix}){return {objects:[...objects.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))};},
+    async delete(k){for(const key of [k].flat())objects.delete(key);}
   }};
   const call=async (id,path,body,origin=env.ORIGIN)=>{
     const req=new Request(env.ORIGIN+'/api/'+path,{method:body?'POST':'GET',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -92,8 +95,42 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   await call('ed',path,{...decision,state:'changes'});
   await assert.rejects(call('ed',path,decision),{status:409});
   const b=await call('alice','submissions',form());
-  await call('ed','submissions/'+b.id,decision);
+  const item='submissions/'+b.id;
+  const publish='publish/'+b.id;
+  const row=(await call('ed','queue')).find(r=>r.id===b.id);
+  const files={...form().files,'text.txt':'Gallia est omnis divisa in partes tres.'};
+  const checked=validate(files);
+  const {sha}=checked;
+  const review={ready:true,report:'Test findings',changes:'Test correction'};
+  const archive='b'.repeat(64);
+  const candidate={base:14,archive,document:JSON.stringify({catalog:{schema:1,revision:15,resources:[{meta:m,sha256:archive}]},signature:Array(64).fill(0)})};
+  await assert.rejects(call('ed',item,decision),{status:409});
+  await assert.rejects(recordReview(sql,row,'ed',review,checked,candidate),/permission denied/);
+  await db.exec('RESET ROLE');
+  await recordReview(sql,row,'ed',review,checked,candidate);
+  await assert.rejects(recordReview(sql,row,'ed',review,checked,candidate),{status:409});
+  await db.exec('SET ROLE los_portal');
+  objects.set('reviews/'+b.id+'/'+sha,checked.bytes);
+  assert.deepEqual(await call('ed',item),form().files);
+  assert.deepEqual(await call('ed',item+'/candidate?sha='+sha),files);
+  await assert.rejects(call('ed',item+'/candidate?sha='+b.digest),{status:409});
+  await assert.rejects(call('alice',item+'/candidate?sha='+sha),{status:404});
+  await assert.rejects(call('ed',item,decision),{status:409});
+  await call('ed',item,{...decision,sha});
+  await assert.rejects(call('ed',publish,{sha}),{status:404});
+  await db.exec("RESET ROLE; INSERT INTO community.publishers VALUES ('ed'); SET ROLE los_portal");
+  await assert.rejects(call('ed',publish,{sha:b.digest}),{status:409});
+  let attempts=0;
+  env.PUBLIC_LIBRARY={async promote(...args){
+    assert.deepEqual(args,[15,m.id,archive]);
+    return ++attempts===1?null:15;
+  }};
+  await assert.rejects(call('ed',publish,{sha}),{status:503});
   assert.equal((await call('alice','submissions')).find(r=>r.id===b.id).state,'approved');
+  assert.equal((await call('ed',publish,{sha})).revision,15);
+  assert.equal((await call('ed',publish,{sha})).revision,15);
+  assert.equal(attempts,2);
+  assert.equal((await call('alice','submissions')).find(r=>r.id===b.id).state,'published');
   const c=await call('ed','submissions',form({...m,id:'other'}));
   await assert.rejects(call('ed','submissions/'+c.id,{...decision,sha:c.digest}),{status:403});
   await call('ed','submissions/'+c.id,{state:'withdrawn',sha:c.digest});

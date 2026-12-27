@@ -93,7 +93,7 @@ async function build() {
   await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
   await mkdir('target/site',{recursive:true});
   await copyFile('data/languages.json','target/site/languages.json');
-  for(const name of ['account.js','languages.js','contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])
+  for(const name of ['admin.html','admin.js','admin.css','account.js','languages.js','contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);
   for(const name of ['white-watchword','parallel','notebook-clippings','widget-references','widget-notebook','widget-script','widget-sticky','widget-parallel'])
     await copyFile('documentation/'+name+'.png','target/site/'+name+'.png');

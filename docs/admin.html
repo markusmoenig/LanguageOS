@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Library Admin · LanguageOS</title>
+<link rel="icon" href="/book.svg"><link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/admin.css">
+<script type="module" src="/account.js"></script><script type="module" src="/admin.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a href="/" class="brand"><img src="/book.svg" width="37" height="36" alt="">LanguageOS</a>
+<a href="/library">Library</a><a href="/contribute">My submissions</a><a class="outline" href="/download">Download</a></nav></header>
+<main class="wrap" id="admin">
+<div class="eyebrow">Editorial desk</div>
+<div class="heading"><h1>Library Admin</h1><button class="outline" id="refresh" hidden>Refresh</button></div>
+<p role="status" id="status">Checking editor access…</p>
+<div id="workspace" hidden>
+<div id="sections" role="group" aria-label="Admin sections"></div>
+<div class="heading"><p id="context"></p>
+<input type="search" aria-label="Search this section" id="search" placeholder="Search this section"></div>
+<div id="columns"><div id="entries"></div><article id="detail" tabindex="-1"></article></div>
+</div>
+</main>
+<footer class="wrap"><a class="brand" href="/">LanguageOS</a><a href="/privacy">Privacy &amp; credits</a><a href="mailto:markus@moenig.io">Contact</a></footer>
+</body></html>

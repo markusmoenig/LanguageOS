@@ -165,7 +165,7 @@ nav a.outline[aria-current],nav a.outline:hover{background:var(--rust);color:var
   .devices{flex-direction:column;text-wrap:balance}
   #feedback{gap:.6rem}
 }
-.account{position:relative;z-index:5}
+.account{position:relative;z-index:5;border:0;margin:0;padding:0}
 .account summary{cursor:pointer;list-style:none}
 .account summary::after{content:" ▾";color:var(--rust)}
 .account>div{position:absolute;right:0;top:calc(100% + .7rem);width:13rem;max-width:88vw;background:#fffcf6;border:1px solid #d9cabb;box-shadow:0 6px 18px #33251421;padding:.65rem 1rem;display:grid;gap:.55rem;overflow-wrap:anywhere}

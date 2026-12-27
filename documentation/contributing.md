@@ -19,27 +19,49 @@ Anyone can browse, read a sample or send [feedback](https://languageos.org/#feed
 4. Select **Preview submission** and inspect every file, including any README. This step is local. **Submit for review** sends the files and evidence. Your evidence and account email stay private. All files in a published package become public.
 5. Return to **Your submissions** and use **Refresh** for decisions and notes. Withdraw a pending submission to remove its files. For corrections, submit the corrected folder again. For an update to an existing contribution, use the same account and edition ID with a higher version. A plain text upload always starts a new ID. Keep a copy of the submitted manifest from **Inspect files**.
 
-The preview accepts six submissions per rolling 24 hours per verified account. The limit is eight files and 8 MiB including JSON encoding. Self-contained free editions only. Large specialist dictionaries, dependencies, paid offers, inline desktop submission and community alignment patches are outside this preview.
+The preview accepts six submissions per rolling 24 hours per verified account. The limit is eight files and 8 MiB including JSON encoding. Self-contained free editions only. Large specialist dictionaries, dependencies, paid offers and community alignment patches are outside this preview.
 
 ## Editor access
 
-From the repository root, run `cd backend`. The operator needs the existing Neon CLI session for the LanguageOS project. Reviewers use regular verified website accounts. Check the contributor ID with the intended editor directly before granting access. No first visitor or email domain receives automatic privileges.
+Sign in on [LanguageOS](https://languageos.org/contribute?account=login) and choose **Account → Admin** or [open Admin directly](https://languageos.org/admin). Only verified editors can see other submissions, private reviews and feedback. Contributors see their own decisions in **My submissions**.
+
+![The Published view of Library Admin showing public edition details](admin.png)
+
+- **Inbox** lists pending uploads. Inspect the submitted files, compare any corrected copy against the original, check rights evidence and test the edition. A private report explains the recommendation and its limits.
+- **Reviewed** includes reports, decisions, approvals awaiting delivery and past revisions. Write a short decision note for the contributor. Request changes, reject or approve a prepared edition. You cannot decide on your own upload.
+- **Published** lists the current public catalog and links to each edition in the Library.
+- **Contributors** shows submission histories by contributor ID. **Feedback** shows the last 200 reader messages.
+
+### Operator setup
+
+Use the existing Neon and Wrangler sessions in `backend/`. [New portal setup](deployment.md) includes the editorial schema. For a running portal, `node editorial-setup.mjs` applies [the review schema](../backend/editorial.sql) without changing the login. Verify the contributor ID directly with the person before granting access. A publisher must already be an editor.
 
 ```sh
-node editor.mjs feedback
-node editor.mjs queue
 node editor.mjs grant CONTRIBUTOR_UUID
+node editor.mjs publisher CONTRIBUTOR_UUID
 ```
 
-The verified contributor ID appears under the account name. Refresh after a grant. Editors see **Review queue** and **Reader feedback**. Inspect the submitted files, verify attribution and rights, compare the source and test the work before deciding. A decision requires a note visible to the author. Editors cannot review their own submissions. Request changes for correctable problems. Approval records a candidate for the release editor.
+Only run the second command for a person authorized to make permanent public releases. The website cannot grant either role. On the operator Mac, store your verified editor UUID in the owner-only file `.local/editor-id` at the repository root. Keep the signing key, publishing token, review files and reports out of Git. Protect local review copies and remove them when the review is complete or the submission is withdrawn.
 
 ## From review to publication
 
-Use the submission UUID shown with the edition, distinct from the contributor ID. Run these commands in `backend/`.
+Ask Codex to **check Library uploads**. The [languageos-library skill](../tools/skills/languageos-library/SKILL.md) checks the Desk format, compares the edition with human-authored sources, evaluates permissions and records remaining questions. It can prepare a corrected copy when requested. No generated content belongs in the Library. Review the findings and the exact version before deciding.
 
-1. Run `node editor.mjs prepare SUBMISSION_UUID` while pending or approved. It reads the private R2 object, verifies its SHA-256, writes only allowlisted text files into a new private directory under `.local/` and runs the same package parser used by the Desk. Test the folder locally. Keep private files out of Git.
-2. After editorial approval, use the exact validated folder in the release source directory. For updates, replace the prior edition in the release source after checking local changes. Never ship two versions of the same ID. Keep evidence and account details outside the package.
-3. Build the [signed catalog](deployment.md#publishing-a-library-revision). **Before staging**, run `node editor.mjs check SUBMISSION_UUID` for each accepted edition. It checks the signature and archive digest and compares the complete file set byte for byte with the approved copy. A changed file needs another review.
-4. Stage, approve and promote the signed revision using the [release procedure](deployment.md#publishing-a-library-revision). Run `node editor.mjs published SUBMISSION_UUID` for each edition. This checks the live signed snapshot and archive against the reviewed files and Neon before recording the revision in the contributor’s history. Retry this last command if the public catalog is still cached.
+A ready report stages a signed candidate privately. The signing key stays on the operator Mac. Approval freezes the exact file digest. A publisher can then click **Publish now** in **Reviewed**, or ask Codex to publish that approved edition. Website approval alone does not schedule delivery. Each release makes one edition public and records its revision after verifying delivery.
 
-The website cannot sign releases, set the public revision or grant editor access. Only the operator scripts use the database owner login.
+For manual operation, use the submission UUID and full `candidate_sha` returned by inspection. Keep the JSON report outside the package folder. Include `report` with findings and sources, `changes` with a correction log or an empty string, and a boolean `ready`. Set it to false for unresolved questions. Append a separate corrected `.losbook` folder to the report command only if needed.
+
+```sh
+node library-editor.mjs inbox
+node library-editor.mjs inspect UUID
+node library-editor.mjs report UUID CURRENT_SHA REPORT_PATH
+```
+
+Use the new digest returned by the report for all decisions. Run the following commands separately, only for the specific decision and publication authorized by the operator. The note is visible to the contributor. Decision values are `approved`, `changes` and `rejected`.
+
+```sh
+node library-editor.mjs decide UUID SHA approved "Decision note"
+node library-editor.mjs publish UUID SHA
+```
+
+If another release advanced the catalog, run `node library-editor.mjs restage UUID SHA` for the same approved files. Retry an interrupted dispatch with **Retry delivery** or the same publish command. Never substitute a changed digest. A release with an incomplete dispatch blocks the next one. To verify the workflow offline, run `npm test`, `node editorial-smoke.mjs` and, after building the site, `node admin-smoke.mjs` from `backend/`.

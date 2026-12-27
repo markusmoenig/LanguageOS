@@ -33,9 +33,10 @@ test('the Mac feed is signed by LanguageOS and matches the release channel',asyn
 });
 
 test('the toolbar opens a separate download page',()=>{
-  for(const page of ['index','library','download','contribute','privacy']){
+  for(const page of ['index','library','download','contribute','privacy','admin']){
     const html=readFileSync(new URL('../docs/'+page+'.html',import.meta.url),'utf8');
     assert.match(html,/<nav[^>]*>[\s\S]*href="\/download"[^>]*>Download<\/a>/);
     assert.doesNotMatch(html,/#downloads/);
+    assert.ok(html.includes('href="mailto:markus@moenig.io">Contact</a>'));
   }
 });

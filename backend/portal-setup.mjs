@@ -13,7 +13,7 @@ try{
   if(existing.found&&process.argv[2]!=='--rotate')throw Error('already provisioned');
   step='provisioning the intake schema and role';
   const password=randomBytes(32).toString('hex');
-  const statements=readFileSync('portal.sql','utf8')+'\n'+readFileSync('portal-grants.sql','utf8');
+  const statements=readFileSync('portal.sql','utf8')+'\n'+readFileSync('portal-grants.sql','utf8')+'\n'+readFileSync('editorial.sql','utf8');
   // Split simple SQL statements without splitting the dollar-quoted function body.
   const queries=statements.replace(/^--.*$/gm,'').match(/(?:\$\$[\s\S]*?\$\$|[^;$]|\$(?!\$))+;/g);
   await sql.transaction([

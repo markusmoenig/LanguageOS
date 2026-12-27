@@ -88,9 +88,9 @@ function showFiles(parent,files){
     if(name==='manifest.json')details.open=true;
   }
 }
-function list(el,rows,admin){
+function list(el,rows){
   el.replaceChildren();
-  if(!rows.length)add(el,'p',admin?'The queue is empty.':'No submissions yet.');
+  if(!rows.length)add(el,'p','No submissions yet.');
   for(const row of rows){
     const item=add(el,'div',null,'panel'),meta=row.manifest;
     add(item,'small',direction(meta)+' · '+meta.kind+' · v'+row.version+' · '+new Date(row.declared_at).toLocaleDateString());
@@ -98,7 +98,6 @@ function list(el,rows,admin){
     add(item,'p',meta.author+' · '+meta.license);
     if(row.decision)add(item,'p','Editor · '+row.decision);
     if(row.published_revision)add(item,'p','Catalog revision '+row.published_revision);
-    if(admin)add(item,'p','Rights evidence · '+row.evidence);
     add(item,'small',row.id);
     const route='submissions/'+row.id;
     if(row.state==='withdrawn')continue;
@@ -109,21 +108,8 @@ function list(el,rows,admin){
       open.hidden=true;
       add(item,'p','SHA-256 · '+row.digest);
       showFiles(item,files);
-      if(admin&&row.state==='pending'&&row.contributor!==me.id){
-        const label=add(item,'label','Decision note shared with the contributor');
-        const note=add(label,'textarea');
-        note.maxLength=1500;
-        const choices=add(item,'div',null,'actions');
-        for(const [action,title] of [['changes','Request changes'],['rejected','Reject'],['approved','Approve for release']]){
-          add(choices,'button',title,'outline').onclick=run(async()=>{
-            if(!confirm(title+' “'+meta.title+'”?'))return;
-            await api(route,{state:action,reason:note.value,sha:row.digest});
-            await refresh();
-          });
-        }
-      }
     });
-    if(!admin&&row.state==='pending'){
+    if(row.state==='pending'){
       add(box,'button','Withdraw').onclick=run(async()=>{
         if(!confirm('Withdraw this submission and remove its uploaded files?'))return;
         await api(route,{state:'withdrawn',sha:row.digest});await refresh();
@@ -142,13 +128,9 @@ async function refresh(){
   form.hidden=true;$('#workspace').hidden=$('#logout').hidden=false;
   const who=$('#identity');who.replaceChildren();
   add(who,'p',me.name+' · '+me.email);add(who,'small','Contributor ID · '+me.id);
-  list($('#history'),await api('submissions'),false);
+  list($('#history'),await api('submissions'));
   $('#admin').hidden=!me.editor;
-  if(me.editor){
-    list($('#queue'),await api('queue'),true);
-    $('#messages').replaceChildren();
-    for(const f of await api('feedback'))add($('#messages'),'p',new Date(f.created_at).toLocaleDateString()+' · '+f.message);
-  }
+
 }
 $('#reload').onclick=run(refresh);
 $('#type').onchange=()=>{

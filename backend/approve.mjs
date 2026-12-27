@@ -20,8 +20,19 @@ try {
   if (previous && Number(previous.revision) >= catalog.revision) {
     if (previous.document !== document) throw Error();
   } else {
-    await sql`INSERT INTO library.snapshots(revision,document)
-              VALUES (${catalog.revision}, ${document})`;
+    await sql.transaction([
+      sql`LOCK TABLE library.snapshots IN SHARE ROW EXCLUSIVE MODE`,
+      sql`INSERT INTO library.snapshots(revision,document)
+          SELECT ${catalog.revision},${document}
+          WHERE (SELECT revision FROM library.latest) IS NOT DISTINCT FROM ${previous?.revision??null}::bigint
+            AND NOT EXISTS(SELECT FROM community.dispatches WHERE released_at IS NULL)
+            AND NOT EXISTS(
+              SELECT FROM community.submissions s JOIN library.candidates c ON s.id=c.submission
+              JOIN community.current_editions e ON e.edition_id=s.edition AND e.version=s.version
+              WHERE s.state='published' AND NOT EXISTS(
+                SELECT FROM jsonb_array_elements(${document}::jsonb #> '{catalog,resources}') r
+                 WHERE r->>'sha256'=c.archive AND r->'meta'->>'id'=s.edition))`
+    ]);
   }
   const [latest] = await sql`SELECT document FROM library.latest`;
   if (latest.document !== document) throw Error();

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LanguageOS Library"
+  short_description: "Review submissions and publish approved editions"
+  default_prompt: "Use $languageos-library to check the LanguageOS upload queue and report what needs my decision."

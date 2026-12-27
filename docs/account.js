@@ -26,6 +26,7 @@ menu.addEventListener('toggle',async()=>{
       const me=await response.json();
       const who=document.createElement('strong');
       who.textContent=me.name||me.email;panel.append(who);
+      if(me.editor)link('Admin','/admin');
       link('My submissions','/contribute#history');
       link('Share an edition','/contribute#upload');
       const button=document.createElement('button');

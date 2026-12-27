@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {release} from './release.mjs';
 import {neon} from '@neondatabase/serverless';
 import {handleAuthRequest,NEON_AUTH_SESSION_COOKIE_NAME,parseCookieValue} from '@neon/auth/server';
 import {Problem,parse,requireThat,submit,digest,limit} from './intake.mjs';
@@ -107,39 +108,59 @@ export async function api(request,env,connect=neon,identify=session){
     await sql`DELETE FROM community.desks WHERE contributor=${user.id}`;
     return json({ok:true});
   }
-  const [role]=await sql`SELECT EXISTS(SELECT FROM community.editors WHERE user_id=${user.id}) AS editor`;
+  const [role]=await sql`SELECT EXISTS(SELECT FROM community.editors WHERE user_id=${user.id}) AS editor, EXISTS(SELECT FROM community.publishers WHERE user_id=${user.id}) AS publisher`;
   const editor=role.editor===true;
-  if(route==='me'&&!post) return json({id:user.id,name:user.name,email:user.email,editor});
+  if(route==='me'&&!post) return json({id:user.id,name:user.name,email:user.email,editor,publisher:role.publisher});
   if(route==='submissions'){
     if(post) return json(await submit(sql,env.UPLOADS,user.id,await read(request,limit+16384)));
     return json(await sql`SELECT id,version,manifest,state,digest,bytes,decision,declared_at,published_revision FROM community.submissions
       WHERE contributor=${user.id} ORDER BY declared_at DESC LIMIT 100`);
   }
-  if(route==='queue'&&!post && editor) return json(await sql`SELECT id,version,manifest,state,digest,bytes,decision,evidence,declared_at,contributor,published_revision
-      FROM community.submissions ORDER BY (state='pending') DESC,declared_at DESC LIMIT 200`);
+  if(route==='queue'&&!post && editor){
+    const offset=Number(url.searchParams.get('offset')||0);
+    requireThat(Number.isSafeInteger(offset)&&offset>=0,'Invalid page.');
+    return json(await sql`SELECT * FROM community.review_queue ORDER BY
+      CASE state WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, declared_at DESC,id LIMIT 100 OFFSET ${offset}`);
+  }
+  const dispatch=/^publish\/([a-f0-9-]{36})$/.exec(route);
+  if(dispatch && post && editor && role.publisher){
+    const {sha}=await read(request,1024);
+    return json(await release(sql,dispatch[1],user.id,sha,(...args)=>env.PUBLIC_LIBRARY.promote(...args)));
+  }
   if(route==='feedback'&&!post && editor) return json(await sql`SELECT message,created_at FROM community.feedback ORDER BY id DESC LIMIT 200`);
-  const match=/^submissions\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/.exec(route);
+  const match=/^submissions\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(\/candidate)?$/.exec(route);
   requireThat(match,'Resource unavailable.',404);
   const id=match[1];
-  const [row]=await sql`SELECT digest,contributor,state FROM community.submissions WHERE id=${id} AND (contributor=${user.id} OR ${editor})`;
+  const candidate=!!match[2];
+  requireThat(!candidate||(!post&&editor),'Resource unavailable.',404);
+  const [row]=await sql`SELECT digest,candidate_sha,contributor,state FROM community.review_queue WHERE id=${id} AND (contributor=${user.id} OR ${editor})`;
   requireThat(row,'Resource unavailable.',404);
   if(!post){
-    const object=await env.UPLOADS.get('submissions/'+id);
+    requireThat(row.state!=='withdrawn','Upload unavailable.',404);
+    const sha=candidate?row.candidate_sha:row.digest;
+    if(candidate)requireThat(url.searchParams.get('sha')===sha,'Candidate changed. Refresh the queue.',409);
+    const object=await env.UPLOADS.get(sha===row.digest?'submissions/'+id:'reviews/'+id+'/'+sha);
     requireThat(object,'Upload unavailable.',404);
     const bytes=Buffer.from(await object.arrayBuffer());
-    requireThat(digest(bytes)===row.digest,'Stored file failed verification.',409);
+    requireThat(digest(bytes)===sha,'Stored file failed verification.',409);
     return json(parse(bytes.toString('utf8')));
   }
   const {state,reason,sha}=await read(request,8192);
   const own=row.contributor===user.id;
   requireThat(own?state==='withdrawn':editor&&['approved','changes','rejected'].includes(state),'Decision unavailable.',403);
-  requireThat(sha===row.digest,'Reopen the reviewed edition.',409);
+  requireThat(sha===(own?row.digest:row.candidate_sha),'Reopen the reviewed edition.',409);
   requireThat(own || typeof reason==='string'&&reason.trim().length>=3&&reason.length<=1500,'Enter a review note.');
-  const decided=await sql`UPDATE community.submissions SET state=${state},decision=${own?null:reason.trim()},
-      reviewer=${own?null:user.id},decided_at=now()
-      WHERE id=${id} AND digest=${sha} AND state='pending' RETURNING id`;
-  requireThat(decided.length===1,'This submission has already changed.',409);
-  if(own) await env.UPLOADS.delete('submissions/'+id);
+  const [decision]=await sql`SELECT community.decide(${id}::uuid,${user.id},${sha},${state},${own?null:reason.trim()}) AS ok`;
+  requireThat(decision.ok,'Submission changed or review is blocked. Refresh the queue.',409);
+  if(own){
+    await env.UPLOADS.delete('submissions/'+id);
+    let cursor;
+    do{
+      const page=await env.UPLOADS.list({prefix:'reviews/'+id+'/',cursor});
+      if(page.objects.length)await env.UPLOADS.delete(page.objects.map(o=>o.key));
+      cursor=page.truncated?page.cursor:undefined;
+    }while(cursor);
+  }
   return json({state});
 }
 
