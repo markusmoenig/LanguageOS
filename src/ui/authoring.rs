@@ -57,7 +57,20 @@ impl Ui<'_> {
             if k == crate::author::Field::Translator && m.kind != Resource::Translation {
                 continue;
             }
-            let top = y + 96. + n as f32 * 43.;
+            let label = if k == crate::author::Field::Output {
+                match m.kind {
+                    Resource::Translation => "Translation",
+                    Resource::Dictionary => "Definitions in",
+                    _ => "Explained in",
+                }
+            } else {
+                label
+            };
+            let top = if f.tab == 3 {
+                y + 197.
+            } else {
+                y + 96. + n as f32 * 43.
+            };
             let r = Rect(l + 150., top, 462., 34.);
             let active = matches!(e.purpose,Edit::Field(field) if field==k);
             let hot = !f.locked(k) && self.hit(r, BookField(k));
@@ -99,7 +112,15 @@ impl Ui<'_> {
                     15.,
                     r.0 + 9.,
                     top + 22.,
-                    f.value(k),
+                    &if matches!(
+                        k,
+                        crate::author::Field::Language | crate::author::Field::Output
+                    ) && !f.value(k).is_empty()
+                    {
+                        crate::languages::label(f.value(k), self.lang)
+                    } else {
+                        f.value(k).into()
+                    },
                     if f.locked(k) { FAINT } else { INK },
                 );
             }
@@ -147,10 +168,10 @@ impl Ui<'_> {
                     } else {
                         "Import text / TSV…"
                     };
-                    self.choice(Rect(l, y + 365., 150., 31.), ImportRows, label, false);
+                    self.choice(Rect(l, y + 394., 150., 31.), ImportRows, label, false);
                 }
                 self.c
-                    .text(UiFont, 13., l + 166., y + 386., &f.book.progress(), FAINT);
+                    .text(UiFont, 13., l + 166., y + 415., &f.book.progress(), FAINT);
                 let hint = if m.kind == Resource::Dictionary {
                     "Import a TSV with a headword and a definition per line. This replaces the entry list."
                 } else if m.kind == Resource::Translation {
@@ -158,7 +179,9 @@ impl Ui<'_> {
                 } else {
                     "Save to write paragraph by paragraph. Blank lines separate imported paragraphs."
                 };
-                self.c.text(UiFont, 13., l, y + 425., hint, FAINT);
+                if f.error.is_empty() {
+                    self.c.text(UiFont, 13., l, y + 449., hint, FAINT);
+                }
             }
             1 => {
                 self.c.clip(Rect(l, y + 396., w - 46., 41.));
@@ -219,43 +242,40 @@ impl Ui<'_> {
                     y + 153.,
                     &format!(
                         "{}  ·  {}  ·  {:?}  ·  v{}",
-                        m.language, m.author, m.distribution, m.version
+                        m.direction(),
+                        m.author,
+                        m.distribution,
+                        m.version
                     ),
                     FAINT,
                 );
                 self.c
                     .text(UiFont, 14., l, y + 183., &f.book.progress(), BLUE);
-                self.c.text(
-                    UiFont,
-                    13.,
-                    l,
-                    y + 215.,
-                    &format!(
-                        "License    {}",
-                        m.license.as_deref().unwrap_or("Unspecified")
-                    ),
-                    FAINT,
-                );
-                self.c.text(
-                    UiFont,
-                    13.,
-                    l,
-                    y + 239.,
-                    &format!("Credit    {}", m.credit.as_deref().unwrap_or("Unspecified")),
-                    FAINT,
-                );
+                self.c.unclip();
+                if m.kind != Resource::Dictionary
+                    && f.book
+                        .rows
+                        .iter()
+                        .any(|p| p.stage != Stage::Finished && !p.text.trim().is_empty())
+                {
+                    self.choice(
+                        Rect(l + 362., y + 160., 248., 30.),
+                        FinishWritten,
+                        "Mark written passages finished",
+                        false,
+                    );
+                }
                 wrapped(
                     self.c,
-                    "The folder includes all written content, including drafts, and the edition metadata. Personal notes and empty passages stay here. Nothing is uploaded.",
+                    "Export includes drafts. Only finished Community editions can be submitted for review. Personal notes stay here. Evidence is private.",
                     l,
-                    y + 280.,
+                    y + 267.,
                     600.,
                     15.,
                     INK,
                 );
-                self.c.unclip();
                 self.choice(
-                    Rect(l, y + 358., 31., 31.),
+                    Rect(l, y + 315., 31., 31.),
                     ConfirmRights,
                     if f.confirmed { "✓" } else { "" },
                     f.confirmed,
@@ -264,10 +284,42 @@ impl Ui<'_> {
                     UiFont,
                     14.,
                     l + 44.,
-                    y + 379.,
+                    y + 336.,
                     "I have the rights to distribute this edition under the stated terms.",
                     INK,
                 );
+                self.choice(
+                    Rect(l, y + 353., 31., 31.),
+                    ConfirmHuman,
+                    if f.human { "✓" } else { "" },
+                    f.human,
+                );
+                self.c.text(
+                    UiFont,
+                    14.,
+                    l + 44.,
+                    y + 374.,
+                    "I checked the edition and it contains no AI-generated material.",
+                    INK,
+                );
+                let (caption, action) = if self.account.name.is_some() {
+                    ("Submit for review", Submit)
+                } else if let Some(code) = &self.account.code {
+                    self.c.text(
+                        UiFont,
+                        14.,
+                        l + 230.,
+                        y + 423.,
+                        &format!("Enter {code} on languageos.org"),
+                        BLUE,
+                    );
+                    ("", Login(false))
+                } else {
+                    ("Sign in to submit…", Login(false))
+                };
+                if !caption.is_empty() {
+                    self.choice(Rect(l + 216., y + 402., 210., 32.), action, caption, true);
+                }
                 self.choice(
                     Rect(l, y + 402., 195., 32.),
                     Export,
@@ -277,7 +329,18 @@ impl Ui<'_> {
             }
         }
         self.c.clip(Rect(l, y + 438., w - 46., 36.));
-        self.c.text(UiFont, 13., l, y + 460., &f.error, RED);
+        self.c.text(
+            UiFont,
+            13.,
+            l,
+            y + 460.,
+            &f.error,
+            if f.error.starts_with("Submitted") || f.error.starts_with("Submitting") {
+                BLUE
+            } else {
+                RED
+            },
+        );
         self.c.unclip();
         self.c.fill(Rect(l, y + 474., 612., 1.), 0., LINE);
         self.choice(Rect(l + 378., y + 488., 98., 32.), Cancel, "Cancel", false);
@@ -287,6 +350,31 @@ impl Ui<'_> {
             "Save draft",
             true,
         );
+        if let Edit::Field(k @ (crate::author::Field::Language | crate::author::Field::Output)) =
+            e.purpose
+            && !e.text.is_empty()
+            && crate::languages::resolve(&e.text).is_none()
+        {
+            let options = crate::languages::suggestions(&e.text);
+            let top = if k == crate::author::Field::Language {
+                y + 174.
+            } else {
+                y + 353. - 30. * options.len() as f32
+            };
+            for (n, id) in options.iter().enumerate() {
+                let row = Rect(l + 150., top + n as f32 * 30., 462., 30.);
+                let hot = self.hit(row, PickLanguage(k, id));
+                self.c.fill(row, 0., if hot { SELECT } else { PAPER });
+                self.c.text(
+                    UiFont,
+                    14.,
+                    row.0 + 10.,
+                    row.1 + 20.,
+                    &crate::languages::label(id, self.lang),
+                    INK,
+                );
+            }
+        }
     }
 
     pub(super) fn write_passage(
@@ -324,7 +412,7 @@ impl Ui<'_> {
         let mut line = String::new();
         let cursor = e.cursor + e.preedit.len();
         let measure = field.2 - 22.;
-        for (offset, chunk) in text.split_word_bound_indices() {
+        for (offset, chunk) in crate::multilingual::words(&text) {
             if pos.0 > 0.
                 && !chunk.trim().is_empty()
                 && pos.0 + self.c.width(Roman, 17., chunk) > measure

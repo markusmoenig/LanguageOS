@@ -102,7 +102,7 @@ impl Desk {
             Form::new(Manuscript::new_book())
         };
         let field = if translate {
-            Field::Language
+            Field::Output
         } else {
             Field::Title
         };
@@ -150,8 +150,15 @@ impl Desk {
         let f = self.form.as_mut()?;
         f.error.clear();
         match a {
+            PickLanguage(k, id) => {
+                f.set(k, id);
+                self.editor = Some(Editor::new(Edit::Message, String::new()));
+            }
             BookField(k) if !f.locked(k) => {
-                self.editor = Some(Editor::new(Edit::Field(k), f.value(k).into()))
+                let mut editor = Editor::new(Edit::Field(k), f.value(k).into());
+                editor.selected_all =
+                    matches!(k, Field::Language | Field::Output) && !editor.text.is_empty();
+                self.editor = Some(editor)
             }
             BookTab(t) => {
                 f.tab = t;
@@ -185,6 +192,17 @@ impl Desk {
                 f.book.meta.distribution = ch;
                 f.confirmed = false;
             }
+            FinishWritten => {
+                for row in &mut f.book.rows {
+                    if !row.text.trim().is_empty() {
+                        row.stage = Stage::Finished;
+                    }
+                }
+                f.confirmed = false;
+                f.human = false;
+            }
+            ConfirmHuman => f.human = !f.human,
+            Login(_) | Submit => self.account_action(a),
             ConfirmRights => f.confirmed = !f.confirmed,
             ImportRows => return Some(ImportRows),
             Export => {
@@ -217,6 +235,7 @@ impl Desk {
             f.error = e.to_string();
         }
         f.confirmed = false;
+        f.human = false;
     }
     pub fn export_book(&mut self, path: &std::path::Path) {
         let Some(f) = &mut self.form else { return };

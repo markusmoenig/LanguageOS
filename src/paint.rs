@@ -56,13 +56,6 @@ impl Face {
             Self::Greek
         }
     }
-    fn script(self) -> swash::text::Script {
-        if matches!(self, Self::Greek | Self::GreekBold) {
-            swash::text::Script::Greek
-        } else {
-            swash::text::Script::Latin
-        }
-    }
 }
 struct Font {
     data: Vec<u8>,
@@ -109,7 +102,7 @@ impl Font {
 
 #[derive(Hash, Eq, PartialEq)]
 enum Key {
-    Glyph(Face, u16, u32, i32),
+    Glyph(usize, u16, u32, i32),
     Path(&'static str, u32, u32),
 }
 #[derive(Clone, Copy, Default)]
@@ -153,7 +146,8 @@ pub struct Canvas {
     pub(crate) quads: Vec<Quad>,
     pub(crate) uploads: Vec<([u32; 4], Vec<u8>)>,
     pub(crate) scale: f32,
-    fonts: [Font; 8],
+    fonts: Vec<Font>,
+    missing: std::collections::HashSet<String>,
     shape: ShapeContext,
     raster: ScaleContext,
     atlas: Atlas,
@@ -166,7 +160,8 @@ impl Canvas {
             quads: vec![],
             uploads: vec![],
             scale: 1.,
-            fonts: [
+            missing: Default::default(),
+            fonts: vec![
                 Font::load([
                     "Arial.ttf",
                     "arial.ttf",
@@ -310,37 +305,152 @@ impl Canvas {
             color,
         );
     }
+    fn font_for(&mut self, face: Face, cluster: &str) -> usize {
+        let primary = face.for_text(cluster) as usize;
+        let covers = |font: FontRef<'_>| {
+            let map = font.charmap();
+            cluster.chars().all(|c| {
+                c.is_control()
+                    || matches!(c, '\u{200C}' | '\u{200D}' | '\u{FE0F}')
+                    || map.map(c) != 0
+            })
+        };
+        if cluster.is_ascii() || covers(self.fonts[primary].get()) {
+            return primary;
+        }
+        if let Some(i) = self.fonts.iter().position(|font| covers(font.get())) {
+            return i;
+        }
+        if self.missing.contains(cluster) {
+            return primary;
+        }
+        static SYSTEM: std::sync::LazyLock<fontdb::Database> = std::sync::LazyLock::new(|| {
+            let mut db = fontdb::Database::new();
+            db.load_system_fonts();
+            db
+        });
+        let mut candidates = SYSTEM.faces().collect::<Vec<_>>();
+        candidates.sort_by_key(|f| {
+            let preferred = f.families.iter().any(|(n, _)| {
+                n.starts_with("Noto") || n.starts_with("Hiragino") || n.starts_with("Yu Gothic")
+            });
+            (
+                !preferred,
+                f.style != fontdb::Style::Normal,
+                f.weight.0.abs_diff(400),
+            )
+        });
+        for face in candidates {
+            if let Some(Some(font)) = SYSTEM.with_face_data(face.id, |data, i| {
+                let f = FontRef::from_index(data, i as usize)?;
+                covers(f).then(|| Font {
+                    data: data.to_vec(),
+                    offset: f.offset,
+                    key: f.key,
+                })
+            }) {
+                self.fonts.push(font);
+                return self.fonts.len() - 1;
+            }
+        }
+        self.missing.insert(cluster.to_owned());
+        primary
+    }
+
+    fn shaped(
+        &mut self,
+        face: Face,
+        size: f32,
+        s: &str,
+    ) -> Vec<(usize, swash::shape::cluster::Glyph)> {
+        use swash::{
+            shape::Direction,
+            text::{Codepoint, Script},
+        };
+        use unicode_segmentation::UnicodeSegmentation;
+        let mut glyphs = Vec::with_capacity(s.len());
+        let mut shape = |this: &mut Self, font: usize, script: Script, rtl: bool, text: &str| {
+            let mut shaper = this
+                .shape
+                .builder(this.fonts[font].get())
+                .script(script)
+                .direction(if rtl {
+                    Direction::RightToLeft
+                } else {
+                    Direction::LeftToRight
+                })
+                .size(size)
+                .build();
+            shaper.add_str(text);
+            let start = glyphs.len();
+            shaper.shape_with(|c| {
+                let base = glyphs.len();
+                glyphs.extend(c.glyphs.iter().copied().map(|g| (font, g)));
+                if rtl {
+                    glyphs[base..].reverse();
+                }
+            });
+            // Reverse clusters as units, preserving marks within each cluster.
+            if rtl {
+                glyphs[start..].reverse();
+            }
+        };
+        if s.is_ascii() {
+            shape(self, face as usize, Script::Latin, false, s);
+            return glyphs;
+        }
+        let mut runs = vec![];
+        if crate::multilingual::bidi(s) {
+            let bidi = unicode_bidi::BidiInfo::new(s, None);
+            for para in &bidi.paragraphs {
+                let (levels, ranges) = bidi.visual_runs(para, para.range.clone());
+                for range in ranges {
+                    runs.push((levels[range.start].is_rtl(), &s[range]));
+                }
+            }
+        } else {
+            runs.push((false, s));
+        }
+        for (rtl, text) in runs {
+            let mut parts: Vec<(usize, Script, usize, usize)> = vec![];
+            let mut script = Script::Latin;
+            for (i, cluster) in text.grapheme_indices(true) {
+                let next = cluster.chars().next().unwrap().script();
+                if !matches!(next, Script::Common | Script::Inherited) {
+                    script = next;
+                }
+                let font = self.font_for(face, cluster);
+                if let Some(last) = parts.last_mut()
+                    && last.0 == font
+                    && last.1 == script
+                {
+                    last.3 = i + cluster.len();
+                } else {
+                    parts.push((font, script, i, i + cluster.len()));
+                }
+            }
+            if rtl {
+                parts.reverse();
+            }
+            for (font, script, start, end) in parts {
+                shape(self, font, script, rtl, &text[start..end]);
+            }
+        }
+        glyphs
+    }
+
     pub fn width(&mut self, f: Face, size: f32, s: &str) -> f32 {
-        let f = f.for_text(s);
-        let mut shaper = self
-            .shape
-            .builder(self.fonts[f as usize].get())
-            .script(f.script())
-            .size(size)
-            .build();
-        shaper.add_str(s);
-        let mut width = 0.;
-        shaper.shape_with(|c| width += c.advance());
-        width
+        self.shaped(f, size, s).iter().map(|(_, g)| g.advance).sum()
     }
     pub fn center(&mut self, f: Face, size: f32, x: f32, y: f32, s: &str, color: u32) {
         let w = self.width(f, size, s);
         self.text(f, size, x - w / 2., y, s, color);
     }
     pub fn text(&mut self, f: Face, size: f32, x: f32, y: f32, s: &str, color: u32) {
-        let f = f.for_text(s);
-        let mut shaper = self
-            .shape
-            .builder(self.fonts[f as usize].get())
-            .script(f.script())
-            .size(size)
-            .build();
-        shaper.add_str(s);
-        let mut glyphs = Vec::with_capacity(s.len());
-        shaper.shape_with(|c| glyphs.extend_from_slice(c.glyphs));
+        let glyphs = self.shaped(f, size, s);
         let mut pen = x;
         let px = size * self.scale;
-        for g in glyphs {
+        for (f, g) in glyphs {
             let gx = (pen + g.x) * self.scale;
             let gy = ((y - g.y) * self.scale).round();
             pen += g.advance;
@@ -354,7 +464,7 @@ impl Canvas {
             } else {
                 let mut scaler = self
                     .raster
-                    .builder(self.fonts[f as usize].get())
+                    .builder(self.fonts[f].get())
                     .size(px)
                     .hint(false)
                     .build();
@@ -400,5 +510,26 @@ fn greek_fonts_cover_the_readings() {
         for &c in &chars {
             assert_ne!(map.map(c), 0, "Missing {c}");
         }
+    }
+}
+
+#[cfg(all(test, target_os = "macos"))]
+#[test]
+fn system_fallback_shapes_mixed_script_without_missing_glyphs() {
+    let mut c = Canvas::new().unwrap();
+    for sample in [
+        "日本語",
+        "ภาษาไทย",
+        "العربية",
+        "עברית",
+        "中文",
+        "English · 日本語 · العربية",
+    ] {
+        let glyphs = c.shaped(Face::Roman, 18., sample);
+        assert!(
+            !glyphs.is_empty() && glyphs.iter().all(|(_, g)| g.id != 0),
+            "{sample}"
+        );
+        assert!(c.width(Face::Roman, 18., sample) > 0.);
     }
 }

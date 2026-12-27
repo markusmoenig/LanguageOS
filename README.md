@@ -44,13 +44,15 @@ That’s where we want to take LanguageOS. Books and reference tools come in ind
 
 A teacher shares a short reader. A translator adds a parallel edition in another language. Someone else contributes a dictionary that works with every story in the collection. Each person can add one piece, and every reader can choose which pieces to keep on their Desk.
 
+You can read without an account. When you’re ready to contribute, [connect your Desk](documentation/account.png) and send a finished edition straight to the editors. A textbook can teach Japanese in Spanish, a dictionary can explain Greek in German, and the menus can stay in your preferred interface language. Search by a language’s name, its native spelling or its code.
+
 - **Readers** can [suggest a book or report a correction](https://languageos.org/#feedback). A passage reference and a link to the source are particularly helpful.
 - **Teachers, authors and translators** can [share an edition](https://languageos.org/contribute). Editors check human-authored contributions against their sources and review the rights before publication. [How review works](documentation/contributing.md).
 - **Developers** can [improve the Desk](.github/CONTRIBUTING.md), from text rendering and input to the way a dictionary handles a particular language.
 
 ## In the Library today
 
-The first collections are **Latin and Ancient Greek**, from introductory courses to [Homer, Xenophon, Caesar and Virgil](documentation/classics.md#reading-editions). Download your books and reference works once and read offline. Your notes, annotations and translation drafts stay on your computer.
+The first collections are **Latin and Ancient Greek**, from introductory courses to [Homer, Xenophon, Caesar and Virgil](documentation/classics.md#reading-editions). Download your books and reference works once and read offline. Your notes, annotations and drafts stay on your computer unless you choose to share an edition.
 
 ### A whole course on the Desk
 

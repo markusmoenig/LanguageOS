@@ -54,8 +54,8 @@ try{
   await p.waitForSelector('.resource');
   await p.click('[data-kind=book]');
   await p.fill('#search','Caesar');
-  await p.selectOption('#study','Latin');
-  await p.selectOption('#output','English');
+  await p.fill('#study','Latin');
+  await p.fill('#output','English');
   await p.locator('#library').screenshot({path:'../target/web-library.png'});
   await p.locator('.trans').filter({hasText:'War in Gaul'}).first().click();
   await p.waitForSelector('#edition a[download]');
@@ -77,7 +77,7 @@ try{
   assert.equal(await p.inputValue('#search'),'Caesar');
   await p.click('#reset');
   await p.click('[data-kind=dictionary]');
-  await p.selectOption('#output','German');
+  await p.fill('#output','German');
   await checkWidth();
   await p.locator('.resource a').first().click();
   await p.waitForSelector('#edition a[download]');
@@ -113,14 +113,17 @@ try{
   await p.fill('#message','Browser fixture');
   await p.click('#feedbackForm button');
   await p.getByText('Thank you. Your feedback reached the editors.').waitFor();
-  await p.goto(url+'/contribute');
+  await p.click('.account summary');
+  await p.click('.account a[href*="account=login"]');
+  await p.goto(url+'/contribute?desk=login');
   await p.waitForSelector('#authForm');
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375);
-  let logged=false,submission;
+  let logged=false,submission,connected;
   await p.route('**/api/**',route=>{
     const req=route.request(),path=new URL(req.url()).pathname;
     let json={};
     if(path.endsWith('/verify-email')){logged=true;json={status:true,user:{id:'user',emailVerified:true,name:'Reader',email:'reader@example.invalid'}};}
+    if(path==='/api/connect')connected=req.postDataJSON();
     if(path==='/api/me'&&logged)json={name:'Reader',id:'user',email:'reader@example.invalid',editor:false};
     if(path==='/api/submissions'&&req.method()==='GET')json=[];
     if(path==='/api/submissions'&&req.method()==='POST')submission=req.postDataJSON();
@@ -132,12 +135,17 @@ try{
   await p.click('#proceed');
   await fill('otp','123456');await p.click('#proceed');
   await p.waitForSelector('#upload').catch(async e=>{console.log('Form status',await p.textContent('#status'));throw e;});
-  for(const field of ['title','author','language','license','rights_holder','source','credit','evidence'])await fill(field,'Example');
+  await fill('deskCode','123456ABcd');
+  await p.click('#pair button');
+  await p.getByText('Desk connected. Return to LanguageOS.').waitFor();
+  assert.equal(connected.code,'123456ABCD');
+  await p.fill('#textLanguage','日本語');await p.fill('#explanationLanguage','Español');
+  for(const field of ['title','author','license','rights_holder','source','credit','evidence'])await fill(field,'Example');
   await p.setInputFiles('#txt',{name:'example.txt',mimeType:'text/plain',buffer:Buffer.from('Gallia est omnis divisa.')});
   for(const field of ['rights','human'])await p.check('[name="'+field+'"]');
   await p.click('#upload > button');await p.click('#confirm button');
   await p.getByText('Submitted for editorial review.').waitFor();
-  validate(submission.files);
+  const meta=validate(submission.files).meta;assert.equal(meta.study_language,'ja');assert.equal(meta.explanation_language,'es');
   assert.deepEqual(errors,[]);
   console.log('Public reading, responsive layout, access controls and simulated account/upload passed.');
 }finally{await browser.close();}

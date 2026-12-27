@@ -39,5 +39,5 @@ for (const {sha256,bytes,meta} of catalog.resources) {
   const data = Buffer.from(await (await request(path,200)).arrayBuffer());
   if (data.length !== bytes || createHash('sha256').update(data).digest('hex') !== sha256)
     throw Error('Archive verification failed for ' + meta.id);
-  console.log('Verified',meta.language,meta.title,bytes,'bytes');
+  console.log('Verified',meta.study_language,meta.title,bytes,'bytes');
 }

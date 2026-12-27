@@ -18,7 +18,9 @@ CREATE OR REPLACE VIEW library.latest AS
 
 CREATE OR REPLACE VIEW library.releases AS
     SELECT s.revision, r->'meta'->>'id' AS edition_id, r->'meta'->>'work' AS work_id,
-           r->'meta'->>'language' AS language, r->'meta'->>'version' AS version,
-           r->>'sha256' AS sha256, (r->>'bytes')::bigint AS bytes, r->'meta' AS metadata
+           r->'meta'->>'study_language' AS study_language, r->'meta'->>'version' AS version,
+           r->>'sha256' AS sha256, (r->>'bytes')::bigint AS bytes, r->'meta' AS metadata,
+           r->'meta'->>'explanation_language' AS explanation_language,
+           r->'meta'->>'translation_language' AS translation_language
       FROM library.snapshots s
       CROSS JOIN LATERAL jsonb_array_elements(s.document::jsonb #> '{catalog,resources}') r;

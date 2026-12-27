@@ -43,13 +43,13 @@ def render(x, skip=None):
 
 def dictionary(key, title, author, year, ident, citation, funding):
     greek = key == 'mid'
-    lang = GREEK if greek else "Latin"
+    lang = GREEK if greek else "la"
     doc = xml(key + ".xml")
     rights = "CC BY-SA 3.0 US · noncommercial use only per XML" if greek else "CC BY-SA 4.0"
     url = "https://creativecommons.org/licenses/by-sa/3.0/us/" if greek else BYSA
     notice = etree.tostring(doc.find('.//availability'), encoding='unicode', with_tail=False)
     path = package(key, id=ident, work=ident, scheme="headword", kind="dictionary", format="entries",
-                   title=title, author=author, edition=year, language=lang+" → English", citation=citation,
+                   title=title, author=author, edition=year, study_language=lang, explanation_language="en", citation=citation,
                    source=SOURCES[key+".xml"]["url"], license=rights,
                    credit=f"{PERSEUS} · {funding} · {rights}",
                    provenance=f"""{url}
@@ -83,7 +83,7 @@ def grammar():
     ident = "smyth.colleges"
     path = package("smyth", id=ident, work=ident, scheme="smyth.section", kind="grammar", format="topics",
                    title="A Greek Grammar for Colleges", author="Herbert Weir Smyth", edition="Alpheios · Perseus",
-                   citation="Smyth", source=SOURCES["smyth.xml"]["url"], language=GREEK+" → English",
+                   citation="Smyth", source=SOURCES["smyth.xml"]["url"], study_language=GREEK, explanation_language="en",
                    credit=PERSEUS+" · Alpheios · CC BY-NC-SA 3.0 US", license="CC BY-NC-SA 3.0 US",
                    provenance="""https://creativecommons.org/licenses/by-nc-sa/3.0/us/
 https://github.com/alpheios-project/grammar-smyth

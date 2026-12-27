@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "version": "1.0.0",
+  "schema": 2,
+  "version": "1.0.1",
   "distribution": "community",
   "dependencies": [],
   "license": "Public domain",
@@ -180,7 +180,7 @@
   "id": "bible.nt.nestle1904",
   "kind": "book",
   "format": "sections",
-  "language": "Ancient Greek",
+  "study_language": "grc",
   "title": "Greek New Testament",
   "editor": "Eberhard Nestle",
   "edition": "Nestle 1904",

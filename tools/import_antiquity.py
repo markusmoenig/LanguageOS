@@ -189,13 +189,13 @@ Adapted from the cited TEI edition for the LanguageOS Reader. Editorial notes an
                   parts=[dict(number=p, label=unit if len(parts)==1 else str(p)) for p in parts],
                   credit=PERSEUS + " · CC BY-SA 4.0", provenance=provenance)
     path = package(key, id=ident, editor=editor, edition=f"{editor}, {year}", source=src,
-                   language=GREEK if ident.startswith("tlg") else "Latin", **shared)
+                   study_language=GREEK if ident.startswith("tlg") else "la", **shared)
     sections(path, rows)
     if en:
         f, translator, year = en
         source = SOURCES[f+".xml"]["url"]
         path = package(f, id=source.split("/")[-1][:-4], kind="translation", format="passages",
-                       language="English", source=source, translated_from=ident, translator=translator,
+                       study_language=GREEK if ident.startswith("tlg") else "la", translation_language="en", source=source, translated_from=ident, translator=translator,
                        edition=f"{translator}, {year}", source_license="CC BY-SA 4.0", **shared)
         assert [a for p in passages for a in p["anchors"]] == [a for a, _ in rows]
         dump(path / "passages.json", passages)

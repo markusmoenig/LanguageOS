@@ -43,6 +43,9 @@ winit = { version = "0.30.13", default-features = false, features = ["rwh_06","x
 arboard = { version = "3.6", default-features = false, optional = true }
 directories = { version = "6", optional = true }
 self-replace = { version = "1", optional = true }
+fontdb = "0.23"
+icu_segmenter = "2.4"
+unicode-bidi = "0.3"
 
 [target.'cfg(target_vendor = "apple")'.dependencies]
 wgpu = { version = "30.0.2", default-features = false, features = ["metal"] }

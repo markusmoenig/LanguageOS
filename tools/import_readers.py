@@ -65,9 +65,9 @@ def edition(n, lines, slug, title, author, editor, publisher, credit, descriptio
     assert "gutenberg" not in "".join(rows).lower()
     root = Path(f"data/library/{slug}.losbook")
     root.mkdir(exist_ok=True)
-    meta = dict(schema=1, id=f"{slug}.text.{n}", work=slug, scheme=f"{slug}.parts",
-                version="1.4.1" if n == 18251 else "1.0.0", dependencies=[],
-                language="Latin → English" if n == 18251 else "Latin", title=title,
+    meta = dict(schema=2, id=f"{slug}.text.{n}", work=slug, scheme=f"{slug}.parts",
+                version="1.4.2" if n == 18251 else "1.0.1", dependencies=[],
+                study_language="la", explanation_language="en" if n == 18251 else None, title=title,
                 author=author, publisher=publisher, edition=("Course · " if n == 18251 else "Text edition · ") + tags[0],
                 format="sections", kind="book", aliases=["starter", "Latin reader"] + tags,
                 credit=f"Transcribed by {credit} and the Online Distributed Proofreading Team · eBook {n}",

@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://languageos.org/white-watchword.png">
 <link rel="icon" href="/book.svg"><link rel="stylesheet" href="/site.css">
 <script type="module" src="/site.js"></script>
-</head>
+<script type="module" src="/account.js"></script></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="/"><img src="/book.svg" width="37" height="36" alt="">LanguageOS</a>
 <a href="#features">Features</a><a href="/library">Library</a><a href="#community">Community</a><a href="#feedback">Feedback</a>
@@ -71,8 +71,8 @@
 <div class="actions"><a class="btn" id="browse" href="/library">Browse the full Library →</a></div>
 <!-- catalog -->
 <div class="tools"><input type="search" id="search" aria-label="Search the Library" placeholder="Title, author, translator or language">
-<label>Study <select id="study"><option value="">Any language</option></select></label>
-<label>Read in <select id="output"><option value="">Any language</option></select></label></div>
+<label>Study <input type="search" id="study" placeholder="Any language"></label>
+<label>Read in <input type="search" id="output" placeholder="Any language"></label></div>
 <div class="bar"><div class="tabs" id="kinds"><button data-kind="book" aria-pressed="true">Books</button><button data-kind="dictionary" aria-pressed="false">Dictionaries</button><button data-kind="grammar" aria-pressed="false">Grammars</button><button hidden data-kind="script" aria-pressed="false">Script guides</button></div>
 <small id="count" role="status"></small></div><div id="shelf">Opening the Library…</div>
 <button class="outline" id="reset" hidden>Clear filters</button>
@@ -93,7 +93,7 @@
 <h3><a href="#feedback">Suggest a book or a correction ↓</a></h3>
 <p>Tell us what you’re reading. A link to the edition or a passage reference helps. No account needed.</p>
 <h3><a href="/contribute">Share an edition ↗</a></h3>
-<p>Submit a human-authored text, translation, dictionary, grammar or script guide. Editors check the source and rights before publication.</p>
+<p>Sign in from the Desk or the website to submit a human-authored text, translation, dictionary, grammar or script guide. Choose the language you teach and the language you use to explain it. Editors check the source and rights before publication.</p>
 <h3><a href="https://github.com/markusmoenig/LanguageOS/blob/main/.github/CONTRIBUTING.md">Help develop LanguageOS ↗</a></h3>
 <p>Improve how the Desk displays a script, finds words or handles the way you type.</p>
 </div>

@@ -158,7 +158,7 @@ class Book(SectionBook):
     def save(self):
         title = "The First Greek Book"
         path = package("white", id="white.first.umkc", work="white.first", title=title,
-                       version="1.0.1", language="Ancient Greek → English",
+                       version="1.0.2", study_language=GREEK, explanation_language="en",
                        author="John Williams White", editor="Jeff Rydberg-Cox", scheme="white.lesson.paragraph",
                        edition="1896 · UMKC digital tutorial", citation="White", parts=[dict(number=1, label="Lesson")],
                        aliases=["Ancient Greek", "Classical Greek", "Attic", "Xenophon", "Anabasis", "starter", "beginner"],
@@ -168,7 +168,7 @@ class Book(SectionBook):
 The 80 lessons, morphology appendix and general vocabulary follow the static UMKC text. Interactive drills, site navigation and scripts are excluded. This digital adaptation differs from the printed book, including its treatment of English-to-Greek exercises. Paragraph numbers are local to this edition. The tables have been reflowed and the alphabet examples checked against p. 1.
 
 [Attribution–NonCommercial–ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)""")
-        resources = [dict(role="dictionary", language=GREEK+" → English", title="White · Greek–English",
+        resources = [dict(role="dictionary", study_language=GREEK, explanation_language="en", title="White · Greek–English",
                           entries=self.entries, follow_lesson=False)]
         for role, name in (("script", "Alphabet"), ("grammar", "Grammar"), ("vocabulary", "Vocabulary"),
                            ("exercises", "Exercises")):
@@ -176,7 +176,7 @@ The 80 lessons, morphology appendix and general vocabulary follow the static UMK
                                   topics=self.topics[role]))
         sections(path, self.rows)
         dump(path / "styles.json", dict(schema=3, bold=self.bold, tables=self.tables))
-        dump(path / "publication.json", dict(schema=2, lessons=1, word_joiners="‑-", desk=desk(), resources=resources))
+        dump(path / "publication.json", dict(schema=3, lessons=1, word_joiners="‑-", desk=desk(), resources=resources))
         print("White", len(self.entries), len(self.tables), {k:len(v) for k,v in self.topics.items()})
 
 

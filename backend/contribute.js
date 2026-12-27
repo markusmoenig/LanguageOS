@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {loadLanguages,languagePicker,direction} from '../docs/languages.js';
 import {createAuthClient} from '@neon/auth';
 const auth=createAuthClient(location.origin+'/api/auth');
 const $=s=>document.querySelector(s);
@@ -26,7 +27,17 @@ async function api(route,body){
   if(!r.ok)throw Object.assign(new Error(value.error||'Please try again.'),{status:r.status});
   return value;
 }
-let mode='login',me,prepared;
+const params=new URLSearchParams(location.search);
+let mode='login',me,prepared,study,explanation;
+const pair=$('#pair');
+pair.onsubmit=run(async()=>{
+  await api('connect',{code:pair.elements.deskCode.value.trim().toUpperCase()});
+  pair.reset();pair.hidden=true;
+  history.replaceState(null,'','/contribute');
+  status('Desk connected. Return to LanguageOS.');
+});
+$('#disconnect').onclick=run(async()=>{await api('disconnect',{});status('All Desks disconnected.');});
+
 function enter(next){
   mode=next;
   const login=mode==='login',signup=mode==='signup',code=['verify','newPassword'].includes(mode);
@@ -82,7 +93,7 @@ function list(el,rows,admin){
   if(!rows.length)add(el,'p',admin?'The queue is empty.':'No submissions yet.');
   for(const row of rows){
     const item=add(el,'div',null,'panel'),meta=row.manifest;
-    add(item,'small',meta.language+' · '+meta.kind+' · v'+row.version+' · '+new Date(row.declared_at).toLocaleDateString());
+    add(item,'small',direction(meta)+' · '+meta.kind+' · v'+row.version+' · '+new Date(row.declared_at).toLocaleDateString());
     add(item,'h3',meta.title+' · '+row.state);
     add(item,'p',meta.author+' · '+meta.license);
     if(row.decision)add(item,'p','Editor · '+row.decision);
@@ -125,8 +136,9 @@ async function refresh(){
   catch(error){
     if(error.status!==401)throw error;
     form.hidden=false;$('#workspace').hidden=$('#logout').hidden=true;
-    enter('login');return;
+    enter((params.get('desk')||params.get('account'))==='signup'?'signup':'login');return;
   }
+  pair.hidden=!params.has('desk');
   form.hidden=true;$('#workspace').hidden=$('#logout').hidden=false;
   const who=$('#identity');who.replaceChildren();
   add(who,'p',me.name+' · '+me.email);add(who,'small','Contributor ID · '+me.id);
@@ -159,7 +171,8 @@ upload.onsubmit=run(async()=>{
   }
   if(!pack){
     const id='community.'+crypto.randomUUID();
-    files['manifest.json']=JSON.stringify({...info,id,work:id,format:'plain',scheme:'paragraph',schema:1,version:'1.0.0',dependencies:[],distribution:'community',kind:'book'},null,2);
+    if(!study?.value)throw Error('Choose a study language.');
+    files['manifest.json']=JSON.stringify({...info,study_language:study.value,explanation_language:explanation.value||null,id,work:id,format:'plain',scheme:'paragraph',schema:2,version:'1.0.0',dependencies:[],distribution:'community',kind:'book'},null,2);
   }
   if(!files['manifest.json'])throw Error('A .losbook folder needs manifest.json.');
   const box=$('#confirm div');box.replaceChildren();
@@ -171,7 +184,13 @@ upload.onsubmit=run(async()=>{
 $('#confirm button').onclick=run(async()=>{
   if(!prepared)return;
   await api('submissions',prepared);
-  upload.reset();$('#type').onchange();upload.oninput();
+  upload.reset();study.value=explanation.value="";$('#type').onchange();upload.oninput();
   await refresh();status('Submitted for editorial review.');$('#history').scrollIntoView();
 });
-run(refresh)();
+run(async()=>{
+  await loadLanguages();
+  study=languagePicker($('#textLanguage'),()=>{},true);
+  explanation=languagePicker($('#explanationLanguage'),()=>{});
+  await refresh();
+  if(location.hash==='#history'||location.hash==='#upload')$(location.hash).scrollIntoView();
+})();

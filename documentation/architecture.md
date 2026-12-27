@@ -120,7 +120,7 @@ The initial public download goes through a Worker and needs no account or databa
 
 The initial administrator manages all languages through a web console. Later, trusted editors can review submissions for specific languages. Contributors control their own drafts and can submit updates to editions they own. Readers can report issues. Only authorized reviewers can approve, reject or withdraw releases.
 
-The current [submission workflow](contributing.md) sends small, self-contained packages through the website Worker. The following design describes the planned expansion for large uploads.
+The current [submission workflow](contributing.md) sends small, self-contained editions from the Desk or website through the website Worker. Browser login uses Neon Auth. A Desk generates a random credential in memory and the Worker stores its digest. A verified user connects the Desk with a single-use ten-character code that expires after ten minutes. The connection permits submission for up to eight hours. Only the browser session permits viewing private history, approving submissions or editing an account. The following design describes the planned expansion for large uploads.
 
 1. **Prepare.** The author previews a local export and explicitly selects what to submit. Collect the author, translator or editor, source, dates, license, rights holder, attribution, version and coverage as appropriate. Keep private annotations, other books and account details out of the export.
 2. **Upload.** A Worker checks identity, ownership and quotas, creates a submission and issues a [short-lived R2 upload URL](https://developers.cloudflare.com/r2/api/s3/presigned-urls/) for one private object. The client uploads directly. Freeze a private copy and record its digest before validation so a subsequent upload cannot replace reviewed bytes.
@@ -150,6 +150,6 @@ Back up the Postgres records and release objects independently. Test restoring t
 1. **Complete.** The local Latin and English catalog tests cover discovery, local search, offline reading and failed updates.
 2. **Complete.** The Worker published Neon revision 2 to private R2 storage. A fresh Desk installed both editions over HTTPS and reopened the saved parallel readers offline.
    - **Phase 2.5 complete.** Revision 3 adds two independent downloads, Whitaker’s WORDS and Bennett’s *New Latin Grammar*. The Library filters by kind and language, groups translations under books and recommends matching references. **Study** opens the reader with installed tools. All lookups and grammar searches run locally.
-3. Add contributor sign-in, submission validation, the admin review queue and publication history. Test an alignment correction end to end.
+3. **Contributor accounts and uploads.** Revision 14 uses structured language tags. The Desk and website submit to the same private review queue. Separate alignment corrections still need an end-to-end workflow.
 4. Portable builds, signed feed verification and desktop updates are implemented. Finish platform signing and publish the first release. Test that a content release needs no application rebuild.
 5. Expand supported resource types, language-specific moderation and shared Desks as demand grows.

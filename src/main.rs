@@ -180,6 +180,24 @@ impl State {
             self.desk.escape();
             return;
         }
+        if matches!(self.desk.menu, Some(6 | 11)) {
+            match key {
+                Key::Named(NamedKey::Backspace) => {
+                    self.desk.language_search.pop();
+                }
+                _ if !command => {
+                    if let Some(s) = event.text
+                        && !s.chars().any(char::is_control)
+                        && self.desk.language_search.len() < 120
+                    {
+                        self.desk.language_search.push_str(&s);
+                    }
+                }
+                _ => {}
+            }
+            self.desk.menu_offset = 0.;
+            return;
+        }
         if self.desk.picker.is_some() {
             self.desk.escape();
         }
@@ -450,15 +468,21 @@ impl State {
                         Some(Action::Paste) => self.paste(),
                         _ => {}
                     }
-                    self.window
-                        .set_ime_allowed(self.desk.editor.is_some() || self.desk.writing());
+                    self.window.set_ime_allowed(
+                        matches!(self.desk.menu, Some(6 | 11))
+                            || self.desk.editor.is_some()
+                            || self.desk.writing(),
+                    );
                 } else {
                     if self.desk.moving_marker() || self.desk.dragging_table() {
                         self.window.set_cursor(CursorIcon::Default);
                     }
                     self.desk.release();
-                    self.window
-                        .set_ime_allowed(self.desk.editor.is_some() || self.desk.writing());
+                    self.window.set_ime_allowed(
+                        matches!(self.desk.menu, Some(6 | 11))
+                            || self.desk.editor.is_some()
+                            || self.desk.writing(),
+                    );
                     self.checkpoint();
                 }
             }
@@ -475,7 +499,10 @@ impl State {
                 return Ok(());
             }
             WindowEvent::Ime(Ime::Commit(text)) => {
-                if let Some(e) = &mut self.desk.editor {
+                if matches!(self.desk.menu, Some(6 | 11)) {
+                    self.desk.language_search.push_str(&text);
+                    self.desk.menu_offset = 0.;
+                } else if let Some(e) = &mut self.desk.editor {
                     e.insert(&text)
                 } else if self.desk.writing() {
                     self.desk.write_page(&text);
@@ -494,11 +521,20 @@ impl State {
                     el.exit();
                     return Ok(());
                 }
-                let before = self.desk.editor.is_some() || self.desk.writing();
+                let before = matches!(self.desk.menu, Some(6 | 11))
+                    || self.desk.editor.is_some()
+                    || self.desk.writing();
                 self.key(event);
-                if (self.desk.editor.is_some() || self.desk.writing()) != before {
-                    self.window
-                        .set_ime_allowed(self.desk.editor.is_some() || self.desk.writing())
+                if (matches!(self.desk.menu, Some(6 | 11))
+                    || self.desk.editor.is_some()
+                    || self.desk.writing())
+                    != before
+                {
+                    self.window.set_ime_allowed(
+                        matches!(self.desk.menu, Some(6 | 11))
+                            || self.desk.editor.is_some()
+                            || self.desk.writing(),
+                    )
                 }
                 if self.desk.editor.is_none() {
                     self.checkpoint()
@@ -537,6 +573,12 @@ impl ApplicationHandler for Host {
         let Some(s) = &mut self.state else { return };
         let now = Instant::now();
         let mut wake = s.updates.poll(&mut s.desk, &s.window);
+        if s.desk.poll_account() {
+            s.window.request_redraw();
+        }
+        if let Some(at) = s.desk.account_wait() {
+            wake = Some(wake.map_or(at, |w| w.min(at)));
+        }
         if s.desk.downloading() {
             if s.desk.download_ready() {
                 s.window.request_redraw();

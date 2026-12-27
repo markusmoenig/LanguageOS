@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 NESTLE = "https://github.com/biblicalhumanities/Nestle1904/tree/713f28a3b7d4d66132f5aa809fa223fe79762e5d/morph"
 DODSON = "https://github.com/biblicalhumanities/Dodson-Greek-Lexicon"
 BSB = "https://bereanbible.com/bsb.txt"
-GREEK = "Ancient Greek"
-DIRECTION = GREEK + " → English"
+GREEK = "grc"
+
 CREDIT = ("Nestle 1904 · Diego Renato dos Santos · Morphology by Ulrik Sandborg-Petersen "
           "after Maurice Robinson (CC0)")
 LEXICON = "Jeffrey Dodson · conversion by Ulrik Sandborg-Petersen (public domain)"
@@ -36,7 +36,7 @@ def write(path, data):
 def package(name, **fields):
     folder = ROOT / "data/library" / (name + ".losbook")
     folder.mkdir(exist_ok=True)
-    meta = dict(schema=1, version="1.0.0", distribution="community", dependencies=[],
+    meta = dict(schema=2, version="1.0.1", distribution="community", dependencies=[],
                 license="Public domain", rights_holder="None (public domain)")
     write(folder / "manifest.json", {**meta, **fields})
     return folder
@@ -51,7 +51,7 @@ def editions(words, english):
                   author="Various authors", aliases=["Bible", "Koine", "New Testament", *names],
                   parts=[dict(number=n, label=name, citation=name) for n, name in enumerate(names, 1)])
     greek = package("nestle", **shared, id="bible.nt.nestle1904", kind="book", format="sections",
-                    language=GREEK, title="Greek New Testament", editor="Eberhard Nestle",
+                    study_language=GREEK, title="Greek New Testament", editor="Eberhard Nestle",
                     edition="Nestle 1904", source=NESTLE, credit=CREDIT,
                     description="All 27 books in Koine Greek. Pair with the Berean Standard Bible and Dodson’s lexicon.")
     verses = {}
@@ -63,7 +63,7 @@ def editions(words, english):
     (greek / "sections.tsv").write_text("".join(f"{a}\t{s}\n" for a, s in verses.items()), encoding="utf-8")
     bsb = package("berean", **shared, id="bible.nt.bsb", kind="translation", format="passages",
                   source_license="Public domain",
-                  title="Berean Standard Bible", language="English", translator="Berean Bible Translation Committee",
+                  title="Berean Standard Bible", study_language=GREEK, translation_language="en", translator="Berean Bible Translation Committee",
                   source=BSB, credit="Berean Standard Bible · public domain dedication, 2023",
                   description="New Testament. Companion English edition with its own textual basis and versification.")
     # Keep both editions' addresses. Map only the places where verse divisions differ.
@@ -135,7 +135,7 @@ def token(row):
 
 def dictionary(words, definitions):
     folder = package("dodson", id="dodson.nt", work="dodson", scheme="headword", kind="dictionary",
-                     format="entries", title="Dodson · Greek–English", language=DIRECTION,
+                     format="entries", title="Dodson · Greek–English", study_language=GREEK, explanation_language="en",
                      author="Jeffrey Dodson", aliases=["Koine", "New Testament", "morphology"],
                      source=DODSON, credit=LEXICON + " · " + CREDIT,
                      description="Dodson definitions for Nestle 1904 lemmas. Look up inflected forms with or without accents. Analyses show possibilities across this edition.")

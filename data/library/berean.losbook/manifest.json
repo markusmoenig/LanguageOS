@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "version": "1.0.0",
+  "schema": 2,
+  "version": "1.0.1",
   "distribution": "community",
   "dependencies": [],
   "license": "Public domain",
@@ -182,7 +182,8 @@
   "format": "passages",
   "source_license": "Public domain",
   "title": "Berean Standard Bible",
-  "language": "English",
+  "study_language": "grc",
+  "translation_language": "en",
   "translator": "Berean Bible Translation Committee",
   "source": "https://bereanbible.com/bsb.txt",
   "credit": "Berean Standard Bible · public domain dedication, 2023",

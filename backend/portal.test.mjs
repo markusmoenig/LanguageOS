@@ -7,12 +7,12 @@ import portal,{api} from './portal.mjs';
 import {validate} from './intake.mjs';
 
 const read = name => readFileSync(new URL(name,import.meta.url),'utf8');
-const m={schema:1,id:'test.author',work:'test.work',scheme:'plain',title:'Sample',language:'Latin',version:'1.0.0',
+const m={schema:2,id:'test.author',work:'test.work',scheme:'plain',title:'Sample',study_language:'la',version:'1.0.0',
   dependencies:[],kind:'book',format:'plain',author:'Example',source:'Example',rights_holder:'Example',credit:'Example',license:'CC0',distribution:'community'};
 const form = (meta=m)=>({files:{'manifest.json':JSON.stringify(meta),'text.txt':'Gallia est omnis divisa.'},evidence:'Test data',human:true,rights:true});
 
 test('intake rejects private, oversized, executable, malformed or incomplete packages',()=>{
-  for(const patch of [{distribution:'private'},{version:'0.1'},{source:''},{kind:'dictionary'},{id:'../x'},{kind:'translation'}]){
+  for(const patch of [{study_language:'Latin'},{language:'la'},{translation_language:'ja'},{distribution:'private'},{version:'0.1'},{source:''},{kind:'dictionary'},{id:'../x'},{kind:'translation'}]){
     assert.throws(()=>validate(form({...m,...patch}).files));
   }
   for(const bad of [{'../a':'x'},{'demo.html':'x'},{'text.txt':'\0'},{'text.txt':'a'.repeat(8388609)}]){
@@ -24,7 +24,7 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   const db=new PGlite();
   t.after(()=>db.close());
   await db.exec(read('schema.sql'));
-  await db.query('INSERT INTO library.snapshots(revision,document) VALUES (13,$1)',[read('../data/catalog/catalog.json')]);
+  await db.query('INSERT INTO library.snapshots(revision,document) VALUES (14,$1)',[read('../data/catalog/catalog.json')]);
   await db.exec(read('portal.sql'));
   await db.exec("CREATE ROLE los_portal; INSERT INTO community.editors VALUES ('ed',now());");
   await db.exec(read('portal-grants.sql'));
@@ -41,9 +41,37 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   }};
   const call=async (id,path,body,origin=env.ORIGIN)=>{
     const req=new Request(env.ORIGIN+'/api/'+path,{method:body?'POST':'GET',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const res=await api(req,env,()=>sql,async()=>id?{id}:null);
+    const res=await api(req,env,()=>sql,async()=>id?{id,name:id}:null);
     return res.json();
   };
+  const desk=async(path,body,token='a'.repeat(64))=>{
+    const req=new Request(env.ORIGIN+'/api/'+path,{method:body?'POST':'GET',headers:{origin:env.ORIGIN,
+      'Content-Type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});
+    return (await api(req,env,()=>sql,async()=>null)).json();
+  };
+  const {code}=await desk('desk/start',{});
+  assert.match(code,/^[0-9A-F]{10}$/);
+  assert.equal((await desk('desk/status')).name,null);
+  await assert.rejects(desk('desk/submit',form()),{status:403});
+  await assert.rejects(call(null,'connect',{code}),{status:401});
+  await call('author','connect',{code});
+  await assert.rejects(call('ed','connect',{code}),{status:409});
+  assert.equal((await desk('desk/status')).name,'author');
+  await assert.rejects(desk('queue'),{status:401});
+  const submitted=await desk('desk/submit',form({...m,id:'desk.translation-test',study_language:'ja',explanation_language:'es'}));
+  const [mine]=await call('author','submissions');
+  assert.equal(mine.id,submitted.id);
+  assert.equal(mine.manifest.study_language,'ja');
+  await call('author','submissions/'+mine.id,{state:'withdrawn',sha:mine.digest});
+  await desk('desk/sign-out',{});
+  await assert.rejects(desk('desk/status'),{status:401});
+  const expired=await desk('desk/start',{});
+  await db.exec("UPDATE community.desks SET expires_at=now()-interval '1 minute'");
+  await assert.rejects(call('author','connect',expired),{status:409});
+  const second=await desk('desk/start',{});
+  await call('author','connect',second);
+  await call('author','disconnect',{});
+  await assert.rejects(desk('desk/submit',form()),{status:401});
   await assert.rejects(call(null,'me'),{status:401});
   await assert.rejects(call('bob','submissions',form(),'https://evil.example'),{status:403});
   await assert.rejects(call('bob','submissions',{...form(),human:false}),{status:400});
@@ -51,7 +79,7 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   assert.equal(objects.size,0);
   const a=await call('alice','submissions',form());
   const path='submissions/'+a.id;
-  assert.equal((await call('ed','queue')).length,1);
+  assert.equal((await call('ed','queue')).filter(row=>row.state==='pending').length,1);
   assert.equal((await call('bob','submissions')).length,0);
   await assert.rejects(call('bob',path),{status:404});
   await assert.rejects(call('bob','queue'),{status:404});

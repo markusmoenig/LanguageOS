@@ -24,7 +24,9 @@ pub struct Metadata {
     pub id: String,
     pub title: String,
     pub author: String,
-    pub language: String,
+    pub study_language: String,
+    pub translation_language: Option<String>,
+    pub explanation_language: Option<String>,
     pub edition: Option<String>,
     pub credit: Option<String>,
     pub aliases: Option<Vec<String>>,
@@ -171,37 +173,52 @@ impl Metadata {
             .unwrap_or(&self.title)
     }
     pub fn languages(&self) -> impl Iterator<Item = &str> {
-        self.language
-            .split('→')
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
+        std::iter::once(self.subject()).chain(self.target_language())
     }
     pub fn subject(&self) -> &str {
-        self.languages().next().unwrap_or("")
+        &self.study_language
     }
     pub fn target_language(&self) -> Option<&str> {
-        if self.kind == Resource::Translation {
-            Some(self.subject())
-        } else {
-            self.languages().nth(1)
-        }
+        self.translation_language
+            .as_deref()
+            .or(self.explanation_language.as_deref())
+    }
+    pub fn direction(&self) -> String {
+        self.languages()
+            .map(|id| crate::languages::name(id, 0))
+            .collect::<Vec<_>>()
+            .join(" → ")
     }
     pub fn matches(&self, q: &str) -> bool {
-        [&self.title, &self.author, &self.language, &self.id]
-            .into_iter()
-            .chain([&self.work, &self.scheme])
-            .chain(self.translator.iter())
-            .chain(self.editor.iter())
-            .chain(self.publisher.iter())
-            .chain(self.edition.iter())
-            .chain(self.license.iter())
-            .chain(self.aliases.iter().flatten())
-            .any(|s| s.to_lowercase().contains(q))
+        self.languages().any(|id| crate::languages::matches(id, q))
+            || [&self.title, &self.author, &self.study_language, &self.id]
+                .into_iter()
+                .chain([&self.work, &self.scheme])
+                .chain(self.translator.iter())
+                .chain(self.editor.iter())
+                .chain(self.publisher.iter())
+                .chain(self.edition.iter())
+                .chain(self.license.iter())
+                .chain(self.aliases.iter().flatten())
+                .any(|s| s.to_lowercase().contains(q))
             || format!("{:?}", self.kind).to_lowercase().contains(q)
     }
 }
 impl Metadata {
     pub fn validate(&self, release: bool) -> Result<()> {
+        ensure!(
+            self.languages().all(crate::languages::known),
+            "Choose a language from the suggestions."
+        );
+        ensure!(
+            (self.kind == Resource::Translation) == self.translation_language.is_some()
+                && (self.kind != Resource::Translation || self.explanation_language.is_none()),
+            "Choose the translation language for a translation only."
+        );
+        ensure!(
+            self.kind != Resource::Dictionary || self.explanation_language.is_some(),
+            "Choose a definition language."
+        );
         let valid = |s: &str| {
             !s.is_empty()
                 && s.len() <= 180
@@ -213,7 +230,7 @@ impl Metadata {
             "Use letters, digits, dot, dash or underscore for IDs and scheme."
         );
         ensure!(
-            [&self.title, &self.language, &self.version]
+            [&self.title, &self.study_language, &self.version]
                 .iter()
                 .all(|s| !s.trim().is_empty()),
             "Enter a title, language and version."
@@ -226,7 +243,7 @@ impl Metadata {
             "Invalid resource format"
         );
         ensure!(
-            self.schema == 1,
+            self.schema == 2,
             "Unsupported resource schema {}",
             self.schema
         );

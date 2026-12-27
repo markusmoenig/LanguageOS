@@ -10,7 +10,7 @@ Use importers for transcription, indexing, typography and layout. Check lessons,
 
 ## Available offline
 
-A contributor can prepare an original book, a translation, a dictionary or a grammar using the same editor. Saving creates a local draft. The Library can open exported folders directly. Share a free Community export through the [contributor website](contributing.md). The desktop editor stays offline.
+A contributor can prepare an original book, a translation, a dictionary or a grammar using the same editor. Saving creates a local draft. The Library can open exported folders directly. Use **Share → Submit for review** to send a finished Community edition directly from the Desk or use the [contributor website](contributing.md). Editing and local export work offline.
 
 A translation gets a new edition ID and shares a work ID with its original. Its source edition ID, translator, target language, license and version travel with it. The translator can publish one section and add others later. The source text stays in its own package. A reader with both resources can open them side by side. A reader who has only the translation can still read and cite it.
 
@@ -20,7 +20,7 @@ A dictionary can serve every relevant book on the Desk. It has its own identity,
 
 1. In **Rights**, choose the intended distribution. **Private** is the default. **Community** and **Commercial** indicate the intended channel. A separate license field records the terms.
 2. Supply author, title, language, version, source, rights holder, attribution and license. Translations additionally need a named translator and the source license. Identify the exact source edition when known. Keep original authors, editors, translators and publishers in their own fields.
-3. Inspect **Export**. The package contains all written passages, including work in progress. A partial translation omits blank passages and preserves its source references. A dictionary contains the full entry list. Private annotations, lookup history and Desk layout stay in the local session.
+3. Inspect **Share**. For a local copy, choose **Export package**. The package contains all written passages, including work in progress. A partial translation omits blank passages and preserves its source references. A dictionary contains the full entry list. Private annotations, lookup history and Desk layout stay in the local session.
 4. Confirm distribution rights and choose a destination. The editor writes a readable directory and checks that the reader can reopen it. Existing editions at the same destination are protected from replacement. Use a separate destination for a new build.
 
 The checks establish that required fields are present. A reviewer must assess the contributor’s permission to distribute each component. The current export is suitable for a local review copy. Anyone with that folder can read its contents.

@@ -7,6 +7,14 @@ impl Ui<'_> {
         };
         let win = hit.window.and_then(|i| s.windows.get(i));
         let label = match hit.action {
+            Login(false) => "Sign in on languageos.org",
+            Login(true) => "Create an account on languageos.org",
+            Logout => "Disconnect this Desk",
+            Submissions => "View submissions on the website",
+            FinishWritten => "Mark all nonempty passages finished in this draft",
+            ConfirmHuman => "Confirm there is no AI-generated material",
+            Submit => "Send this edition to the Library editors",
+            PickLanguage(..) => "Select this language",
             Raise | Word(_) | Move | MoveSlip(_) | BookField(_) => return,
             QuoteInNotebook => self.t(
                 "Keep the selection with a link to its source",
@@ -229,7 +237,7 @@ impl Ui<'_> {
                 "Librum fac",
             ),
             Author(Some(_)) => self.t(
-                "Edit metadata, rights and export",
+                "Edit metadata, rights and sharing",
                 "Metadaten, Rechte und Export",
                 "Dē librō",
             ),

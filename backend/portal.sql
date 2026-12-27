@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS community.feedback (
     message text NOT NULL CHECK(length(message) BETWEEN 5 AND 1800)
 );
 CREATE OR REPLACE VIEW community.current_editions AS
- SELECT edition_id, work_id, version, metadata->>'kind' AS kind
+ SELECT edition_id, work_id, version, metadata->>'kind' AS kind, study_language
  FROM library.releases WHERE revision=(SELECT revision FROM library.latest);
 -- A contributor may update their previously published edition. Initial curated IDs have no contributor.
 CREATE OR REPLACE FUNCTION community.intake(uid text, item uuid, meta jsonb, evidence_text text,
@@ -53,7 +53,7 @@ BEGIN
     ELSIF EXISTS (SELECT FROM community.submissions WHERE edition=meta->>'id'
         AND contributor<>uid AND state='published') THEN RETURN 'reserved'; END IF;
     IF meta->>'kind'='translation' AND NOT EXISTS (SELECT FROM community.current_editions
-        WHERE kind='book' AND work_id=meta->>'work' AND edition_id=meta->>'translated_from')
+        WHERE kind='book' AND study_language=meta->>'study_language' AND work_id=meta->>'work' AND edition_id=meta->>'translated_from')
         THEN RETURN 'source'; END IF;
     INSERT INTO community.submissions (id,contributor,edition,version,manifest,evidence,digest,bytes)
     VALUES(item,uid,meta->>'id',meta->>'version',meta,evidence_text,sha,size_bytes);
@@ -61,3 +61,14 @@ BEGIN
 EXCEPTION WHEN unique_violation THEN RETURN 'busy';
 END $$;
 REVOKE ALL ON FUNCTION community.intake(text,uuid,jsonb,text,text,integer) FROM PUBLIC;
+
+-- Only a digest of the random Desk credential is stored. A code is consumed once.
+CREATE TABLE IF NOT EXISTS community.desks (
+    token text PRIMARY KEY CHECK(token ~ '^[a-f0-9]{64}$'),
+    code text UNIQUE CHECK(code ~ '^[A-F0-9]{10}$'),
+    contributor text,
+    display_name text,
+    expires_at timestamptz NOT NULL DEFAULT now()+interval '10 minutes',
+    CHECK ((code IS NULL)=(contributor IS NOT NULL))
+);
+CREATE INDEX IF NOT EXISTS desks_expiry ON community.desks(expires_at);

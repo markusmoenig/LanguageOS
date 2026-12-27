@@ -5,6 +5,7 @@ enum Row {
     Item(String, Action),
     Rule,
     Heading(&'static str),
+    Info(String),
 }
 use Row::*;
 
@@ -13,6 +14,7 @@ impl Row {
         match self {
             Item(..) => 31.,
             Rule => 11.,
+            Info(_) => 31.,
             Heading(_) => 23.,
         }
     }
@@ -51,7 +53,7 @@ impl Ui<'_> {
         let vx = 19. + self.c.width(Italic, 17., "LanguageOS") + 8.;
         self.c.text(UiFont, 11., vx, 23., version, FAINT);
         let mut x = vx + self.c.width(UiFont, 11., version) + 10.;
-        let inset = if w < 960. { 10. } else { 15. };
+        let inset = if w < 960. { 6. } else { 15. };
         let mut offsets = [0.; 6];
         for (i, name) in names {
             let width = self.c.width(UiFont, 14., name) + 2. * inset + 1.;
@@ -65,6 +67,40 @@ impl Ui<'_> {
         }
         let label = self.name(Books);
         let width = self.c.width(UiFont, 14., label) + 31.;
+        let label_account = if let Some(code) = &self.account.code {
+            code.as_str()
+        } else if self.account.connecting() {
+            "Connecting…"
+        } else if let Some(name) = &self.account.name {
+            name.as_str()
+        } else {
+            self.t("Account", "Konto", "Ratiō")
+        };
+        let account_width = (self.c.width(UiFont, 14., label_account) + 39.)
+            .clamp(76., 146.)
+            .min((w - x - width - 85.).max(38.));
+        let account = Rect(w - account_width - 7., 3., account_width, 31.);
+        if self.hit(account, Menu(12)) || selected == Some(12) {
+            self.c.fill(account, 0., SELECT);
+        }
+        self.c
+            .clip(Rect(account.0 + 4., 3., account_width - 26., 31.));
+        self.c.text(
+            UiFont,
+            14.,
+            account.0 + 7.,
+            24.,
+            label_account,
+            if self.account.name.is_some() {
+                BLUE
+            } else {
+                INK
+            },
+        );
+        self.c.unclip();
+        self.c.icon(CHEV, w - 28., 12., 14., 1.5, BLUE);
+        self.c.fill(Rect(account.0 - 4., 10., 1., 17.), 0., LINE);
+        let w = account.0 - 1.;
         let desk_label = format!("{}  ·  {}", self.t("Desk", "Tisch", "Mēnsa"), name);
         let span = (self.c.width(UiFont, 14., &desk_label) + 50.)
             .min(234.)
@@ -92,6 +128,45 @@ impl Ui<'_> {
         let reader = s.windows.iter().rev().find(|w| w.kind == Reader);
         let item = |name: &str, action| Item(name.to_owned(), action);
         match m {
+            12 => {
+                let mut rows = vec![];
+                if let Some(name) = &self.account.name {
+                    rows.extend([
+                        Info(name.clone()),
+                        Rule,
+                        item(
+                            self.t("My submissions…", "Meine Beiträge…", "Opera mea…"),
+                            Submissions,
+                        ),
+                        item(self.t("Sign out", "Abmelden", "Exī"), Logout),
+                    ]);
+                } else if self.account.connecting() {
+                    rows.extend([
+                        Info("Enter on languageos.org".into()),
+                        Info(
+                            self.account
+                                .code
+                                .clone()
+                                .unwrap_or_else(|| "Connecting…".into()),
+                        ),
+                        Rule,
+                        item("Cancel sign-in", Logout),
+                    ]);
+                } else {
+                    rows.extend([
+                        item(self.t("Sign in…", "Anmelden…", "Intrā…"), Login(false)),
+                        item(
+                            self.t("Create account…", "Konto erstellen…", "Ratiō nova…"),
+                            Login(true),
+                        ),
+                    ]);
+                }
+                if !self.account.notice.is_empty() {
+                    rows.push(Rule);
+                    rows.push(Info(self.account.notice.clone()));
+                }
+                rows
+            }
             5 => {
                 let mut rows = vec![
                     item(
@@ -152,7 +227,7 @@ impl Ui<'_> {
                     if s.docs[w.doc].source.draft().is_some() {
                         rows.push(item(
                             self.t(
-                                "Edit or export draft…",
+                                "Edit or share draft…",
                                 "Entwurf bearbeiten oder exportieren…",
                                 "Librum mūtā aut ēmitte…",
                             ),
@@ -314,16 +389,30 @@ impl Ui<'_> {
                     self.t("All languages", "Alle Sprachen", "Omnēs linguae"),
                     choose(usize::MAX),
                 )];
-                let languages = s.languages(m == 11);
-                if !languages.is_empty() {
-                    rows.push(Rule);
-                }
-                rows.extend(
-                    languages
-                        .into_iter()
-                        .enumerate()
-                        .map(|(i, l)| Item(self.language_name(&l).to_owned(), choose(i))),
+                let counts = s.language_counts(m == 11);
+                let query = self.language_search;
+                rows.insert(
+                    0,
+                    Info(if query.is_empty() {
+                        self.t("Type to search…", "Sprache suchen…", "Quaere…")
+                            .into()
+                    } else {
+                        format!("⌕   {query}")
+                    }),
                 );
+                rows.push(Rule);
+                for (i, l) in s.languages(m == 11).iter().enumerate() {
+                    if crate::languages::matches(l, query) {
+                        rows.push(Item(
+                            format!(
+                                "{}    ·    {}",
+                                crate::languages::label(l, self.lang),
+                                counts[l]
+                            ),
+                            choose(i),
+                        ));
+                    }
+                }
                 rows
             }
             7 => {
@@ -420,7 +509,7 @@ impl Ui<'_> {
     ) -> f32 {
         let rows = self.rows(m, s);
         let width = match m {
-            6 | 11 => 202.,
+            6 | 11 | 12 => 312.,
             7 => 366.,
             8 => 385.,
             0 | 1 | 4 => 304.,
@@ -431,7 +520,7 @@ impl Ui<'_> {
         let height = full.min(screen[1] - 60.);
         let limit = full - height;
         let offset = offset.clamp(0., limit);
-        let top = if m >= 6 {
+        let top = if (6..12).contains(&m) {
             (s.windows.last().map_or(42., |w| w.rect.1)
                 + match m {
                     6 | 11 => 169.,
@@ -479,6 +568,7 @@ impl Ui<'_> {
                 Rule => self
                     .c
                     .fill(Rect(x + 12., y0 + 5., width - 24., 1.), 0., LINE),
+                Info(name) => self.c.text(UiFont, 14., x + 16., y0 + 20., &name, BLUE),
                 Heading(name) => self.c.text(UiFont, 12., x + 16., y0 + 16., name, FAINT),
                 Item(label, action) => {
                     let enabled = match action {

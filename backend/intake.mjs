@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import languages from '../data/languages.json' with {type:'json'};
 import {createHash} from 'node:crypto';
 import valid from 'semver/functions/valid.js';
 import gt from 'semver/functions/gt.js';
@@ -23,16 +24,21 @@ export function validate(files) {
   requireThat(files && typeof files==='object' && !Array.isArray(files) && typeof files['manifest.json']==='string','Select an exported .losbook folder.');
   requireThat(files['manifest.json'].length<=32768,'The manifest is too large.');
   const m=parse(files['manifest.json']);
-  requireThat(m?.schema===1 && identifier(m.id) && identifier(m.work) && identifier(m.scheme),'Check the schema, edition, work and reference scheme.');
+  requireThat(m?.schema===2 && identifier(m.id) && identifier(m.work) && identifier(m.scheme),'Check the schema, edition, work and reference scheme.');
   requireThat(m.distribution==='community','Only free Community editions can be submitted.');
   requireThat(Object.hasOwn(formats,m.kind) && formats[m.kind].includes(m.format),'Unsupported resource format.');
   requireThat(valid(m.version) && valid(m.version)===m.version,'Use a release version such as 1.0.0.');
   requireThat(Array.isArray(m.dependencies) && !m.dependencies.length,'Submit a self-contained edition.');
-  const fields=['title','author','language','source','license','rights_holder','credit'];
-  const known=new Set([...fields,'schema','dependencies','id','work','scheme','distribution','kind','format',
+  const fields=['title','author','study_language','source','license','rights_holder','credit'];
+  const known=new Set([...fields,'translation_language','explanation_language','schema','dependencies','id','work','scheme','distribution','kind','format',
     'version','edition','aliases','translator','translated_from','editor','publisher','description','date','source_license','citation','parts']);
   requireThat(Object.keys(m).every(k=>known.has(k)) && !JSON.stringify(m).includes('\\u0000'),'Check the manifest fields.');
   requireThat(m.aliases==null||Array.isArray(m.aliases)&&m.aliases.every(filled),'Check the aliases.');
+  const language=id=>typeof id==='string'&&Object.hasOwn(languages,id);
+  requireThat(language(m.study_language),'Choose the study language from the suggestions.');
+  requireThat(m.kind==='translation'?language(m.translation_language)&&m.explanation_language==null:
+    m.translation_language==null&&(language(m.explanation_language)||m.kind!=='dictionary'&&m.explanation_language==null),
+    'Check the translation or explanation language.');
   if (m.kind==='translation') {
     fields.push('translator','source_license');
     requireThat(identifier(m.translated_from) && m.id!==m.translated_from,'Identify a published original edition.');

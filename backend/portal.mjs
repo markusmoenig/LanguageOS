@@ -71,8 +71,42 @@ export async function api(request,env,connect=neon,identify=session){
     await sql`INSERT INTO community.feedback(message) VALUES(${message.trim()})`;
     return json({sent:true});
   }
+  // A Desk credential is deliberately not a web session. Its only write is intake.
+  if(route.startsWith('desk/')){
+    const auth=request.headers.get('authorization')||'';
+    requireThat(/^Bearer [a-f0-9]{64}$/.test(auth),'Invalid Desk credential.',401);
+    const token=digest(auth.slice(7));
+    if(post && route==='desk/start'){
+      const code=crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase();
+      await sql`DELETE FROM community.desks WHERE expires_at<=now()`;
+      await sql`INSERT INTO community.desks(token,code) VALUES (${token},${code})`;
+      return json({code});
+    }
+    if(post && route==='desk/sign-out'){
+      await sql`DELETE FROM community.desks WHERE token=${token}`;
+      return json({ok:true});
+    }
+    const [desk]=await sql`SELECT contributor,display_name FROM community.desks WHERE token=${token} AND expires_at>now()`;
+    requireThat(desk,'Desk sign-in expired. Please sign in again.',401);
+    if(!post && route==='desk/status')return json({name:desk.display_name});
+    requireThat(desk.contributor && post && route==='desk/submit','This Desk cannot perform that operation.',403);
+    return json(await submit(sql,env.UPLOADS,desk.contributor,await read(request,limit+16384)));
+  }
   const user=await identify(request,env);
   requireThat(user,'Sign in with a verified email address.',401);
+  if(post && route==='connect'){
+    const {code}=await read(request,1024);
+    requireThat(typeof code==='string'&&/^[A-F0-9]{10}$/.test(code),'Enter the ten characters shown on your Desk.');
+    const [linked]=await sql`UPDATE community.desks SET contributor=${user.id},display_name=${user.name||user.email||'Reader'},
+      expires_at=now()+interval '8 hours',code=NULL
+      WHERE code=${code} AND expires_at>now() AND contributor IS NULL RETURNING true AS ok`;
+    requireThat(linked,'Expired or incorrect code. Start again on your Desk.',409);
+    return json({ok:true});
+  }
+  if(post && route==='disconnect'){
+    await sql`DELETE FROM community.desks WHERE contributor=${user.id}`;
+    return json({ok:true});
+  }
   const [role]=await sql`SELECT EXISTS(SELECT FROM community.editors WHERE user_id=${user.id}) AS editor`;
   const editor=role.editor===true;
   if(route==='me'&&!post) return json({id:user.id,name:user.name,email:user.email,editor});

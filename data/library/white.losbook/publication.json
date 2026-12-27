@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "lessons": 1,
  "word_joiners": "‑-",
  "desk": {
@@ -137,7 +137,8 @@
  "resources": [
   {
    "role": "dictionary",
-   "language": "Ancient Greek → English",
+   "study_language": "grc",
+   "explanation_language": "en",
    "title": "White · Greek–English",
    "entries": [
     {

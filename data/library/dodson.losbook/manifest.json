@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "version": "1.0.0",
+  "schema": 2,
+  "version": "1.0.1",
   "distribution": "community",
   "dependencies": [],
   "license": "Public domain",
@@ -11,7 +11,8 @@
   "kind": "dictionary",
   "format": "entries",
   "title": "Dodson · Greek–English",
-  "language": "Ancient Greek → English",
+  "study_language": "grc",
+  "explanation_language": "en",
   "author": "Jeffrey Dodson",
   "aliases": [
     "Koine",

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
+mod account;
 #[cfg(test)]
 pub(crate) mod author_tests;
+pub(crate) use account::Account;
 mod authoring;
 mod course;
 mod downloads;
@@ -245,7 +247,7 @@ impl Window {
                 // Definitions, citations and entry order remain the edition's.
                 if hits.is_empty()
                     && component.role == crate::publication::Role::Dictionary
-                    && package.is_some_and(|p| p.meta.subject() == "Latin")
+                    && package.is_some_and(|p| p.meta.subject() == "la")
                     && let Some(words) = docs
                         .iter()
                         .find_map(|d| d.source.package()?.lexicon.as_ref())
@@ -339,6 +341,12 @@ pub enum Action {
     Open(Kind),
     Duplicate,
     Arrange,
+    Login(bool),
+    Logout,
+    Submissions,
+    Submit,
+    ConfirmHuman,
+    FinishWritten,
     Menu(usize),
     NameDesk(bool),
     DeleteDesk,
@@ -401,6 +409,7 @@ pub enum Action {
     UndoSection,
     BookTab(usize),
     BookField(Field),
+    PickLanguage(Field, &'static str),
     BookType(Resource),
     Channel(Distribution),
     ImportRows,
@@ -791,6 +800,8 @@ pub struct Picker {
 }
 
 pub struct Desk {
+    pub(crate) account: Account,
+    pub language_search: String,
     download: Option<std::thread::JoinHandle<anyhow::Result<Catalog>>>,
     pub picker: Option<Picker>,
     pub form: Option<Form>,
@@ -902,6 +913,8 @@ impl Desk {
         let mut d = Self {
             session,
             download: None,
+            account: Account::default(),
+            language_search: String::new(),
             size,
             focus: false,
             menu: None,
@@ -1916,7 +1929,9 @@ impl Desk {
                     self.edit_passage(n + 1);
                 }
             }
+            Login(_) | Logout | Submissions => self.account_action(hit.action),
             Menu(m) => {
+                self.language_search.clear();
                 self.menu_offset = 0.;
                 self.menu_limit = 0.;
                 self.menu = Some(m)
@@ -1972,12 +1987,35 @@ impl Desk {
             Language(n) | TargetLanguage(n) => {
                 let target = matches!(hit.action, TargetLanguage(_));
                 let language = s.languages(target).get(n).cloned();
+                let clear = !target
+                    && language.as_ref().is_some_and(|language| {
+                        let Some(output) = s
+                            .windows
+                            .last()
+                            .and_then(|w| w.browser.as_ref())
+                            .and_then(|b| b.current.target_language.as_deref())
+                        else {
+                            return false;
+                        };
+                        !s.docs
+                            .iter()
+                            .filter_map(|d| d.source.package().map(|p| &p.meta))
+                            .chain(
+                                s.store
+                                    .iter()
+                                    .flat_map(|v| v.index.resources.iter().map(|r| &r.meta)),
+                            )
+                            .any(|m| m.subject() == language && m.target_language() == Some(output))
+                    });
                 let b = self.browser()?;
                 let mut next = b.current.clone();
                 if target {
                     next.target_language = language;
                 } else {
                     next.language = language;
+                    if clear {
+                        next.target_language = None;
+                    }
                 }
                 next.scroll = 0.;
                 b.visit(next);
@@ -2805,7 +2843,7 @@ mod tests {
         assert!(d.browsing() && d.session.docs.is_empty());
         let folder = root.join("prose.losbook");
         fs::create_dir(&folder).unwrap();
-        fs::write(folder.join("manifest.json"),r#"{"id":"example","title":"Notes","author":"Vera","language":"German","work":"example","scheme":"example","schema":1,"dependencies":[],"version":"1.0.0","kind":"book","distribution":"private","format":"plain"}"#).unwrap();
+        fs::write(folder.join("manifest.json"),r#"{"id":"example","title":"Notes","author":"Vera","study_language":"de","work":"example","scheme":"example","schema":2,"dependencies":[],"version":"1.0.0","kind":"book","distribution":"private","format":"plain"}"#).unwrap();
         let body = "Ein Beispiel.\n\nEin zweiter Absatz.";
         fs::write(folder.join("text.txt"), body).unwrap();
         d.apply_catalog(scan());
@@ -2820,7 +2858,7 @@ mod tests {
         assert!(!std::str::from_utf8(&saved).unwrap().contains("zweiter"));
         let second = root.join("second.losbook");
         fs::create_dir(&second).unwrap();
-        fs::write(second.join("manifest.json"),r#"{"id":"two","title":"Second","language":"English","author":"B","work":"two","scheme":"two","schema":1,"dependencies":[],"version":"1.0.0","kind":"book","distribution":"private","format":"sections","citation":"Ex.","parts":[{"number":19,"label":"XIX","citation":"Extra"}]}"#).unwrap();
+        fs::write(second.join("manifest.json"),r#"{"id":"two","title":"Second","study_language":"en","author":"B","work":"two","scheme":"two","schema":2,"dependencies":[],"version":"1.0.0","kind":"book","distribution":"private","format":"sections","citation":"Ex.","parts":[{"number":19,"label":"XIX","citation":"Extra"}]}"#).unwrap();
         let sections = second.join("sections.tsv");
         fs::write(&sections, "1.1.1\tOne.\n19.4.2\tLast.").unwrap();
         d.apply_catalog(scan());

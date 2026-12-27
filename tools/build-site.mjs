@@ -92,7 +92,8 @@ async function build() {
   await writeFile('target/site/download.html',downloads);
   await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
   await mkdir('target/site',{recursive:true});
-  for(const name of ['contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])
+  await copyFile('data/languages.json','target/site/languages.json');
+  for(const name of ['account.js','languages.js','contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);
   for(const name of ['white-watchword','parallel','notebook-clippings','widget-references','widget-notebook','widget-script','widget-sticky','widget-parallel'])
     await copyFile('documentation/'+name+'.png','target/site/'+name+'.png');
@@ -115,7 +116,7 @@ async function samples(){
     const rows=(await read(book,'sections.tsv')).split('\n').filter(l=>l.startsWith(prefix)).slice(0,count).map(l=>l.split('\t'));
     const translations={};
     for(const name of editions){
-      const {language,translator,credit}=JSON.parse(await read(name,'manifest.json'));
+      const {translation_language,translator,credit}=JSON.parse(await read(name,'manifest.json'));
       const passages=JSON.parse(await read(name,'passages.json'));
       let texts;
       if(name==='gallic-war.mcdevitte'){
@@ -124,7 +125,7 @@ async function samples(){
         texts=rows.map((_,i)=>chapter.subarray(offsets[i],offsets[i+1]).toString().trim());
       }else texts=rows.map(([address])=>passages.find(p=>p.address===address)?.text);
       if(rows.length!==count||texts.some(t=>!t||t.includes('�')))throw Error('Incomplete sample '+name);
-      translations[language]={rows:texts,credit:credit?.includes(translator)?credit:[translator,credit].filter(Boolean).join(' · ')};
+      translations[new Intl.DisplayNames("en",{type:"language"}).of(translation_language)]={rows:texts,credit:credit?.includes(translator)?credit:[translator,credit].filter(Boolean).join(' · ')};
     }
     return {label,title,citation,rows,translations};
   }

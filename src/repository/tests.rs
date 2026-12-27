@@ -7,8 +7,8 @@ use serde_json::json;
 fn resource(root: &Path, id: &str, version: &str, text: &str, deps: serde_json::Value) {
     let dir = root.join(format!("{id}.losbook"));
     fs::create_dir_all(&dir).unwrap();
-    let meta = json!({"schema":1,"id":id,"title":id,"version":version,"work":id,
-        "scheme":id,"dependencies":deps,"kind":"book","format":"plain","language":"English",
+    let meta = json!({"schema":2,"id":id,"title":id,"version":version,"work":id,
+        "scheme":id,"dependencies":deps,"kind":"book","format":"plain","study_language":"en",
         "author":"Test author","source":"Test fixture","license":"CC0","credit":"Test","rights_holder":"Test","distribution":"community"});
     fs::write(dir.join("manifest.json"), meta.to_string()).unwrap();
     fs::write(dir.join("text.txt"), text).unwrap();

@@ -38,7 +38,8 @@ struct Tool {
     role: Role,
     title: String,
     follow_lesson: bool,
-    language: Option<String>,
+    study_language: Option<String>,
+    explanation_language: Option<String>,
     entries: Option<Vec<Entry>>,
     topics: Option<Vec<Section>>,
 }
@@ -149,7 +150,7 @@ pub(crate) fn parse(book: &Package, data: &str) -> Result<Publication> {
     let volume = book.volume.as_ref().context("Missing source")?;
     ensure!(
         book.meta.kind == Resource::Book
-            && index.schema == 2
+            && index.schema == 3
             && !index.resources.is_empty()
             && volume.chapters.iter().any(|c| c.book == index.lessons),
         "Invalid publication"
@@ -195,7 +196,7 @@ pub(crate) fn parse(book: &Package, data: &str) -> Result<Publication> {
         let mut source = Component {
             follow_lesson: tool.follow_lesson,
             word_joiners: index.word_joiners.chars().collect(),
-            latin: role == Role::Dictionary && book.meta.subject() == "Latin",
+            latin: role == Role::Dictionary && book.meta.subject() == "la",
             parent: book.key.clone(),
             role,
             sections: vec![],
@@ -207,10 +208,14 @@ pub(crate) fn parse(book: &Package, data: &str) -> Result<Publication> {
         if matches!(role, Role::Dictionary | Role::Reverse) {
             meta.kind = Resource::Dictionary;
             meta.format = Format::Entries;
-            meta.language = tool.language.context("Missing dictionary direction")?;
+            meta.study_language = tool
+                .study_language
+                .context("Missing dictionary direction")?;
+            meta.explanation_language = tool.explanation_language;
             let languages: Vec<_> = meta.languages().collect();
             ensure!(
                 languages.len() == 2
+                    && languages.iter().all(|id| crate::languages::known(id))
                     && languages[usize::from(role == Role::Reverse)] == book.meta.subject()
                     && tool.topics.is_none()
                     && !tool.follow_lesson,
@@ -263,7 +268,9 @@ pub(crate) fn parse(book: &Package, data: &str) -> Result<Publication> {
             };
             meta.format = Format::Topics;
             ensure!(
-                tool.entries.is_none() && tool.language.is_none(),
+                tool.entries.is_none()
+                    && tool.study_language.is_none()
+                    && tool.explanation_language.is_none(),
                 "Unexpected guide fields"
             );
             let mut seen = HashSet::new();

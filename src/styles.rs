@@ -162,8 +162,8 @@ mod tests {
     #[test]
     fn a_plain_book_can_style_one_word_and_keep_literal_quotes() {
         let manifest = json!({
-            "schema":1, "id":"sample.french", "work":"sample", "scheme":"paragraph",
-            "version":"1.0.0", "language":"French", "author":"Test", "dependencies":[],
+            "schema":2, "id":"sample.french", "work":"sample", "scheme":"paragraph",
+            "version":"1.0.0", "study_language":"fr", "author":"Test", "dependencies":[],
             "title":"Conversation", "format":"plain", "kind":"book", "distribution":"private"
         });
         let text = "«*été*» et *mer*";

@@ -145,6 +145,7 @@ fn draft_reflow_preserves_notes_and_handles_merged_references() {
     let mut d = desk();
     d.import("Title".into(), "Red.\n\nGreen.\n\nBlue.".into());
     d.author(Some(1), true);
+    d.form.as_mut().unwrap().book.meta.study_language = "en".into();
     d.editor.as_mut().unwrap().insert("German");
     d.commit(false);
     d.edit_passage(2);
@@ -191,6 +192,7 @@ fn create_dictionary_and_grammar_and_reinstall() {
         d.editor.as_mut().unwrap().insert("Latin");
         let f = d.form.as_mut().unwrap();
         release_info(&mut f.book);
+        f.book.meta.explanation_language = Some("en".into());
         if kind == Resource::Dictionary {
             assert!(f.book.import("invalid".into(), true).is_err());
             f.book
@@ -296,7 +298,7 @@ fn mcdevitte_covers_the_entire_work_without_inventing_section_numbers() {
         assert!(english.source.text()[map.segments[i].start..].starts_with(prefix));
     }
     let mut m = Manuscript::from_doc(&english, true);
-    m.meta.language = "German".into();
+    m.meta.translation_language = Some("de".into());
     assert_eq!(m.render(true).unwrap().volume.unwrap().sections, v.sections);
     m.rows[0].address = Some("1.1.1".into());
     assert!(m.render(true).is_err());
@@ -670,7 +672,7 @@ fn browser_update_preserves_annotations_on_unchanged_text() {
         m.meta.work = "sample".into();
         m.meta.scheme = "paragraph".into();
         m.meta.title = "Sample".into();
-        m.meta.language = "English".into();
+        m.meta.study_language = "en".into();
         m.meta.version = format!("1.{revision}.0");
         release_info(&mut m);
         m.meta.distribution = Distribution::Community;
@@ -759,7 +761,7 @@ fn study_desk(start: Catalog, root: &std::path::Path) {
         .iter()
         .enumerate()
         .filter_map(|(i, r)| {
-            (r.meta.kind == Resource::Dictionary && r.meta.subject() == "Latin").then_some(i)
+            (r.meta.kind == Resource::Dictionary && r.meta.subject() == "la").then_some(i)
         })
         .collect::<Vec<_>>();
     let verify_list = |d: &mut Desk, c: &mut Canvas, expected: &[usize]| {
@@ -808,7 +810,7 @@ fn study_desk(start: Catalog, root: &std::path::Path) {
         .session
         .languages(false)
         .iter()
-        .position(|l| l == "Latin")
+        .position(|l| l == "la")
         .unwrap();
     click(&mut d, &mut c, Menu(6));
     click(&mut d, &mut c, Language(lang));
@@ -1554,7 +1556,7 @@ pub(crate) fn arrange_readme(d: &mut Desk, scene: &str) {
         }
         "parallel" => s.windows.retain(|w| w.kind == Reader),
         "drag" | "course" | "tables" | "diagram" | "clippings" | "notebook-clippings" | "john"
-        | "white" => {}
+        | "white" | "account" | "share" => {}
         _ => unreachable!(),
     }
 
@@ -1840,9 +1842,7 @@ fn starter_collection_installs_and_opens_every_reader() {
         .resources
         .iter()
         .enumerate()
-        .filter_map(|(i, r)| {
-            (r.meta.subject() == "Latin" && r.meta.matches("starter")).then_some(i)
-        })
+        .filter_map(|(i, r)| (r.meta.subject() == "la" && r.meta.matches("starter")).then_some(i))
         .collect();
     assert_eq!(indices.len(), 4);
     for i in indices {
@@ -2809,8 +2809,8 @@ fn plain_book_can_clip_a_table_without_a_course() {
     fs::create_dir(&root).unwrap();
     fs::write(
         root.join("manifest.json"),
-        r#"{"schema":1, "id":"sample.french", "work":"sample", "scheme":"paragraph",
-        "version":"1.0.0","language":"French","author":"Test","dependencies":[],
+        r#"{"schema":2, "id":"sample.french", "work":"sample", "scheme":"paragraph",
+        "version":"1.0.0","study_language":"fr","author":"Test","dependencies":[],
         "title":"Conversation","format":"plain","kind":"book","distribution":"private"}"#,
     )
     .unwrap();
@@ -3289,7 +3289,7 @@ pub(crate) fn german_filter_preview(d: &mut Desk, c: &mut Canvas) {
         .session
         .languages(true)
         .iter()
-        .position(|l| l == "German")
+        .position(|l| l == "de")
         .unwrap();
     click(d, c, Menu(11));
     click(d, c, TargetLanguage(target));
@@ -3319,19 +3319,19 @@ fn library_study_and_output_languages_are_independent() {
         .session
         .languages(false)
         .iter()
-        .position(|l| l == "Ancient Greek")
+        .position(|l| l == "grc")
         .unwrap();
     let latin = d
         .session
         .languages(false)
         .iter()
-        .position(|l| l == "Latin")
+        .position(|l| l == "la")
         .unwrap();
     let en = d
         .session
         .languages(true)
         .iter()
-        .position(|l| l == "English")
+        .position(|l| l == "en")
         .unwrap();
     click(&mut d, &mut c, Menu(6));
     click(&mut d, &mut c, Language(greek));
@@ -3440,14 +3440,14 @@ fn switch_parallel_reading_between_german_and_english() {
     assert!(catalog.errors.is_empty(), "{:?}", catalog.errors);
     let mut d = Desk::new(size, Some(Desk::fresh(size, catalog)));
     let mut browser = Browser::default();
-    browser.current.language = Some("Ancient Greek".to_owned());
+    browser.current.language = Some("grc".to_owned());
     let all = browser.rows(&d.session.docs);
     assert_eq!(all.len(), 1);
     assert_eq!(all[0].translations.len(), 2);
     let gr = all[0].primary;
     for (language, first_words) in [
-        ("German", "Im Anfang war das Wort"),
-        ("English", "In the beginning was the Word"),
+        ("de", "Im Anfang war das Wort"),
+        ("en", "In the beginning was the Word"),
     ] {
         browser.current.target_language = Some(language.to_owned());
         let rows = browser.rows(&d.session.docs);
@@ -3474,4 +3474,52 @@ fn switch_parallel_reading_between_german_and_english() {
             text.chars().take(42).collect::<String>()
         );
     }
+}
+
+#[test]
+fn account_menu_and_private_submission_boundary() {
+    let mut d = desk();
+    let mut c = Canvas::new().unwrap();
+    click(&mut d, &mut c, Menu(12));
+    draw(&mut d, &mut c);
+    for a in [Login(false), Login(true)] {
+        assert!(d.hits.iter().any(|hit| hit.action == a));
+    }
+    d.account.name = Some("Test account".into());
+    draw(&mut d, &mut c);
+    for a in [Logout, Submissions] {
+        assert!(d.hits.iter().any(|hit| hit.action == a));
+    }
+    assert!(
+        !String::from_utf8(d.session.save().unwrap())
+            .unwrap()
+            .contains("Test account")
+    );
+    d.escape();
+    d.author(None, false);
+    d.editor.as_mut().unwrap().insert("Test");
+    d.next_field(false);
+    d.editor.as_mut().unwrap().insert("jap");
+    click(&mut d, &mut c, PickLanguage(Field::Language, "ja"));
+    let f = d.form.as_mut().unwrap();
+    f.set(Field::Output, "Español");
+    assert_eq!(f.book.meta.study_language, "ja");
+    assert_eq!(f.book.meta.target_language(), Some("es"));
+    release_info(&mut f.book);
+    f.book.meta.distribution = Distribution::Community;
+    f.book.rows[0].text = "Test".into();
+    f.evidence = "Private evidence".into();
+    assert!(f.submission().is_err());
+    f.confirmed = true;
+    f.human = true;
+    assert!(f.submission().is_err());
+    d.form_click(FinishWritten);
+    let f = d.form.as_mut().unwrap();
+    assert!(!f.confirmed && !f.human);
+    f.confirmed = true;
+    f.human = true;
+    let body: serde_json::Value = serde_json::from_slice(&f.submission().unwrap()).unwrap();
+    assert_eq!(body["files"].as_object().unwrap().len(), 2);
+    assert!(!body["files"].to_string().contains("Private evidence"));
+    assert_eq!(body["evidence"], "Private evidence");
 }

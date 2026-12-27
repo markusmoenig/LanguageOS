@@ -346,7 +346,11 @@ impl Ui<'_> {
                             self.c.fill(link, 0., SELECT)
                         }
                         self.c.icon(LINK, x, link.1 + 7., 15., 1.6, BLUE);
-                        let name = format!("{}  ·  {}", edition.meta.language, edition.meta.title);
+                        let name = format!(
+                            "{}  ·  {}",
+                            self.direction(&edition.meta),
+                            edition.meta.title
+                        );
                         self.c.text(UiFont, 13., x + 22., link.1 + 19., &name, BLUE);
                         y += 31.;
                     }
@@ -577,13 +581,7 @@ impl Ui<'_> {
 
 impl Ui<'_> {
     pub(super) fn language_name<'a>(&self, name: &'a str) -> &'a str {
-        match name {
-            "Latin" => self.t("Latin", "Latein", "Latīna"),
-            "Ancient Greek" => self.t("Ancient Greek", "Altgriechisch", "Graeca antīqua"),
-            "English" => self.t("English", "Englisch", "Anglica"),
-            "German" => self.t("German", "Deutsch", "Germānica"),
-            _ => name,
-        }
+        crate::languages::name(name, self.lang)
     }
 
     pub(super) fn reference_name(&self, d: &Document) -> String {

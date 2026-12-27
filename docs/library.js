@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
+import {loadLanguages,languagePicker,direction,output,keywords,name} from './languages.js';
 const $=selector=>document.querySelector(selector);
 const full=!!$('#catalog');
 const names={book:'Book',translation:'Translation',grammar:'Grammar',dictionary:'Dictionary',script:'Script guide'};
-const subject=m=>m.language.split('→')[0].trim();
-const output=m=>m.kind==='translation'?m.language:m.language.split('→')[1]?.trim();
+const subject=m=>m.study_language;
+
 const belongs=(parent,tr)=>parent.kind==='book' && tr.kind==='translation' &&
   tr.work===parent.work && (!tr.translated_from||parent.id===tr.translated_from);
 const normalize=text=>text.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’']/g,'');
@@ -34,7 +35,7 @@ function detail(item,all,back){
   const {meta:m,preview,sha256,bytes}=item;
   document.title=m.title+' · LanguageOS Library';
   const main=make('section'),side=make('aside'),layout=make('div',null,'edition-layout');
-  box.append(make('div',names[m.kind]+' · '+m.language,'eyebrow'),make('h1',m.title),layout);
+  box.append(make('div',names[m.kind]+' · '+direction(m),'eyebrow'),make('h1',m.title),layout);
   layout.append(main,side);
   main.append(make('h3',[m.author,m.translator&&'Translated by '+m.translator].filter(Boolean).join(' · ')));
   if(m.description)main.append(make('p',m.description));
@@ -50,7 +51,7 @@ function detail(item,all,back){
   const related=all.filter(({meta})=>belongs(m,meta)||belongs(meta,m));
   if(related.length){
     main.append(make('h3',m.kind==='translation'?'Original text':'Translations'));
-    for(const {meta} of related)main.append(link([meta.language,meta.title,meta.translator].filter(Boolean).join(' · '),editionURL(meta.id),'related'));
+    for(const {meta} of related)main.append(link([name(output(meta)),meta.title,meta.translator].filter(Boolean).join(' · '),editionURL(meta.id),'related'));
   }
   if(m.parts?.length>1){
     const parts=make('details');
@@ -83,6 +84,7 @@ function detail(item,all,back){
 }
 
 async function library(){
+  await loadLanguages();
   const [response,included]=await Promise.all([
     fetch('/api/catalog'),fetch('/components.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
   ]);
@@ -90,7 +92,7 @@ async function library(){
   const {catalog:{resources:all}}=await response.json();
   for(const item of all)item.tools=included[item.sha256]||[];
   const originals=all.filter(({meta:m})=>m.kind!=='translation');
-  const study=$('#study'),language=$('#output'),find=$('#search'),list=$('#shelf');
+  const study=languagePicker($('#study'),paint),language=languagePicker($('#output'),paint),find=$('#search'),list=$('#shelf');
   const params=new URLSearchParams(full?location.search:'');
   const controls={study,output:language,q:find};
   const tabs=[...document.querySelectorAll('#kinds button')];
@@ -104,13 +106,15 @@ async function library(){
     if(full)tab.append(make('small',' '+count));
   }
   let kind=tabs.find(t=>!t.hidden&&t.dataset.kind===params.get('kind'))?.dataset.kind||'book';
-  for(const [select,values] of [[study,originals.map(r=>subject(r.meta))],[language,all.map(r=>output(r.meta))]]){
-    for(const value of [...new Set(values.filter(Boolean))].sort())select.add(new Option(value,value));
+  study.choices(all.map(r=>subject(r.meta)));
+  study.value=params.get('study');
+  language.value=params.get('output');
+  find.value=params.get('q')||'';
+  function outputs(){
+    language.choices(all.filter(r=>!study.value||subject(r.meta)===study.value).map(r=>output(r.meta)));
+    $('#output').parentElement.firstChild.textContent=kind==='dictionary'?'Definitions in ':kind==='grammar'||kind==='script'?'Explained in ':'Read in ';
   }
-  for(const [name,input] of Object.entries(controls)){
-    input.value=params.get(name)||'';
-    if(input.selectedIndex===-1)input.selectedIndex=0;
-  }
+  outputs();
   function url(){
     const query=new URLSearchParams();
     if(kind!=='book')query.set('kind',kind);
@@ -125,8 +129,9 @@ async function library(){
     $('#inventory').textContent=all.length+' editions, including '+translations.length+' translations listed with their originals. Choose a title for a preview, its source and the complete package.';
   }
   function paint(){
+    outputs();
     const query=normalize(find.value.trim()).split(/\s+/);
-    const fields=m=>[m.title,m.author,m.translator,m.language,m.edition,m.citation,m.id,...(m.aliases||[])].join(' ');
+    const fields=m=>[m.title,m.author,m.translator,keywords(m),m.edition,m.citation,m.id,...(m.aliases||[])].join(' ');
     const matches=text=>query.every(term=>normalize(text).includes(term));
     const inLanguage=m=>!language.value||output(m)===language.value;
     const selected=[];
@@ -153,9 +158,9 @@ async function library(){
       const title=make('div');
       title.append(link(m.title,destination(m.id)),make('small',m.author));
       if(tools.length)title.append(make('small',tools.some(t=>t.role==='script')?'Course with script window':'Structured course','tools-included'));
-      row.append(title,make('span',m.language),make('small',m.license));
+      row.append(title,make('span',direction(m)),make('small',m.license));
       for(const {meta:t} of linked){
-        row.append(link([t.language,t.title,t.translator].filter(Boolean).join(' · '),destination(t.id),'trans'));
+        row.append(link([name(output(t)),t.title,t.translator].filter(Boolean).join(' · '),destination(t.id),'trans'));
       }
       list.append(row);
     }
@@ -164,7 +169,7 @@ async function library(){
     $('#reset').hidden=!find.value&&!study.value&&!language.value;
   }
   $('#reset').onclick=()=>{for(const el of Object.values(controls))el.value='';paint();find.focus();};
-  for(const input of Object.values(controls))input.oninput=paint;
+  find.oninput=paint;
   for(const tab of tabs)tab.onclick=()=>{kind=tab.dataset.kind;paint();};
   paint();
 }

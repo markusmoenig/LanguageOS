@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "lessons": 3,
  "word_joiners": "-´",
  "desk": {
@@ -191,7 +191,8 @@
   {
    "role": "dictionary",
    "title": "D’Ooge · Latin–English",
-   "language": "Latin → English",
+   "study_language": "la",
+   "explanation_language": "en",
    "entries": [
     {
      "keys": [
@@ -14881,7 +14882,8 @@
   {
    "role": "reverse",
    "title": "D’Ooge · English–Latin",
-   "language": "English → Latin",
+   "study_language": "en",
+   "explanation_language": "la",
    "entries": [
     {
      "keys": [

@@ -138,11 +138,13 @@ impl Manuscript {
                 id,
                 title: String::new(),
                 author: String::new(),
-                language: String::new(),
+                study_language: String::new(),
+                translation_language: None,
+                explanation_language: None,
                 kind: Resource::Book,
                 distribution: Distribution::Private,
                 format: Format::Passages,
-                schema: 1,
+                schema: 2,
                 dependencies: vec![],
                 version: "1.0.0".into(),
                 edition: None,
@@ -176,6 +178,7 @@ impl Manuscript {
             m.translated_from = Some(doc.edition_id().into());
             m.source = Some(doc.edition_id().into());
             if let Some(p) = doc.source.package() {
+                m.study_language = p.meta.study_language.clone();
                 m.author = p.meta.author.clone();
                 m.date = p.meta.date.clone();
                 m.parts = p.meta.parts.clone();
@@ -312,6 +315,8 @@ pub enum Field {
     Title,
     Author,
     Language,
+    Output,
+    Evidence,
     Translator,
     Description,
     Date,
@@ -329,15 +334,16 @@ pub enum Field {
     Credit,
 }
 use Field::*;
-pub const TABS: [&str; 4] = ["Book", "Edition", "Rights", "Export"];
+pub const TABS: [&str; 4] = ["Book", "Edition", "Rights", "Share"];
 pub const FIELDS: [&[(Field, &str)]; 4] = [
     &[
         (Title, "Title"),
-        (Language, "Language"),
+        (Language, "Study language"),
         (Author, "Original author"),
         (Translator, "Translator"),
         (Description, "Description"),
         (Date, "Composition date"),
+        (Output, "Explained in"),
     ],
     &[
         (Edition, "Edition"),
@@ -355,7 +361,7 @@ pub const FIELDS: [&[(Field, &str)]; 4] = [
         (SourceLicense, "Source license"),
         (Credit, "Attribution"),
     ],
-    &[],
+    &[(Evidence, "Rights evidence")],
 ];
 pub struct Form {
     pub book: Manuscript,
@@ -364,6 +370,8 @@ pub struct Form {
     pub tab: usize,
     pub error: String,
     pub confirmed: bool,
+    pub human: bool,
+    pub evidence: String,
 }
 impl Form {
     pub fn new(book: Manuscript) -> Self {
@@ -374,6 +382,8 @@ impl Form {
             tab: 0,
             error: String::new(),
             confirmed: false,
+            human: false,
+            evidence: String::new(),
         }
     }
     pub fn locked(&self, f: Field) -> bool {
@@ -385,7 +395,9 @@ impl Form {
         match f {
             Title => return &m.title,
             Author => return &m.author,
-            Language => return &m.language,
+            Language => return &m.study_language,
+            Output => return m.target_language().unwrap_or(""),
+            Evidence => return &self.evidence,
             Version => return &m.version,
             Work => return &m.work,
             Scheme => return &m.scheme,
@@ -416,7 +428,16 @@ impl Form {
         match f {
             Title => m.title = s,
             Author => m.author = s,
-            Language => m.language = s,
+            Language => m.study_language = crate::languages::resolve(&s).unwrap_or(&s).to_owned(),
+            Output => {
+                let id = opt.map(|v| crate::languages::resolve(&v).unwrap_or(&v).to_owned());
+                if m.kind == Resource::Translation {
+                    m.translation_language = id
+                } else {
+                    m.explanation_language = id
+                }
+            }
+            Evidence => self.evidence = s,
             Version => m.version = s,
             Work => m.work = s,
             Scheme => m.scheme = s,
@@ -433,5 +454,42 @@ impl Form {
             SourceLicense => m.source_license = opt,
             Credit => m.credit = opt,
         }
+    }
+}
+
+impl Form {
+    pub fn submission(&self) -> Result<Vec<u8>> {
+        ensure!(
+            self.book.meta.distribution == Distribution::Community,
+            "Choose Community under Rights."
+        );
+        ensure!(
+            self.confirmed && self.human,
+            "Confirm rights and human authorship."
+        );
+        ensure!(
+            (5..=2400).contains(&self.evidence.trim().encode_utf16().count()),
+            "Enter rights evidence for the reviewer."
+        );
+        let copy = self.book.release()?;
+        let mut files = std::collections::BTreeMap::new();
+        files.insert("manifest.json", serde_json::to_string(&copy.meta)?);
+        if copy.meta.kind == Resource::Dictionary {
+            files.insert("entries.tsv", copy.entries_text());
+        } else {
+            ensure!(
+                copy.rows.iter().all(|r| r.stage == Stage::Finished),
+                "Mark each written passage Finished before submitting."
+            );
+            files.insert("passages.json", serde_json::to_string(&copy.rows)?);
+        }
+        let body = serde_json::to_vec(
+            &serde_json::json!({"files":files,"rights":true,"human":true,"evidence":self.evidence.trim()}),
+        )?;
+        ensure!(
+            body.len() <= 8 * 1024 * 1024,
+            "This submission exceeds 8 MiB."
+        );
+        Ok(body)
     }
 }

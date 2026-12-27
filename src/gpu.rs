@@ -214,6 +214,8 @@ mod tests {
                 match skin {
                     DarkLeather => &[(3840, 2160, 2., "readings"), (3840, 2460, 3., "drag")],
                     LightOak => &[
+                        (2560, 1640, 2., "account"),
+                        (2560, 1640, 2., "share"),
                         (2560, 1640, 2., "tables"),
                         (3840, 2160, 2., "diagram"),
                         (2880, 1800, 2., "clippings"),
@@ -314,7 +316,7 @@ mod tests {
                         .into();
                 }
                 let dir = tempfile::tempdir()?;
-                let catalog = if matches!(view, "discover" | "install" | "german") {
+                let catalog = if matches!(view, "discover" | "install" | "german" | "account") {
                     crate::repository::sample(dir.path())
                 } else {
                     crate::Catalog::scan(&[], &paths)
@@ -337,7 +339,7 @@ mod tests {
                     desk.read_library(false);
                 }
                 desk.session.skin = skin;
-                desk.menu = menu;
+                desk.menu = if view == "account" { Some(12) } else { menu };
                 if view == "library" {
                     desk.browse();
                     if !desk.session.docs.is_empty() {
@@ -407,6 +409,7 @@ mod tests {
                     view,
                     "translation"
                         | "rights"
+                        | "share"
                         | "help"
                         | "parallel"
                         | "marker"
@@ -478,7 +481,9 @@ mod tests {
                         invoke(&mut desk, Menu(0));
                         invoke(&mut desk, Translate(0));
                         desk.editor.as_mut().unwrap().insert("Deutsch");
-                        if view == "rights" {
+                        if view == "share" {
+                            invoke(&mut desk, BookTab(3));
+                        } else if view == "rights" {
                             invoke(&mut desk, BookTab(2));
                         } else {
                             invoke(&mut desk, Save);

@@ -114,7 +114,7 @@ impl Store {
     pub fn configured() -> Result<Self> {
         let root = home()
             .context("Set LANGUAGEOS_HOME for this host")?
-            .join("resources");
+            .join("editions");
         let key = match env::var_os("LANGUAGEOS_CATALOG_KEY") {
             Some(file) => fs::read(file)?,
             None => include_bytes!("../../data/catalog.pub").to_vec(),

@@ -66,6 +66,8 @@ const AHEAD: &str = "M9 5L16 12L9 19";
 const NOTE: &str = "M3 4H21V17H11L6 21V17H3ZM7 9H17M7 12H14";
 
 struct Ui<'a> {
+    account: &'a Account,
+    language_search: &'a str,
     reference_paint: reference_selection::ReferencePaint,
     inline: Option<&'a Editor>,
     c: &'a mut Canvas,
@@ -444,7 +446,7 @@ impl Ui<'_> {
             if doc.source.draft().is_some() {
                 actions.push((
                     Author(Some(id)),
-                    self.t("Edit / export…", "Bearbeiten…", "Mūtā…"),
+                    self.t("Edit / share…", "Bearbeiten…", "Mūtā…"),
                 ));
             } else if meta.is_none() {
                 actions.push((
@@ -2055,6 +2057,7 @@ fn typeset(c: &mut Canvas, doc: &Document, layout: &mut Layout, width: f32, size
         x += r.2;
         prev = span.end;
     }
+    crate::multilingual::position(text, &mut layout.items, width);
     layout.height = y + line;
 }
 fn wrapped(c: &mut Canvas, text: &str, x: f32, y: f32, width: f32, size: f32, color: u32) -> f32 {
@@ -2201,6 +2204,8 @@ pub fn draw(d: &mut Desk, c: &mut Canvas) {
     let slip_target = d.drop_slip();
     let dragging_table = d.dragging_table();
     let mut ui = Ui {
+        account: &d.account,
+        language_search: &d.language_search,
         reference_paint: Default::default(),
         inline,
         c,
@@ -2382,11 +2387,15 @@ pub fn draw(d: &mut Desk, c: &mut Canvas) {
         ui.hits.retain(|hit| {
             hit.window.is_none() && (matches!(hit.action,Menu(n) if n!=m) || hit.action == Library)
         });
-        let mx = offsets.get(m).copied().unwrap_or_else(|| {
-            d.session.windows.last().map_or(12., |win| {
-                win.rect.0 + if m == 11 { win.rect.2 * 0.5 } else { 16. }
+        let mx = if m == 12 {
+            w
+        } else {
+            offsets.get(m).copied().unwrap_or_else(|| {
+                d.session.windows.last().map_or(12., |win| {
+                    win.rect.0 + if m == 11 { win.rect.2 * 0.5 } else { 16. }
+                })
             })
-        });
+        };
         d.menu_limit = ui.menu(m, mx, &d.session, d.size, d.menu_offset);
         d.menu_offset = d.menu_offset.min(d.menu_limit);
     }

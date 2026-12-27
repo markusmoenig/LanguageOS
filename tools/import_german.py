@@ -12,7 +12,7 @@ from lxml import html
 from classics import BYSA, CACHE, ROOT, SOURCES, SectionBook, clean, dump, flat, package, sections, source, xml
 
 SOURCES.update(json.loads(Path(__file__).with_name("german-sources.json").read_text()))
-LATIN = "Latin → German"
+LATIN = "la"
 WIKI = "https://de.wikibooks.org/wiki/Latein/"
 
 
@@ -38,7 +38,7 @@ def luther():
     assert len(rows) == 7957 and {a for p in rows for a in p["anchors"]} & greek == greek - {"2.16.99"}
     folder = package("luther", id="bible.nt.luther1912", work="bible.nt", scheme="bible.book-chapter-verse",
                      title="Lutherbibel · Neues Testament", kind="translation", format="passages",
-                     author="Verschiedene Autoren", language="German", translator="Martin Luther", edition="1912",
+                     author="Verschiedene Autoren", study_language="grc", translation_language="de", translator="Martin Luther", edition="1912",
                      license="Public domain", rights_holder="None (public domain)", source_license="Public domain",
                      source="https://ebible.org/deu1912/", credit="Lutherbibel 1912 · eBible.org · Public domain",
                      aliases=["Deutsch", "Bible", "Bibel", *names],
@@ -50,7 +50,7 @@ def luther():
 def freedict():
     doc = xml("ld.xml")
     folder = package("freedict.lat-deu", id="freedict.lat-deu", work="freedict.lat-deu", kind="dictionary",
-                     title="Lateinisch-Deutsch · FreeDict", language=LATIN, author="Sebastian Humenda",
+                     title="Lateinisch-Deutsch · FreeDict", study_language=LATIN, explanation_language="de", author="Sebastian Humenda",
                      edition="FreeDict 1.0.3", format="entries", scheme="headword", citation="FreeDict",
                      source=SOURCES["ld.xml"]["url"], license="GPL-3.0-or-later", rights_holder="Sebastian Humenda",
                      credit="© 2009–2017 Sebastian Humenda · FreeDict · GPL-3.0-or-later",
@@ -151,7 +151,7 @@ def wikibooks():
         course = prefix == "lek"
         folder = package(name, id=ident, work=ident, scheme=ident, author="Wikibooks-Autoren",
                          rights_holder="Wikibooks contributors", license="CC BY-SA 4.0",
-                         title=title, language=LATIN, source=WIKI+path, edition="Wikibooks · Deutsch",
+                         title=title, study_language=LATIN, explanation_language="de", source=WIKI+path, edition="Wikibooks · Deutsch",
                          citation=title, kind="book" if course else "grammar", format="sections" if course else "topics",
                          aliases=["Deutsch","Wikibooks","Lateinkurs" if course else "Grammatik"],
                          parts=[dict(number=1,label="Lektion")] if course else None,

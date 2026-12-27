@@ -5,7 +5,6 @@ use crate::{
     packages::{Package, Source},
 };
 use serde::{Deserialize, Serialize};
-use unicode_segmentation::UnicodeSegmentation;
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Span {
@@ -137,7 +136,7 @@ impl Document {
             .package()
             .and_then(|p| p.publication.as_ref())
             .map_or("", |p| p.word_joiners.as_str());
-        let mut chunks = text.split_word_bound_indices().peekable();
+        let mut chunks = crate::multilingual::words(text).peekable();
         std::iter::from_fn(move || {
             let (start, part) = chunks.next()?;
             let mut end = start + part.len();
@@ -240,7 +239,7 @@ impl Document {
         if let Some(p) = self.source.package()
             && p.meta.kind == crate::packages::Resource::Translation
         {
-            let mut label = format!("{}  ·  {}", p.meta.language, self.title);
+            let mut label = format!("{}  ·  {}", p.meta.direction(), self.title);
             if let Some(t) = &p.meta.translator {
                 label.push_str("  ·  ");
                 label.push_str(t)

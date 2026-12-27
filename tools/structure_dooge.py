@@ -156,9 +156,9 @@ def build(root, lines):
     def guide(role, title, items):
         return dict(role=role, title="D’Ooge · " + title, topics=items)
     resources = [
-        dict(role="dictionary", title="D’Ooge · Latin–English", language="Latin → English",
+        dict(role="dictionary", title="D’Ooge · Latin–English", study_language="la", explanation_language="en",
              entries=vocabulary(lines, rows, offsets, 2, 15960, 18076, listed)),
-        dict(role="reverse", title="D’Ooge · English–Latin", language="English → Latin",
+        dict(role="reverse", title="D’Ooge · English–Latin", study_language="en", explanation_language="la",
              entries=vocabulary(lines, rows, offsets, 3, 18076, 18976, {})),
         guide("grammar", "Grammar", grammar), guide("exercises", "Exercises", exercises),
         guide("commentary", "Footnotes", commentary), guide("vocabulary", "Lesson words", vocabulary_lists)]
@@ -180,5 +180,5 @@ def build(root, lines):
         dict(min_width=0, min_height=660, gap=14, columns=[reading, study]),
         dict(min_width=0, min_height=0, gap=14, columns=[column(32, ("reader", 1)), study]),
     ])
-    spec = dict(schema=2, lessons=3, word_joiners="-´", desk=desk, resources=resources)
+    spec = dict(schema=3, lessons=3, word_joiners="-´", desk=desk, resources=resources)
     (root / "publication.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1)+"\n")

@@ -114,28 +114,49 @@ impl crate::Session {
         }
     }
 
-    pub(crate) fn languages(&self, target: bool) -> Vec<String> {
-        let mut langs: Vec<_> = self
-            .docs
-            .iter()
-            .filter_map(|d| d.source.package().map(|p| &p.meta))
-            .chain(
-                self.store
-                    .iter()
-                    .flat_map(|s| s.index.resources.iter().map(|r| &r.meta)),
-            )
-            .filter_map(|m| {
-                if target {
-                    m.target_language()
-                } else {
-                    (m.kind != Resource::Translation).then(|| m.subject())
+    pub(crate) fn language_counts(&self, target: bool) -> HashMap<String, usize> {
+        let page = self
+            .windows
+            .last()
+            .and_then(|w| w.browser.as_ref())
+            .map(|b| &b.current);
+        let mut counts = HashMap::new();
+        let mut add = |m: &crate::packages::Metadata| {
+            if target && page.is_some_and(|p| !p.accepts_subject(Some(m.subject()))) {
+                return;
+            }
+            let lang = if target {
+                m.target_language()
+            } else {
+                Some(m.subject())
+            };
+            if let Some(id) = lang {
+                *counts.entry(id.to_owned()).or_default() += 1;
+            }
+        };
+        if let Some(store) = &self.store
+            && !page.is_some_and(|p| p.destination == Destination::Mine)
+        {
+            for item in &store.index.resources {
+                add(&item.meta);
+            }
+        } else {
+            for doc in &self.docs {
+                if let Some(p) = doc.source.package() {
+                    add(&p.meta);
                 }
-            })
-            .map(str::to_string)
-            .collect();
-        langs.sort();
-        langs.dedup();
-        langs
+            }
+        }
+        counts
+    }
+    pub(crate) fn languages(&self, target: bool) -> Vec<String> {
+        let mut list: Vec<_> = self.language_counts(target).into_keys().collect();
+        list.sort_by(|a, b| {
+            crate::languages::name(a, self.lang)
+                .cmp(crate::languages::name(b, self.lang))
+                .then(a.cmp(b))
+        });
+        list
     }
 }
 impl Resource {
@@ -185,7 +206,7 @@ impl Page {
                     work: &m.work,
                     kind: m.kind,
                     source: m.translated_from.as_deref(),
-                    subject: (m.kind != Resource::Translation).then(|| m.subject()),
+                    subject: Some(m.subject()),
                     target: m.target_language(),
                     matches: q.is_empty() || m.matches(&q),
                 }

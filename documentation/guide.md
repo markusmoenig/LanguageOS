@@ -10,6 +10,8 @@ A local reading desk for working with texts and independent reference books. See
 
 Run `cargo run --locked` in the project directory. The initial build needs the Cargo dependencies. Reading, lookup and annotations work offline.
 
+Use [Account](account.png) at the top right to sign in or create an account. LanguageOS opens the website for verification. Enter the ten characters shown on the Desk to connect it. You can browse, download and study without an account. [Sharing editions](contributing.md) is optional.
+
 The toolbar shows the build version beside **LanguageOS**. Include it with [feedback](https://languageos.org/#feedback).
 
 A fresh Desk opens **Library → Books** and fetches the [signed Library catalog](https://languageos-library.languageos-library.workers.dev/catalog.json) in the background. Browsing and installing public editions require no account. The Desk keeps the last verified catalog and installed books on this computer. For an entirely offline first run from the checkout, use `LANGUAGEOS_CATALOG="$PWD/data/catalog" cargo run --locked`.
@@ -88,7 +90,7 @@ You can move a break earlier or later between the neighboring markers. Chapter s
 - **File → New book…** or **Local → Books → New book…** creates a text, grammar, script reference or dictionary. Use Tab to move between fields. A local text draft needs a title and language. Import UTF-8 prose with blank lines between paragraphs, numbered TSV sections or a dictionary TSV. **Prepare book…** in a plain text’s details makes an editable copy.
 - Select **Local → Books → De bello Gallico → Translate…**, enter the target language and choose **Save draft**. You can also use **File → Create translation…** with a reader open. Click **Write…** or a margin reference to [edit a passage](translation.png). Enter saves. **Save & next** continues. Escape discards the current edit. Click a reference again to revise a passage. On an unnumbered original draft use the footer **+** to append a paragraph.
 - An edition’s Library page lists related editions. Click one to open the pair side by side. Readers with matching schemes follow each other by passage. Toggle the chain in each reader footer to join or leave linked navigation. A red chain indicates an unmapped passage. Hover over a control for [help](hover-help.png).
-- **Edit / export…** in a local draft’s details opens its [rights and edition settings](rights.png). Export writes a readable folder on this computer. All written passages including unfinished drafts go into that folder. Annotations, empty passages and the source book of a translation stay out. Review the [publishing design](publishing.md) before preparing a release.
+- **Edit / share…** in a local draft’s details opens its [rights and edition settings](rights.png). On the [Share tab](share.png), **Submit for review** sends a finished Community edition to an editor. **Export package** writes a readable folder on this computer. All written passages including unfinished drafts go into that folder. Annotations, empty passages and the source book of a translation stay out. Review the [publishing design](publishing.md) before preparing a release.
 
 ### Read and compare
 
@@ -155,8 +157,8 @@ Installed package text stays in the package. A draft remains in the session afte
 ## Current scope
 
 - Latin lookup uses the [original WORDS data and licence](../data/library/whitaker.losbook/README.md). The [Rust reader](../src/latin.rs) indexes stems and joins them to a subset of inflections, plus entries from the irregular forms file. Lookup folds case, macrons and j/i. This is a partial implementation. Some forms, spellings and enclitics are missed, and some matches may be spurious. Tables show common endings. Results are candidates, with no sentence-level interpretation or generated explanations.
-- Latin and polytonic Greek can share a Desk. Greek uses bundled Gentium Plus. Other scripts, long unbroken strings and very large documents need more work. Basic Desk commands have English, German and Latin labels. Reference content remains in English. The annotation editor is single-line and uses keyboard navigation.
-- The new authoring forms use English labels. Button help follows the Desk language. TSV dictionaries can index headwords and inflected forms. Submit Community exports through the [contributor website](contributing.md). Paid editions and direct uploads from the Desk remain future work.
+- Latin and polytonic Greek can share a Desk. Greek uses bundled Gentium Plus. Swash shapes mixed scripts with installed fonts. Reader lines use bidirectional ordering and ICU segments Japanese, Chinese and Thai. Test your fonts and edition before sharing. Right-to-left editing, very long words and large documents still need work. Basic Desk commands have English, German and Latin labels. Reference content remains in English. The annotation editor is single-line and uses keyboard navigation.
+- The new authoring forms use English labels. Button help follows the Desk language. TSV dictionaries can index headwords and inflected forms. Submit Community editions from the Share tab or through the [contributor website](contributing.md). Paid editions remain future work.
 - The desktop build runs on macOS with Metal. The Windows and Linux graphical interfaces still need hands-on testing. See [font loading](../src/paint.rs) for local system font requirements. The shared Rust library builds without winit for a future Apple host. A Swift bridge, Xcode project and EPUB support remain future work.
 
 ## Capture the README screenshots

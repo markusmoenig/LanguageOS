@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contribute · LanguageOS</title><link rel="stylesheet" href="/site.css"><link rel="icon" href="/book.svg">
-<script type="module" src="/contribute.js"></script></head>
+<script type="module" src="/contribute.js"></script><script type="module" src="/account.js"></script></head>
 <body><header><nav class="wrap"><a href="/" class="brand"><img src="/book.svg" width="37" alt="">LanguageOS</a><a href="/library">Library</a><a href="/#feedback">Feedback</a><button id="logout" class="outline" hidden>Sign out</button><a class="outline" href="/download">Download</a></nav></header>
 <main class="page">
 <div class="eyebrow">Contributors</div>
@@ -20,6 +20,11 @@
 </form>
 <div id="workspace" hidden>
 <div class="bar"><div id="identity"></div><button id="reload" class="outline">Refresh</button></div>
+<form id="pair" hidden>
+<h2>Connect your Desk</h2><p>Only enter a code from your own LanguageOS app. This allows this Desk to submit editions under your name for eight hours.</p>
+<label>Code from the top right of your Desk<input name="deskCode" required maxlength="10" pattern="[a-fA-F0-9]{10}" autocomplete="off"></label>
+<button class="btn">Connect this Desk</button></form>
+<button id="disconnect" class="outline">Disconnect all Desks</button>
 <section id="admin" hidden><h2>Review queue</h2><p>Read the entire submission, verify the source and licence, and compare changes with the current edition. Approval sends an edition to the release editor. Only a signed Library release makes files public.</p><div id="queue"></div><details><summary>Reader feedback</summary><div id="messages"></div></details></section>
 <section><h2>Your submissions</h2><div id="history"></div></section>
 <form id="upload">
@@ -29,13 +34,15 @@
 <div class="grid">
 <label>Title<input name="title" required maxlength="180"></label>
 <label>Author<input name="author" required maxlength="180"></label>
-<label>Language of the text<input name="language" placeholder="Latin" required maxlength="60"></label>
+<label>Language of the text<input id="textLanguage" placeholder="Name, native name or code" required maxlength="120"></label>
+<label>Explanation language (optional)<input id="explanationLanguage" placeholder="For a textbook" maxlength="120"></label>
 <label>Licence<input name="license" placeholder="For example, CC BY 4.0" required maxlength="180"></label>
 <label>Rights holder<input name="rights_holder" required maxlength="180"></label>
 <label>Public source or citation<input name="source" required maxlength="900"></label>
 </div>
 <label>Public attribution<input name="credit" required maxlength="600"></label>
 <label>UTF-8 text file<input id="txt" type="file" accept=".txt,text/plain" required></label>
+<p>Missing a language? <a href="/#feedback" target="_blank">Suggest its name and script for review</a>.</p>
 </fieldset>
 <fieldset id="folder" disabled hidden><legend>Exported folder</legend>
 <p>In the desktop editor, choose Community in Rights, finish each passage and export your work. Select the resulting .losbook folder. Keep the original edition ID when submitting a revision.</p>

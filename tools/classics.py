@@ -12,7 +12,7 @@ from lxml import etree, html
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".local"
 SOURCES = json.loads(Path(__file__).with_name("classics-sources.json").read_text())
-GREEK = "Ancient Greek"
+GREEK = "grc"
 PERSEUS = "Perseus Digital Library · Tufts University"
 BYSA = "https://creativecommons.org/licenses/by-sa/4.0/"
 
@@ -57,8 +57,8 @@ def dump(path, obj):
 def package(name, *, provenance, **fields):
     path = ROOT / "data/library" / (name + ".losbook")
     path.mkdir(exist_ok=True)
-    meta = dict(schema=1, version="1.0.0", dependencies=[], distribution="community",
-                kind="book", format="sections", language=GREEK, license="CC BY-SA 4.0",
+    meta = dict(schema=2, version="1.0.1", dependencies=[], distribution="community",
+                kind="book", format="sections", study_language=GREEK, license="CC BY-SA 4.0",
                 rights_holder="Trustees of Tufts University", credit=PERSEUS)
     meta.update(fields)
     dump(path / "manifest.json", meta)

@@ -8,7 +8,7 @@ The easiest route is **File → New book…**. See [Write and translate](guide.m
 
 A [structured publication](structured-publications.md) is a book in the sections format with a **publication.json** index. The [D’Ooge folder](../data/library/dooge.latin.losbook/) is a working example. The index and the exact source travel in one signed archive. Only the parent has a release, update and installation receipt.
 
-The index uses schema 2. The **lessons** number identifies a part of the book. Each chapter in that part represents one lesson. The **resources** array holds a title and a unique role per tool.
+The index uses schema 3. The **lessons** number identifies a part of the book. Each chapter in that part represents one lesson. The **resources** array holds a title and a unique role per tool.
 
 * **dictionary** and **reverse** supply a language direction and entries. Each entry has lookup keys and a three-number span giving the start of the headword, the boundary with the definition and the exclusive end. These are UTF-8 byte offsets in the Reader text formed by joining section bodies with two LF characters. An optional **listed** address points to a lesson vocabulary paragraph.
 * **grammar**, **script**, **exercises**, **commentary** and **vocabulary** supply topics with a unique label, a title and ordered paragraph addresses in **rows**. All rows of a topic belong to one lesson. These tools use the same searchable, quotable views as standalone grammars.
@@ -122,14 +122,14 @@ Positions use thousandths of the available width and height from the top left. E
   "id": "personal.latin.exercises.1",
   "work": "personal.latin.exercises",
   "scheme": "personal.latin.exercises.1",
-  "schema": 1,
+  "schema": 2,
   "version": "1.0.0",
   "dependencies": [],
   "kind": "book",
   "distribution": "private",
   "title": "Latin exercises",
   "author": "Anonymous",
-  "language": "Latin",
+  "study_language": "la",
   "format": "plain"
 }
 ```
@@ -138,7 +138,9 @@ All shown fields are required. The work ID groups related editions. The scheme n
 
 ## Versions and dependencies
 
-Every resource requires `schema: 1`, a semantic version string such as `1.0.0` without build metadata, and a `dependencies` array. Old manifests are rejected. A catalog lists one release per edition ID. Increase the version for any archive change, including metadata, a README or an alignment correction. Keep the work, resource kind and edition identity stable.
+Choose canonical IDs from the [language registry](../data/languages.json). It includes historic languages and selected script variants. Each record contains an English name, German name, native name when available and additional IANA descriptions. The [generator](../tools/languages.mjs) uses the [IANA language subtag registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry) dated 2026-12-19 and Node’s [CLDR](https://cldr.unicode.org/) 48 data. Names are display labels. Signed packages and Library filters use identifiers. The website and desktop show languages represented in the current collection. Installed system fonts determine script coverage.
+
+Every resource requires `schema: 2`, a semantic version string such as `1.0.0` without build metadata, and a `dependencies` array. Old manifests are rejected. A catalog lists one release per edition ID. Increase the version for any archive change, including metadata, a README or an alignment correction. Keep the work, resource kind and edition identity stable.
 
 Use an empty array for independent resources. A translation can share its original's work and reference scheme without requiring an installation of that original. Declare actual requirements by edition ID and a version range accepted by Rust's semver crate. For example, a supplement that needs a particular lexicon could declare
 
@@ -167,7 +169,7 @@ Use `citation` for a short citation prefix. It defaults to the title. Optional `
 
 ## Translations and passage maps
 
-Set `kind` to `translation`. Give the translation its own edition ID, language, version, contributors and rights. Use the original work ID, the shared scheme and `translator` with the translator’s name. Set `translated_from` when the exact source edition is known. Omit it for a historical translation of uncertain textual origin. A translation installs independently of its source. The source license and the translation license have separate fields.
+Set `kind` to `translation`. Keep the original `study_language` and set `translation_language` to the language of this edition. Omit `explanation_language`. Give the translation its own edition ID, language, version, contributors and rights. Use the original work ID, the shared scheme and `translator` with the translator’s name. Set `translated_from` when the exact source edition is known. Omit it for a historical translation of uncertain textual origin. A translation installs independently of its source. The source license and the translation license have separate fields.
 
 Use `sections` when both editions already have the same numbered passages. The editor accepts a partial numbered translation as a TSV and checks each address against the source. Use `passages` for explicit maps. This is also the export format for authored texts and grammars. Store the rows in `passages.json`.
 
@@ -202,7 +204,7 @@ Readers can drag a translated section number to correct the alignment. The first
 
 ## Reference tools
 
-Each reference is an independent resource. Set `language` to the subject language or a pair such as `Latin → English`. The first language identifies the subject for book recommendations. The second language supplies the definitions or explanations filter. A course can use the same pair to declare its teaching language. A translation declares its own language and is grouped under its source for the study filter. Without a declared target, a resource is visible under Any and is never assigned an inferred English target.
+Each reference is an independent resource. Set `study_language` to the subject tag and `explanation_language` to the definition or explanation tag, for example `la` and `en`. The first language identifies the subject for book recommendations. The second language supplies the definitions or explanations filter. A course can use the same pair to declare its teaching language. A translation declares its own language and is grouped under its source for the study filter. Without a declared target, a resource is visible under Any and is never assigned an inferred English target.
 
 A `script` with book text opens in the reader. A `script` with topics opens as a guide. Set **follow_lesson** to false to keep a chart at hand while a course advances. A `grammar` opens in the Grammar window. Its Guide can use book passages or a dedicated `"format": "topics"` file. For the latter, save `topics.json` as a nonempty array in reading order. Each section needs a unique label, a title and a body, all nonblank.
 
@@ -221,7 +223,7 @@ aqua	water
 via	road, way
 ```
 
-Select **Dictionary** before importing the file. Specify the language pair in the language field. Opening the resource creates a dictionary window that follows the reader and supports search, history and sticky notes. Repeated headwords return multiple entries. Matching lowercases the query and headword. It applies no Latin inflection rules to third-party dictionaries. To revise the entry list, import a replacement TSV through the draft’s editor.
+Select **Dictionary** before importing the file. Select a study language and a definition language separately. Opening the resource creates a dictionary window that follows the reader and supports search, history and sticky notes. Repeated headwords return multiple entries. Matching lowercases the query and headword. It applies no Latin inflection rules to third-party dictionaries. To revise the entry list, import a replacement TSV through the draft’s editor.
 
 An entries package can also include `forms.tsv`. Each row has three tab-separated fields in order, with no header. Supply the written form, the one-based line number in `entries.tsv` and a human-readable analysis. Several forms can point to one definition. For example, if line 1 contains **ἀρχή**, add the following row.
 
@@ -265,7 +267,7 @@ A fresh installation starts with **Library**. Select a listing to preview its ed
 | `LANGUAGEOS_BOOKS` | Optional platform path list replacing the local `books/` directory under the Desk home. Each immediate `.losbook` child is a registered resource |
 | `LANGUAGEOS_CATALOG_KEY` | Optional path to a raw 32-byte Ed25519 verification key |
 
-The home contains `desks.json` for personal work and `resources/` for the last verified catalog, immutable archives and `installed.json`. The receipt lists only active releases. After a successful update the installer removes superseded local archives. An interrupted transfer can leave unreferenced files. A catalog outage leaves local reading and cached search available. An uncached download needs access to its source.
+The home contains `desks.json` for personal work and `editions/` for the last verified catalog, immutable archives and `installed.json`. The receipt lists only active releases. After a successful update the installer removes superseded local archives. An interrupted transfer can leave unreferenced files. A catalog outage leaves local reading and cached search available. An uncached download needs access to its source.
 
 **Add package…** registers a source directory in place. Refresh after editing it. The repository's `data/library/` holds publisher inputs and is never auto-installed. Avoid registering an edition that is already managed by the catalog.
 

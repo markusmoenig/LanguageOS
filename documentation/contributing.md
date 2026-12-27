@@ -4,9 +4,16 @@
 
 Anyone can browse, read a sample or send [feedback](https://languageos.org/#feedback) without signing in. **Saved passages** on the website belong to that browser. The desktop Notebook, annotations and drafts stay on your computer.
 
-## Submit a human-authored edition
+## Submit from the Desk
 
-1. Choose **Contribute → Create account** and verify your email with the code. Use **Forgot password?** to request a reset code.
+1. Choose **Account → Sign in** or **Create account**. Your browser opens languageos.org. New contributors verify their email first. Enter the ten characters from the Desk in **Connect your Desk**. Only use a code from your own app. It works once and expires after ten minutes.
+2. Use **File → New book** or edit a local draft. Search by name, native spelling or code, for example Japanese, 日本語 or `ja`. Choose the study language and, where applicable, a definition, explanation or translation language. Suggest missing languages through [feedback](https://languageos.org/#feedback).
+3. Choose **Community** under **Rights** and provide the source, licence, rights holder and credit. After checking a complete import you can use **Mark written passages finished** on Share. Blank translation passages stay empty. On [Share](share.png), enter evidence for the reviewer, confirm rights and human authorship, then choose **Submit for review**. This sends only the edition files and the review form. Empty translation passages are omitted. Save the draft locally to continue editing it.
+4. Open **Account → My submissions** for status, decisions and withdrawal. The desktop connection is held in memory for up to eight hours. **Sign out** disconnects this Desk. **Disconnect all Desks** on the website revokes all connections. Your browser session has its own sign-out.
+
+## Submit on the website
+
+1. Choose **Account → Create account** and verify your email with the code. Use **Forgot password?** to request a reset code.
 2. For a book, select a UTF-8 text file and enter the title, author, language, source, licence, rights holder and public credit. This creates a new edition. For a revision, translation, dictionary, grammar or script guide, select **A LanguageOS export** and choose the entire `.losbook` folder. The [desktop editor](guide.md#write-and-translate) exports directly to this format. Choose **Community** in Rights. Mark the included passages finished. Identify the published original and its licence for translations.
 3. Provide separate evidence that the editors can check. Identify the exact edition, its origin and permission to distribute it. Check later translations and editorial additions separately. Never submit AI-generated content. Read the [content policy](publishing.md).
 4. Select **Preview submission** and inspect every file, including any README. This step is local. **Submit for review** sends the files and evidence. Your evidence and account email stay private. All files in a published package become public.

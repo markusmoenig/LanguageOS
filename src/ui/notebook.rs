@@ -241,7 +241,7 @@ impl Ui<'_> {
                 stops: vec![(offset, left)],
             };
             let mut x = left;
-            for (start, word) in part.split_word_bound_indices() {
+            for (start, word) in crate::multilingual::words(part) {
                 let at = offset + start;
                 let advance = *widths
                     .entry(word)
