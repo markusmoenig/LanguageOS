@@ -136,6 +136,23 @@ pub fn check_edition(dir: &Path) -> Result<()> {
     Ok(())
 }
 
+fn release(book: Package, bytes: &[u8]) -> Release {
+    Release {
+        bytes: bytes.len() as u64,
+        sha256: digest(bytes),
+        preview: book
+            .visible(0..book.text.len())
+            .split_whitespace()
+            .take(261)
+            .collect::<Vec<_>>()
+            .join(" ")
+            .chars()
+            .take(260)
+            .collect(),
+        meta: book.meta,
+    }
+}
+
 pub fn publish(source: &Path, out: &Path, revision: u64, key: &SigningKey) -> Result<()> {
     let mut resources = vec![];
     for entry in fs::read_dir(source)? {
@@ -145,25 +162,42 @@ pub fn publish(source: &Path, out: &Path, revision: u64, key: &SigningKey) -> Re
         }
         let bytes = archive::pack(&dir).with_context(|| dir.display().to_string())?;
         let book = archive::unpack(&bytes)?;
-        let item = Release {
-            bytes: bytes.len() as u64,
-            sha256: digest(&bytes),
-            preview: book
-                .visible(0..book.text.len())
-                .split_whitespace()
-                .take(261)
-                .collect::<Vec<_>>()
-                .join(" ")
-                .chars()
-                .take(260)
-                .collect(),
-            meta: book.meta,
-        };
+        let item = release(book, &bytes);
         item.validate()?;
         atomic(&out.join(item.path()), &bytes)?;
         resources.push(item);
     }
     ensure!(!resources.is_empty(), "No resources found");
+    sign_index(resources, out, revision, key)
+}
+
+/// Prepare one editorial change against the actual live, signed catalog.
+/// Never mix working-tree editions into an approval.
+pub fn prepare_candidate(source: &Path, base: &Path, out: &Path, key: &SigningKey) -> Result<()> {
+    let baseline = read_limited(fs::File::open(base)?, INDEX_LIMIT)?;
+    let current = Index::verify(&baseline, &key.verifying_key())?;
+    let revision = current
+        .revision
+        .checked_add(1)
+        .context("Catalog revision limit")?;
+    let bytes = archive::pack(source)?;
+    let book = archive::unpack(&bytes)?;
+    let item = release(book, &bytes);
+    item.validate()?;
+    let mut resources = current.resources.clone();
+    resources.retain(|r| r.meta.id != item.meta.id);
+    atomic(&out.join(item.path()), &bytes)?;
+    resources.push(item);
+    atomic(&out.join("catalog.json"), &baseline)?;
+    sign_index(resources, out, revision, key)
+}
+
+fn sign_index(
+    mut resources: Vec<Release>,
+    out: &Path,
+    revision: u64,
+    key: &SigningKey,
+) -> Result<()> {
     resources.sort_by(|a, b| {
         a.meta
             .title

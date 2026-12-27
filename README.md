@@ -1,4 +1,4 @@
-# LanguageOS
+# [LanguageOS](https://languageos.org/)
 
 **A personal desk for learning any language. Free and open source.**
 

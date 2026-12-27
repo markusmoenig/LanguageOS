@@ -27,6 +27,15 @@ fn main() -> Result<()> {
             languageos::repository::check_edition(Path::new(source))?;
             println!("Edition passed the desktop package checks");
         }
+        [cmd, source, base, out, secret] if cmd == "candidate" => {
+            let key = SigningKey::from_bytes(fs::read(secret)?.as_slice().try_into()?);
+            languageos::repository::prepare_candidate(
+                Path::new(source),
+                Path::new(base),
+                Path::new(out),
+                &key,
+            )?;
+        }
         [cmd, source, out, revision, secret] if cmd == "build" => {
             let key = SigningKey::from_bytes(fs::read(secret)?.as_slice().try_into()?);
             languageos::repository::publish(
@@ -38,7 +47,7 @@ fn main() -> Result<()> {
             println!("Published {out}/catalog.json");
         }
         _ => anyhow::bail!(
-            "catalog keygen PRIVATE PUBLIC | catalog check FOLDER | catalog build SOURCE OUTPUT REVISION PRIVATE"
+            "catalog keygen PRIVATE PUBLIC | catalog check FOLDER | catalog candidate FOLDER BASE OUT PRIVATE | catalog build SOURCE OUTPUT REVISION PRIVATE"
         ),
     }
     Ok(())
