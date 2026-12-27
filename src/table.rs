@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! A table or diagram presents a run of source paragraphs. A cell can join several
 //! fragments from different print lines without moving the source addresses.
 use crate::{document::Span, styles::Styles};

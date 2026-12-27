@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import {createHash} from 'node:crypto';
 import valid from 'semver/functions/valid.js';
 import gt from 'semver/functions/gt.js';

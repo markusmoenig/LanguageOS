@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Two linked readers can share vertical coordinates at ordered section or passage anchors.
 //! All other combinations use independent layouts and passage-based jumps.
 use super::*;

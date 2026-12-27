@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Skin-specific drawing. Layout and hit targets stay in logical Desk coordinates.
 use crate::paint::{Canvas, Grain, Rect};
 use serde::{Deserialize, Serialize};

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 use super::*;
 use crate::packages::{Manuscript, Package, fresh_id};
 use Action::*;

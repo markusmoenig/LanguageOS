@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Data-only dictionary entries and optional inflected forms.
 //! Several analyses can point to the same definition without copying it.
 use anyhow::{Context, Result, ensure};

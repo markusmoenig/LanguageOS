@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Run inside backend/. Never give the public application the database owner login.
 import {neon} from '@neondatabase/serverless';
 import {execFileSync} from 'node:child_process';

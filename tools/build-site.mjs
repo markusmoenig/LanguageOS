@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Accept a saved GitHub release response or a repository name. Only public, stable
 // releases with matching uploaded assets may supply links.
 import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';

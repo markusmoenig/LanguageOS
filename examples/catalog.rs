@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Offline release tool. The private signing seed must stay outside the public directory.
 use anyhow::Result;
 use ed25519_dalek::SigningKey;

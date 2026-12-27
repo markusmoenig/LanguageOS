@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! The archive and the source directory feed exactly the same resource parser.
 //! ZIP members never become filesystem paths.
 use super::*;

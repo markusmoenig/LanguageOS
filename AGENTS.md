@@ -16,3 +16,4 @@ Keep the README and its screenshots current. When a change affects the experienc
 
 Lead with the vision of a personal reading desk for any language where texts, translations, dictionaries, grammars and notebooks can all stay open together. Use examples to show how the books work together. Keep grammar quizzes, invented dialogues and step-by-step tutorials out of the README.
 Present the current Library collections as examples. Keep the product vision open to every language and script, ancient or modern.
+Keep the free and open source Desk and the role of community contributors visible on the website and in the README. Distinguish the MPL 2.0 software license from the independent terms of each Library resource.

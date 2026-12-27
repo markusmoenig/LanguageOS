@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Build the English reading text from the plain UTF-8 file of ebook 10657."""
 
 from collections import defaultdict

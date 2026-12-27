@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! A chapter is one UTF-8 document. Each object replacement character represents
 //! one cited extract, stored in reading order. Text and objects move together.
 use super::*;

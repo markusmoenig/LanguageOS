@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Record the words actually typeset in a reference, including table cells.
 // Offsets are independent of line breaks, viewport position and type size.
 use super::*;

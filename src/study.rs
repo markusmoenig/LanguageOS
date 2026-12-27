@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Small independent references, never embedded in a reader's source.
 use crate::desk::{NotebookView, WritingPage};
 use crate::{latin, paint::Rect};

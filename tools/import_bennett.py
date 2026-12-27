@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Convert the 1918 grammar, including the indexes and notes, into offline topics."""
 from html.parser import HTMLParser
 from pathlib import Path

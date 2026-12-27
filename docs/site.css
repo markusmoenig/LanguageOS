@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MPL-2.0 */
 :root{--paper:#faf7ef;--ink:#2d231f;--muted:#685c53;--rust:#8b3727;--rule:#d9cebb;--cream:#f1eadd;--serif:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
 *{box-sizing:border-box}body,figure,h1,h2,h3,p{margin:0}html{scroll-padding-top:1rem}
 a,button{color:var(--rust);text-underline-offset:.26em;cursor:pointer}
@@ -17,6 +18,15 @@ nav a:hover,footer a:hover{color:var(--rust);text-decoration:underline}
 .btn:hover{background:#67271c}.btn span{font-size:1.22rem}
 .hero{display:grid;grid-template-columns:.82fr 1.35fr;align-items:center;gap:5%;padding:clamp(3.4rem,6.2vw,6rem) 0}
 .eyebrow{font-size:.72rem;font-weight:680;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);gap:.55rem}
+.hero a.eyebrow{width:fit-content;text-decoration:none}
+.hero a.eyebrow:hover{text-decoration:underline}
+#community{border-top:1px solid var(--rule)}
+#community h2{max-width:18ch}
+#community>div:first-child p{font:1.23rem/1.6 var(--serif)}
+.ways h3{font-size:1.32rem}
+.ways h3 a{text-decoration-thickness:1px;text-underline-offset:.24em}
+.ways p{margin:.53rem 0 1.5rem}
+.ways p:last-child{margin-bottom:0}
 .eyebrow i{width:.45rem;height:.45rem;border-radius:100%;background:currentColor}
 h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
 h1{font-size:clamp(3.35rem,5.3vw,5.4rem);letter-spacing:-.061em;line-height:1.02;margin:1.25rem 0 1.6rem}

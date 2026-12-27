@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Build four unabridged text editions from pinned UTF-8 transcriptions.
 Run from the repository root. Line numbers are 1-based in the pinned files.
 """

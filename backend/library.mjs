@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { timingSafeEqual } from 'node:crypto';
 
 const root = 'catalog.json';

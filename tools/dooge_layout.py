@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Layout index for the pinned transcription, before paragraph reflow.
 
 Line numbers here are editorial references to pg18251.txt. Only source byte

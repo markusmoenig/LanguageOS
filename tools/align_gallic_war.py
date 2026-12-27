@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Suggest passage boundaries in McDevitte without rewriting either edition.
 
 This is a one-time, offline editorial tool. Run with --review to inspect the

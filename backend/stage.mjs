@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Upload just the archives referenced by the verified catalog. No private keys go to R2.
 import { verify } from './library.mjs';
 import { readFile } from 'node:fs/promises';

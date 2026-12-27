@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Study is a starting arrangement of ordinary, independently usable windows.
 use super::*;
 use crate::publication::Widget;

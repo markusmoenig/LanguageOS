@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Index the boxed tables in the pinned D’Ooge transcription.
 
 Each cell is a list of UTF-8 source fragments. Reading down a printed

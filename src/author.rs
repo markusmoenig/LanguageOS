@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Authoring data stays in the private session. Only the explicit export builds a package.
 use crate::{document::Document, packages::*};
 use anyhow::{Context, Result, ensure};

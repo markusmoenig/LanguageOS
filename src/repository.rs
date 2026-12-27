@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Public, signed Library snapshots and atomic local installation.
 mod archive;
 mod store;

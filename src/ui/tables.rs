@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Shared table layout for the Reader and searchable study guides.
 use super::*;
 use crate::{

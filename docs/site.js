@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const $ = s=>document.querySelector(s);
 function node(tag,text,cls){
   const el=document.createElement(tag);

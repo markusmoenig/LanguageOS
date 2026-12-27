@@ -1,10 +1,10 @@
 # LanguageOS
 
-**A personal desk for learning any language.**
+**A personal desk for learning any language. Free and open source.**
 
 There’s a particular pleasure in studying at a big desk. You have a book open in front of you, a translation to one side and a grammar within reach. A slip of paper marks a page you keep coming back to. You can follow a word through three different books and still have the sentence you started from right there in front of you.
 
-LanguageOS brings that desk to your computer. Keep your texts, translations, dictionaries, grammars and notebooks open together, exactly where you want them.
+LanguageOS brings that desk to your computer. Keep your texts, translations, dictionaries, grammars and notebooks open together, exactly where you want them. The Library grows as people share the books they read, the translations they write and the tools they teach with.
 
 [![A Latin Desk with Caesar open alongside a notebook, Whitaker’s dictionary, Bennett’s grammar and two sticky notes](documentation/caesar-desk.png)](documentation/caesar-desk.png)
 
@@ -38,6 +38,14 @@ Imagine reading a Thai story with a script guide beside it. Or working through a
 
 That’s where we want to take LanguageOS. Books and reference tools come in independent packages, so a new collection can grow around a language without waiting for a new version of the app. You can bring your own texts, build a dictionary, write a translation and share your work with the next person learning the language.
 
+## Build a Library in your language
+
+A teacher shares a short reader. A translator adds a parallel edition in another language. Someone else contributes a dictionary that works with every story in the collection. Each person can add one piece, and every reader can choose which pieces to keep on their Desk.
+
+- **Readers** can [suggest a book or report a correction](https://languageos.languageos-library.workers.dev/#feedback). A passage reference and a link to the source are particularly helpful.
+- **Teachers, authors and translators** can [share an edition](https://languageos.languageos-library.workers.dev/contribute). Editors check human-authored contributions against their sources and review the rights before publication. [How review works](documentation/contributing.md).
+- **Developers** can [improve the Desk](.github/CONTRIBUTING.md), from text rendering and input to the way a dictionary handles a particular language.
+
 ## In the Library today
 
 The first collections are **Latin and Ancient Greek**, from introductory courses to [Homer, Xenophon, Caesar and Virgil](documentation/classics.md#reading-editions). Download your books and reference works once and read offline. Your notes, annotations and translation drafts stay on your computer.
@@ -56,6 +64,10 @@ D’Ooge’s **Latin for Beginners** brings its [lessons, exercises, dictionarie
 
 LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.languageos-library.workers.dev/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). Public desktop downloads are in preparation.
 
-[Share feedback](https://languageos.languageos-library.workers.dev/#feedback) about the way you study, the books you’d like to read and what you want within reach. If you have a human-authored text, translation or reference work to share, [submit an edition for review](documentation/contributing.md).
+## Software and content licenses
+
+The LanguageOS software is free and open source under the [Mozilla Public License 2.0](LICENSE). The license covers the original application, backend, website code and import tools.
+
+Books, translations, dictionaries, grammars and other Library resources keep their own rights and attribution. See each package’s manifest and source notes. The current Library is free to browse and download. In the future, publishers could also offer paid dictionaries under their own terms while the Desk stays free. [Gentium Plus](data/fonts/gentium/OFL.txt) and other third-party materials retain their respective licenses.
 
 [Desk guide](documentation/guide.md) · [Vision](documentation/concept.md) · [Structured publications](documentation/structured-publications.md) · [Contributing to the project](.github/CONTRIBUTING.md)

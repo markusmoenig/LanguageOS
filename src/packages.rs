@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Books are data-only directories. No file names or executable instructions
 //! from the manifest are passed through to the filesystem.
 use anyhow::{Context, Result, ensure};

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- One row per approved, signed snapshot. Keep the exact ordered JSON for signature checks.
 CREATE SCHEMA IF NOT EXISTS library;
 

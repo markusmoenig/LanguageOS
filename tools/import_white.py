@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Index the static readings in Jeff Rydberg-Cox's teaching edition of White."""
 import re
 from collections import defaultdict

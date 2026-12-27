@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import {createAuthClient} from '@neon/auth';
 const auth=createAuthClient(location.origin+'/api/auth');
 const $=s=>document.querySelector(s);

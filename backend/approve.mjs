@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Operator-only step after inspecting the signed release and staging its archives.
 import {execFileSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';

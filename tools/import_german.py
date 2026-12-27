@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """German teaching texts and tools. Run after import_greek.py."""
 from io import BytesIO
 import json

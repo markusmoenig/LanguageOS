@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Per-window Library navigation. Pages carry their own filter and scroll position.
 use crate::{document::Document, packages::Resource};
 use serde::{Deserialize, Serialize};

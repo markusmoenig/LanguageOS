@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Package-supplied typography. Source positions are always UTF-8 byte
 //! offsets into the original book, including any transcription markers.
 use anyhow::{Result, ensure};

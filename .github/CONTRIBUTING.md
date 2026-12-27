@@ -8,6 +8,10 @@ Use [GitHub Issues](https://github.com/markusmoenig/LanguageOS/issues/new/choose
 
 Submit new books, translations, dictionaries and grammars through the [contributor portal](https://languageos.languageos-library.workers.dev/contribute). Read the [submission guide](../documentation/contributing.md) and [content policy](../documentation/publishing.md#library-content-policy) first. Only human-authored works with traceable sources and redistribution rights can enter the Library. Keep private rights evidence in the portal.
 
+## Software and Library contributions
+
+Contribute original code under [MPL 2.0](../LICENSE). Mark new source files with an `SPDX-License-Identifier: MPL-2.0` comment. Preserve third-party notices. The software license does not replace the terms of any Library resource. Use the submission process above for editions and their rights information.
+
 ## Development
 
 Use current stable Rust with Cargo, rustfmt and Clippy. Read [AGENTS.md](../AGENTS.md) and the [architecture overview](../documentation/architecture.md). Run the following from the repository root for changes to the Desk.

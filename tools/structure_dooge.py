@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Build a source index for the pinned 1911 Latin for Beginners transcription."""
 import bisect
 import json

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Initial provisioning only. Subsequent deploys preserve the existing Worker secret.
 import {neon} from '@neondatabase/serverless';
 import {execFileSync} from 'node:child_process';

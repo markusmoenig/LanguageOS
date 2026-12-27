@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Logical layout coordinates become physical pixels only here.
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};

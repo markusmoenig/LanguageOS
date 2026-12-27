@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Source-pinned Library builds. Python 3.10+ and lxml. Run with --fetch once, then offline."""
 import hashlib
 import json

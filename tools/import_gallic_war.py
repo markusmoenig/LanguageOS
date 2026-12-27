@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Rebuild the offline Latin edition from the specific Perseus TEI in README.md."""
 import hashlib
 from pathlib import Path

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 GRANT USAGE ON SCHEMA community TO los_portal;
 GRANT SELECT ON community.editors, community.submissions, community.current_editions, community.feedback TO los_portal;
 GRANT UPDATE(state,decision,reviewer,decided_at) ON community.submissions TO los_portal;

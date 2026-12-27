@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import {unzipSync} from 'fflate';
 import {digest,validate} from './intake.mjs';
 

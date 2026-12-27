@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Reflow source editions. Align translations exclusively on source divisions."""
 import re
 from itertools import groupby

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Editions are immutable text snapshots. Ranges use byte offsets into the exact UTF-8 source.
 use crate::{
     alignment::Correction,

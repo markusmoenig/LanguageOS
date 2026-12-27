@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Exercise the public site without writing messages, accounts or uploads.
 import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
@@ -13,6 +14,12 @@ try{
   await p.goto(url);
   await p.screenshot({path:'../target/portal.png'});
   await p.waitForSelector('.resource');
+  assert.match(await p.innerText('.hero .eyebrow'),/free and open source/i);
+  await p.click('nav a[href="#community"]');
+  await p.locator('#community').screenshot({path:'../target/community.png'});
+  assert.equal(await p.locator('#community a[href="/contribute"]').count(),1);
+  assert.equal(await p.locator('#community a[href="#feedback"]').count(),1);
+  assert.equal(await p.locator('#community a[href*="github.com/markusmoenig/LanguageOS"]').count(),1);
   await p.click('#works button:nth-child(3)');
   await p.selectOption('#translation','German');
   await p.click('#verses button:nth-child(2)');

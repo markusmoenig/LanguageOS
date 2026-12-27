@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 use crate::paint::{Canvas, Quad, SIDE};
 use anyhow::{Context, Result};
 use wgpu::{self as w, util::DeviceExt};

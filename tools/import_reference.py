@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Produce independent, searchable references from TEI. Never infer definitions."""
 import html
 import re

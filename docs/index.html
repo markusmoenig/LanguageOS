@@ -1,12 +1,13 @@
 <!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LanguageOS — A reading desk for any language</title>
-<meta name="description" content="Keep texts, translations, dictionaries, grammars and notebooks open together on a personal reading desk. Try a passage in your browser.">
+<meta name="description" content="A free and open source reading desk for any language. Explore a shared Library of texts, translations, dictionaries and grammars. Help it grow.">
 <meta property="og:title" content="LanguageOS · A reading desk for any language">
-<meta property="og:description" content="Keep your books and notes open together. Follow a word through several books without losing your place.">
+<meta property="og:description" content="Free and open source. Keep your books and notes open together and help build the Library in your language.">
 <meta property="og:image" content="https://languageos.languageos-library.workers.dev/white-watchword.png">
 <link rel="icon" href="/book.svg"><link rel="stylesheet" href="/site.css">
 <script type="module" src="/site.js"></script>
@@ -14,12 +15,12 @@
 <body>
 <header><nav class="wrap"><a class="brand" href="/"><img src="/book.svg" width="37" height="36" alt="">LanguageOS</a>
 <a href="#read">Try a passage</a><a href="#library">Library</a><a href="#feedback">Feedback</a>
-<a class="outline" href="/contribute">Contribute ↗</a></nav></header>
+<a class="outline" href="#community">Community ↓</a></nav></header>
 <main>
 <section class="hero wrap">
-<div><div class="eyebrow"><i></i> Desktop preview</div>
+<div><a class="eyebrow" href="https://github.com/markusmoenig/LanguageOS"><i></i> Free and open source ↗</a>
 <h1>A reading desk for <em>any language.</em></h1>
-<p>Keep your texts, translations, dictionaries, grammars and notebooks open together. Follow a word through three books without losing your place.</p>
+<p>Keep your texts, translations, dictionaries, grammars and notebooks open together. Explore a shared Library and help it grow in your language.</p>
 <div class="actions"><a class="btn" href="#read">Try a passage <span>↓</span></a><a href="#downloads">Desktop app</a></div>
 </div>
 <figure><button type="button" id="enlarge" aria-label="Enlarge the Desk screenshot"><img id="shot" src="/white-watchword.png" width="1600" height="1000" alt="White’s Lesson 76 beside Xenophon’s dictionary entry, the Greek alphabet and a linked quotation"><span>↗</span></button>
@@ -49,11 +50,25 @@
 <small id="count" role="status"></small></div><div id="shelf">Opening the Library…</div>
 <button class="outline" id="more" hidden>Show more</button>
 </section>
+<section class="wrap duo" id="community">
+<div><div class="eyebrow">Community</div>
+<h2>Bring your language to the Desk.</h2>
+<p>A teacher shares a collection of stories. A reader translates the first one. Another contributes a dictionary that works with the whole collection. Now someone learning the language has a place to start.</p>
+</div>
+<div class="ways">
+<h3><a href="#feedback">Suggest a book or a correction ↓</a></h3>
+<p>Tell us what you’re reading. A link to the edition or a passage reference helps. No account needed.</p>
+<h3><a href="/contribute">Share an edition ↗</a></h3>
+<p>Submit a human-authored text, translation, dictionary, grammar or script guide. Editors check the source and rights before publication.</p>
+<h3><a href="https://github.com/markusmoenig/LanguageOS/blob/main/.github/CONTRIBUTING.md">Help develop LanguageOS ↗</a></h3>
+<p>Improve how the Desk displays a script, finds words or handles the way you type.</p>
+</div>
+</section>
 <div class="lower"><div class="wrap duo">
 <section id="downloads"><div class="eyebrow">The desktop app</div><h2>Make the Desk yours.</h2>
 <p>Give each language its own Desk. Keep a script guide beside your first story or compare three translations side by side. Drag a passage into your Notebook and its reference brings you back to the book.</p>
 <!-- releases --><p class="notice">Public desktop builds aren’t available yet. The <a href="#read">reading sample</a> works here without an installation.</p><!-- /releases -->
-<a href="/contribute">Contribute an edition ↗</a>
+<p>LanguageOS is free and open source under the <a href="https://github.com/markusmoenig/LanguageOS/blob/main/LICENSE">Mozilla Public License 2.0</a>. Each Library edition has its own terms.</p>
 </section>
 <section id="feedback"><div class="eyebrow">Early feedback</div><h2>What would help you read?</h2>
 <form id="feedbackForm"><label for="message">Tell us what you study, what got in the way or which book you’d like next.</label>

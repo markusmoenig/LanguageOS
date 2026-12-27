@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 use super::*;
 impl Ui<'_> {
     pub(super) fn help(&mut self, s: &Session, [w, h]: [f32; 2]) {

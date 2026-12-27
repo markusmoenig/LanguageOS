@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Private notebooks. Quotes keep a readable copy and a separate source locator.
 use super::*;
 

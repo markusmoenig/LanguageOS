@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Build the Greek reading set offline from three checksum-pinned editions."""
 import csv
 import hashlib

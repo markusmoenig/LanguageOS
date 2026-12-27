@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import {neon} from '@neondatabase/serverless';
 import publicKey from '../data/catalog.pub';
 import {serve} from './library.mjs';

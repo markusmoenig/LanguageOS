@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Desks share documents and notebooks. A change of Desk moves only views,
 //! loose paper, the appearance and the last reading positions.
 use super::*;

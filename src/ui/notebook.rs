@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! A notebook is a single sheet with two independent selectors and a searchable chapter.
 use super::*;
 

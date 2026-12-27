@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! A small, deterministic reader for Whitaker's data, independent of the text being read.
 //! The complete WORDS engine has additional rules (enclitics, spelling variants, etc.).
 use anyhow::{Result, ensure};

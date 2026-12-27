@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // The only writable public route promotes the latest approved Neon snapshot.
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';

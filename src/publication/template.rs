@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Declarative opening layouts. The host owns window minimum sizes and chrome.
 use super::*;
 use crate::{desk::Kind, paint::Rect};

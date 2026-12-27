@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- The publishing identity keeps its existing privileges. This schema is for intake only.
 CREATE SCHEMA IF NOT EXISTS community;
 CREATE TABLE IF NOT EXISTS community.editors (

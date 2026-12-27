@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! Optional display boundaries within an edition's own passages.
 //! Neither byte offsets in the source nor the edition's citations change.
 use crate::packages::Passage;

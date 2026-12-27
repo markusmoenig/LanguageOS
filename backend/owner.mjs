@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import {execFileSync} from 'node:child_process';
 export function ownerURL(){
   const url=new URL(execFileSync('neon',['connection-string','main','--project-id','dark-block-93007912',

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 //! A publication indexes a single immutable edition. There is no second copy of
 //! the teaching text in the archive and no child receipt to keep in sync.
 mod template;

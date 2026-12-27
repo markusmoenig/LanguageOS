@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // First deployment only. Subsequent code deployments use npm run deploy.
 import {neon} from '@neondatabase/serverless';
 import {execFileSync} from 'node:child_process';

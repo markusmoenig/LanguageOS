@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import {neon} from '@neondatabase/serverless';
 import {handleAuthRequest,NEON_AUTH_SESSION_COOKIE_NAME,parseCookieValue} from '@neon/auth/server';
 import {Problem,parse,requireThat,submit,digest,limit} from './intake.mjs';
