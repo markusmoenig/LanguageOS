@@ -1,0 +1,48 @@
+name: LanguageOS macOS signing
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: languageos-mac-release
+  cancel-in-progress: false
+jobs:
+  mac:
+    if: github.repository == 'markusmoenig/LanguageOS' && github.ref == 'refs/heads/main'
+    environment: mac-release
+    runs-on: macos-15
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust for Apple silicon and Intel
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-apple-darwin,x86_64-apple-darwin
+          rustup override set stable
+      - name: Build universal LanguageOS with Sparkle and standalone executables
+        run: bash packaging/build-mac.sh
+      - name: Sign with Developer ID, notarize and verify
+        env:
+          LOS_MAC_P12: ${{ secrets.LOS_MAC_P12 }}
+          LOS_MAC_P12_PASSWORD: ${{ secrets.LOS_MAC_P12_PASSWORD }}
+          LOS_MAC_API_KEY: ${{ secrets.LOS_MAC_API_KEY }}
+          LOS_MAC_API_KEY_ID: ${{ secrets.LOS_MAC_API_KEY_ID }}
+          LOS_MAC_ISSUER: ${{ secrets.LOS_MAC_ISSUER }}
+          LOS_MAC_SPARKLE_KEY: ${{ secrets.LOS_MAC_SPARKLE_KEY }}
+        run: bash packaging/sign-mac.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LanguageOS-mac-universal
+          path: target/mac-dist/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LanguageOS-mac-portable
+          path: target/LanguageOS-macos-*.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

@@ -58,3 +58,6 @@ png = "0.18"
 
 [profile.dev]
 debug = 0
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(los_sparkle)'] }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>LanguageOS</string>
+<key>CFBundleIdentifier</key><string>org.languageos.desk</string>
+<key>CFBundleExecutable</key><string>LanguageOS</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>LanguageOS.icns</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>LSApplicationCategoryType</key><string>public.app-category.education</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>SUFeedURL</key><string>https://languageos.org/updates/mac/appcast.xml</string>
+<key>SUVerifyUpdateBeforeExtraction</key><true/>
+<key>SURequireFeedBundleIdentifier</key><true/>
+<key>SURequireSignedFeed</key><true/>
+<key>SUAllowsAutomaticUpdates</key><false/>
+</dict></plist>

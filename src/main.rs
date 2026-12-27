@@ -1,4 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
+#[cfg(not(los_sparkle))]
+mod desktop_update;
+#[cfg(los_sparkle)]
+#[path = "mac_update.rs"]
 mod desktop_update;
 use anyhow::{Context, Result};
 
