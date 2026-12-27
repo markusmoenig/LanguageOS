@@ -181,13 +181,15 @@ impl Update {
     }
 }
 
-// Offline release operation. Validate every candidate before signing.
-pub fn sign(key: &SigningKey, folder: Option<&Path>) -> Result<Vec<u8>> {
-    ensure!(
-        key.verifying_key().as_bytes() == KEY,
-        "Wrong desktop signing key"
-    );
-    let release = if let Some(dir) = folder {
+// Review the exact candidate bytes without loading the offline signing key.
+pub struct Candidates {
+    release: Release,
+    pub revision: String,
+}
+
+impl Candidates {
+    pub fn read(dir: &Path) -> Result<Self> {
+        let mut revision = None;
         let version = stable(env!("CARGO_PKG_VERSION"))?.to_string();
         let mut files = BTreeMap::new();
         for target in TARGETS {
@@ -198,11 +200,26 @@ pub fn sign(key: &SigningKey, folder: Option<&Path>) -> Result<Vec<u8>> {
             let mut zip = zip::ZipArchive::new(Cursor::new(&data))?;
             let mut source = String::new();
             zip.by_name("SOURCE.txt")?.read_to_string(&mut source)?;
+            let mut lines = source.lines();
             ensure!(
-                source
-                    .lines()
-                    .any(|l| l == format!("LanguageOS {version} {target}")),
+                lines.next() == Some(format!("LanguageOS {version} {target}").as_str()),
                 "Wrong release version or target for {target}"
+            );
+            let commit = lines
+                .next()
+                .and_then(|s| {
+                    s.strip_prefix(
+                        "Source (MPL 2.0) https://github.com/markusmoenig/LanguageOS/tree/",
+                    )
+                })
+                .context("Missing release source")?;
+            ensure!(
+                commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit()),
+                "Invalid source revision"
+            );
+            ensure!(
+                revision.get_or_insert_with(|| commit.to_owned()) == commit,
+                "Mixed source revisions at {target}"
             );
             files.insert(
                 target.to_owned(),
@@ -212,20 +229,42 @@ pub fn sign(key: &SigningKey, folder: Option<&Path>) -> Result<Vec<u8>> {
                 },
             );
         }
-        Some(Release { version, files })
-    } else {
-        None
-    };
-    let feed = Feed { schema: 1, release };
-    let signature = key.sign(&serde_json::to_vec(&feed)?).to_bytes().to_vec();
-    let bytes = serde_json::to_vec_pretty(&Signed { feed, signature })?;
-    select(
-        &bytes,
-        &key.verifying_key(),
-        &Version::new(0, 0, 0),
-        TARGETS[0],
-    )?;
-    Ok(bytes)
+        Ok(Self {
+            release: Release { version, files },
+            revision: revision.context("Missing revision")?,
+        })
+    }
+
+    pub fn sign(self, key: &SigningKey, previous: &[u8]) -> Result<Vec<u8>> {
+        ensure!(
+            key.verifying_key().as_bytes() == KEY,
+            "Wrong desktop signing key"
+        );
+        if let Some(last) = select(
+            previous,
+            &key.verifying_key(),
+            &Version::new(0, 0, 0),
+            TARGETS[0],
+        )? {
+            ensure!(
+                stable(&self.release.version)? > last.version,
+                "Bump the version before publishing another update"
+            );
+        }
+        let feed = Feed {
+            schema: 1,
+            release: Some(self.release),
+        };
+        let signature = key.sign(&serde_json::to_vec(&feed)?).to_bytes().to_vec();
+        let bytes = serde_json::to_vec_pretty(&Signed { feed, signature })?;
+        select(
+            &bytes,
+            &key.verifying_key(),
+            &Version::new(0, 0, 0),
+            TARGETS[0],
+        )?;
+        Ok(bytes)
+    }
 }
 
 #[cfg(test)]

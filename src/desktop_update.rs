@@ -226,7 +226,13 @@ fn install(bytes: &[u8], started: std::time::SystemTime) -> Result<()> {
     let saved = tempfile::NamedTempFile::new_in(dir)?.into_temp_path();
     fs::copy(&exe, &saved)?;
     saved.persist(&previous)?;
-    self_replace::self_replace(&staged)?;
+    if let Err(error) = self_replace::self_replace(&staged) {
+        // On Windows the running image can already have been moved aside.
+        if !exe.try_exists()? {
+            fs::rename(&previous, &exe).context("Failed to restore the previous executable")?;
+        }
+        return Err(error.into());
+    }
     Ok(())
 }
 
@@ -240,7 +246,11 @@ mod tests {
         let exe = env::current_exe().unwrap();
         let payload = b"verified replacement test fixture";
         if let Some(sandbox) = env::var_os(CHILD) {
-            assert_eq!(exe.parent().unwrap(), std::path::Path::new(&sandbox));
+            // current_exe may omit the verbatim path prefix on Windows.
+            assert_eq!(
+                exe.parent().unwrap().canonicalize().unwrap(),
+                std::path::Path::new(&sandbox)
+            );
             assert_eq!(exe.file_stem().unwrap(), "disposable");
             let modified = exe.metadata().unwrap().modified().unwrap();
             assert!(install(payload, modified + Duration::from_secs(1)).is_err());
