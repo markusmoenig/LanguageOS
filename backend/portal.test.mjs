@@ -146,6 +146,10 @@ test('one secure website origin for pages, authentication and uploads',async()=>
 test('desktop feed stays fresh and portable assets redirect only to the fixed release project',async()=>{
   const env={ORIGIN:'https://languageos.org',ASSETS:{fetch:()=>new Response(read('../docs/updates/stable.json'))}};
   const call=path=>portal.fetch(new Request(env.ORIGIN+'/updates/'+path),env);
+  const mac=await call('mac/LanguageOS-1.2.3.dmg');
+  assert.equal(mac.headers.get('location'),'https://github.com/markusmoenig/LanguageOS/releases/download/v1.2.3/LanguageOS-1.2.3.dmg');
+  assert.equal((await call('mac/appcast.xml')).headers.get('cache-control'),'no-store');
+  assert.equal((await call('mac/LanguageOS-other.dmg')).status,404);
   const index=await call('stable.json');
   assert.equal(index.headers.get('Cache-Control'),'no-store');
   assert.equal((await index.json()).feed.schema,1);

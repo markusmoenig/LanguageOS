@@ -23,6 +23,8 @@ For a first Latin lesson, [start with D’Ooge](#study-latin-for-beginners). For
 
 ### Desktop updates
 
+The [Download page](https://languageos.org/download) lists available builds. The universal Mac app for Apple silicon and Intel uses Sparkle to update the complete signed app. Drag LanguageOS from the disk image into Applications before running it. Choose **File → Check for Updates…** for a manual check.
+
 The portable builds for macOS (Apple silicon and Intel), Linux x64 and Windows x64 check for updates shortly after you open the Desk and every twelve hours while it stays open. Use [**File → Check for Updates…**](updates.png) any time. Builds from source only check when you ask and leave your checkout untouched.
 
 Accept the prompt to download a new version in the background. Wait for the verification message, then quit normally and reopen LanguageOS. The Desk saves first. Keep the extracted application in a folder you can write to. The previous executable stays beside it as `languageos.previous` or `languageos.exe.previous`. If you need to switch back, close LanguageOS, move the new executable aside and remove the `.previous` suffix from the backup. Library packages update separately.

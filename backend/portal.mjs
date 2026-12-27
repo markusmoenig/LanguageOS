@@ -128,12 +128,14 @@ export default {async fetch(request,env){
     }
     if(url.pathname.startsWith('/updates/')){
       requireThat(['GET','HEAD'].includes(request.method),'Unknown method.',405);
-      if(url.pathname==='/updates/stable.json'){
+      if(['/updates/stable.json','/updates/mac/appcast.xml'].includes(url.pathname)){
         const asset=await env.ASSETS.fetch(request);
         const response=new Response(asset.body,asset);
         response.headers.set('Cache-Control','no-store');
         return response;
       }
+      const dmg=/^\/updates\/mac\/LanguageOS-(\d+\.\d+\.\d+)\.dmg$/.exec(url.pathname);
+      if(dmg)return Response.redirect(`https://github.com/markusmoenig/LanguageOS/releases/download/v${dmg[1]}/LanguageOS-${dmg[1]}.dmg`,302);
       const asset=/^\/updates\/(v\d+\.\d+\.\d+)\/(LanguageOS-(?:macos-arm64|macos-x64|linux-x64|windows-x64)\.zip)$/.exec(url.pathname);
       requireThat(asset,'Unknown update path.',404);
       return Response.redirect('https://github.com/markusmoenig/LanguageOS/releases/download/'+asset[1]+'/'+asset[2],302);

@@ -4,24 +4,56 @@
 import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 const platforms = new Map([
-  ['macos-arm64','macOS · Apple silicon'], ['macos-x64','macOS · Intel'],
-  ['windows-x64','Windows · x64'], ['linux-x64','Linux · x64']
+  ['macos-arm64','Apple silicon ZIP'], ['macos-x64','Intel ZIP'],
+  ['windows-x64','Windows ZIP'], ['linux-x64','Linux ZIP']
 ]);
+function releasePage(page,tag,links){
+  if(!links.size)throw Error('No downloadable LanguageOS packages found');
+  page=page.replace(/<!-- status -->.*?<!-- \/status -->/,`Free desktop preview · ${tag}`)
+    .replace('class="btn" href="https://github.com/', 'class="outline" href="https://github.com/');
+  const portable=[];
+  for(const [platform,url] of links){
+    const label=platform==='mac'?'Universal DMG':platforms.get(platform);
+    if(platform.startsWith('macos-')){
+      portable.push(`<a download href="${url}">${label}</a>`);
+    }else{
+      page=page.replace(`<!-- ${platform} -->`,`<a download class="btn" href="${url}">${label} · ${tag}</a>`);
+    }
+  }
+  return page.replace('<!-- portable -->',portable.length?`<p class="mac-options">Standalone Mac builds · ${portable.join(' · ')}</p>`:'');
+}
+
+export async function macVersion(bytes,publicKey){
+  // Sparkle signs the XML bytes before its trailing signature comment.
+  const end=bytes.lastIndexOf('<!-- sparkle-signatures:');
+  const signature=/^<!-- sparkle-signatures:\nedSignature: ([A-Za-z0-9+/=]+)\nlength: (\d+)\n-->\s*$/.exec(bytes.subarray(end).toString());
+  const key=await crypto.subtle.importKey('raw',Buffer.from(publicKey.trim(),'base64'),'Ed25519',false,['verify']);
+  if(!signature||Number(signature[2])!==end||
+     !await crypto.subtle.verify('Ed25519',key,Buffer.from(signature[1],'base64'),bytes.subarray(0,end)))
+    throw Error('Invalid Mac feed signature');
+  const xml=bytes.subarray(0,end).toString();
+  if(!xml.includes('<sparkle:bundleIdentifier>org.languageos.desk</sparkle:bundleIdentifier>'))throw Error('Wrong Mac app');
+  if(!xml.includes('<item>'))return null;
+  const version=xml.match(/<sparkle:version>(\d+\.\d+\.\d+)<\/sparkle:version>/)?.[1];
+  if(!version||!xml.includes(`url="https://languageos.org/updates/mac/LanguageOS-${version}.dmg"`))throw Error('Wrong Mac download');
+  return version;
+}
+
 export function render(page,release) {
   if (!release) return page;
   const tag = release.tag_name;
   if (release.draft !== false || release.prerelease !== false || !/^v?\d+\.\d+\.\d+$/.test(tag)) throw Error('Expected a stable published release');
   const base = new URL(release.html_url);
   if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/tag\/v?\d+\.\d+\.\d+$/.test(base.href) || !base.href.endsWith('/'+tag)) throw Error('Unexpected release URL');
-  const links = [];
-  for (const [platform,label] of platforms) {
-    const name = 'LanguageOS-'+platform+'.zip';
-    const url = base.href.replace('/releases/tag/', '/releases/download/')+'/'+name;
-    const asset = release.assets.find(a => a.name===name && a.state==='uploaded' && a.size>0 && a.browser_download_url===url);
-    if (asset) links.push(`<a href="${url}">${label}</a>`);
+  const links = new Map();
+  function add(name,id){
+    const url=base.href.replace('/releases/tag/', '/releases/download/')+'/'+name;
+    const asset=release.assets.find(a=>a.name===name && a.state==='uploaded' && a.size>0 && a.browser_download_url===url);
+    if(asset)links.set(id,url);
   }
-  if (!links.length) throw Error('No downloadable LanguageOS packages found');
-  return page.replace(/<!-- releases -->[\s\S]*?<!-- \/releases -->/,`<p>Release ${tag}</p>${links.join('\n')}`);
+  add('LanguageOS-'+tag.replace(/^v/,'')+'.dmg','mac');
+  for(const platform of platforms.keys())add('LanguageOS-'+platform+'.zip',platform);
+  return releasePage(page,tag,links);
 }
 async function build() {
   const input=process.argv[2];
@@ -38,16 +70,26 @@ async function build() {
   const key=await crypto.subtle.importKey('raw',await readFile('data/updates.pub'),'Ed25519',false,['verify']);
   if(!await crypto.subtle.verify('Ed25519',key,Uint8Array.from(signed.signature),Buffer.from(JSON.stringify(signed.feed))))throw Error('Invalid desktop feed signature');
   const current=signed.feed.release;
-  let html=render(await readFile('docs/index.html','utf8'),release);
+  let html=await readFile('docs/index.html','utf8');
+  let downloads=render(await readFile('docs/download.html','utf8'),release);
+  const appcast=await readFile('docs/updates/mac/appcast.xml');
+  const mac=await macVersion(appcast,await readFile('packaging/mac-update-key.base64','utf8'));
+  if(!release && mac!==(current?.version??null))throw Error('Mac and portable releases must match');
   if(!release && current){
     if(!/^\d+\.\d+\.\d+$/.test(current.version))throw Error('Expected a stable version');
-    const links=[...platforms].map(([id,label])=>{
+    const links=new Map([['mac',`/updates/mac/LanguageOS-${mac}.dmg`]]);
+    for(const id of platforms.keys()){
       if(!current.files[id])throw Error('Incomplete desktop release');
-      return `<a href="/updates/v${current.version}/LanguageOS-${id}.zip">${label}</a>`;
-    });
-    html=html.replace(/<!-- releases -->[\s\S]*?<!-- \/releases -->/,`<p>Release v${current.version}</p>${links.join('\n')}`);
+      links.set(id,`/updates/v${current.version}/LanguageOS-${id}.zip`);
+    }
+    downloads=releasePage(downloads,'v'+current.version,links);
   }
-  await mkdir('target/site/updates',{recursive:true});
+  const desktop=downloads.split('<!-- desktop start -->')[1]?.split('<!-- desktop end -->')[0];
+  if(!desktop)throw Error('Missing desktop download section');
+  html=html.replace('<!-- desktop downloads -->',desktop);
+  await mkdir('target/site/updates/mac',{recursive:true});
+  await writeFile('target/site/updates/mac/appcast.xml',appcast);
+  await writeFile('target/site/download.html',downloads);
   await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
   await mkdir('target/site',{recursive:true});
   for(const name of ['contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])

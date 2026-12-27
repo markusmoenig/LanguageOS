@@ -64,7 +64,7 @@ D’Ooge’s **Latin for Beginners** brings its [lessons, exercises, dictionarie
 
 ## Try LanguageOS
 
-LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.org/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). The desktop prototype supports macOS, Windows and Linux. Public desktop downloads are in preparation. The [portable builds](documentation/guide.md#desktop-updates) check for new versions and let you finish your reading before installing an update.
+LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.org/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). The desktop prototype supports macOS, Windows and Linux. The [Download page](https://languageos.org/download) offers the source ZIP while we prepare the first public builds. The [portable builds](documentation/guide.md#desktop-updates) check for new versions and let you finish your reading before installing an update.
 
 We plan to offer a free iPad version at 1.0 and are exploring e-ink readers.
 

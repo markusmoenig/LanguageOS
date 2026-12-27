@@ -16,7 +16,7 @@ The website lives in `docs/`. All project guides and screenshots live in `docume
 
 [LanguageOS checks](../.github/workflows/checks.yml) runs the Rust checks on Linux, tests the Library and contributor portal, builds the website and checks the Worker bundle on pushes to main and pull requests. Jobs use read-only repository access. No production credentials are needed.
 
-Run [Desktop test builds](https://github.com/markusmoenig/LanguageOS/actions/workflows/desktop.yml) manually for macOS on Apple silicon and Intel, Linux x64 and Windows x64. The [workflow](../.github/workflows/desktop.yml) creates test binaries and includes the Gentium font licence. Extract the artifact and its inner ZIP into a writable folder. The artifacts expire after seven days. The builds include the [portable updater](guide.md#desktop-updates). The workflow has no release key and does not publish a release, sign with a platform certificate or notarize the binaries.
+Run [Desktop test builds](https://github.com/markusmoenig/LanguageOS/actions/workflows/desktop.yml) manually for macOS on Apple silicon and Intel, Linux x64 and Windows x64. The [workflow](../.github/workflows/desktop.yml) creates test binaries and includes the Gentium font licence. Extract the artifact and its inner ZIP into a writable folder. Portable ZIPs expire after seven days, the Mac disk image after fourteen. The Mac job uses [Developer ID signing](#mac-signing). Windows and Linux have no platform signing step. The workflow does not publish a release.
 
 ## Deployment and credentials
 
@@ -59,28 +59,40 @@ The [initial setup](../backend/portal-setup.mjs) created the [community tables](
 
 See [editor access](contributing.md#editor-access) for reading feedback and granting reviewers. Commercial sales and automatic desktop release builds remain planned.
 
+### Mac signing
+
+The [Mac job](../.github/workflows/desktop.yml) runs on `main` as part of **Desktop test builds**. It produces a universal application for macOS 12 or later, a stapled DMG, a signed Sparkle appcast and two notarized standalone executables in the portable ZIPs. The bundle uses [Sparkle](https://sparkle-project.org/documentation/) for manual and automatic checks. It never uses the standalone binary replacement code.
+
+The `mac-release` GitHub environment permits only the `main` branch. Treat changes to the workflow and packaging scripts as privileged. The signing step imports the Developer ID Application certificate into a temporary keychain on a GitHub-hosted Mac and submits both the DMG and the standalone binaries to Apple. A failure stops artifact upload. Store these values as environment secrets only.
+
+- `LOS_MAC_P12` and `LOS_MAC_P12_PASSWORD` hold the base64-encoded signing identity and its password.
+- `LOS_MAC_API_KEY`, `LOS_MAC_API_KEY_ID` and `LOS_MAC_ISSUER` hold the base64-encoded Apple API key, its ID and issuer.
+- `LOS_MAC_SPARKLE_KEY` is the LanguageOS Sparkle private key. Back up `.local/sparkle.key` securely offline. Its public counterpart is [mac-update-key.base64](../packaging/mac-update-key.base64). Keep the same Sparkle key when renewing Developer ID.
+
 ### Public desktop downloads
 
-The [stable feed](https://languageos.org/updates/stable.json) starts with a signed empty release. Until the first release the website offers the browser sample. Both the Rust client and the site builder verify the feed against [the desktop public key](../data/updates.pub). Keep the matching private key in `.local/updates.key` with owner-only access, backed up securely offline. Never put it in Git, the website, GitHub Actions or the Library publisher.
+The [stable feed](https://languageos.org/updates/stable.json) starts with a signed empty release. Until the first release the [Download page](https://languageos.org/download) offers the source ZIP and browser sample. The signed [Mac feed](https://languageos.org/updates/mac/appcast.xml) also starts empty. Both the Rust client and the site builder verify the feed against [the desktop public key](../data/updates.pub). Keep the matching private key in `.local/updates.key` with owner-only access, backed up securely offline. Never put it in Git, the website, GitHub Actions or the Library publisher.
 
-1. Set a new stable Cargo version, update the lockfile, commit and run **Desktop test builds** on that commit. Check the four jobs and their source SHA. Download the four artifacts, for example with the following commands.
+1. Set a new stable Cargo version, update the lockfile, commit and run **Desktop test builds** on that commit. Check all jobs and their source SHA. Download the four artifacts, for example with the following commands.
 
 ```sh
 gh run download "$RUN_ID" --dir ".local/builds/$RUN_ID"
+(cd ".local/builds/$RUN_ID/LanguageOS-mac-universal" && shasum -a256 -c SHA256SUMS.txt)
 mkdir -p ".local/candidates/$RUN_ID"
 cp .local/builds/"$RUN_ID"/*/LanguageOS-*.zip ".local/candidates/$RUN_ID/"
 cargo run --locked --example update_feed -- --check ".local/candidates/$RUN_ID"
 ```
 
-2. Test the builds and complete platform signing and notarization as appropriate before final packaging. Preserve the executable, `LICENSE`, `SOURCE.txt` and `Gentium-OFL.txt` at ZIP root. The updater targets the standalone executable. An Apple application bundle needs its own distribution mechanism.
-3. Attach the final `LanguageOS-macos-arm64.zip`, `LanguageOS-macos-x64.zip`, `LanguageOS-linux-x64.zip` and `LanguageOS-windows-x64.zip` to a GitHub release tagged `vX.Y.Z` at the tested commit. Check the final ZIPs again. Publish the release and verify that the four public assets match those bytes. The GitHub release workflow produces a website preview artifact only.
+2. Test the builds. Check the stapled ticket and assess the disk image with Gatekeeper. Preserve the executable, `LICENSE`, `SOURCE.txt` and `Gentium-OFL.txt` at ZIP root. The updater targets the standalone executable. Sparkle updates the app from the disk image.
+3. Attach the final `LanguageOS-X.Y.Z.dmg`, `LanguageOS-macos-arm64.zip`, `LanguageOS-macos-x64.zip`, `LanguageOS-linux-x64.zip` and `LanguageOS-windows-x64.zip` to a GitHub release tagged `vX.Y.Z` at the tested commit. Check the final ZIPs again. Publish the release and verify that the five public assets match those bytes. The GitHub release workflow produces a website preview artifact only.
 4. Sign the exact final archives locally. Set `REVISION` to the reviewed 40-character commit SHA. Signing checks the source revision, version and target across all four builds and refuses to reuse a published version.
 
 ```sh
+cp ".local/builds/$RUN_ID/LanguageOS-mac-universal/appcast.xml" docs/updates/mac/appcast.xml
 cargo run --locked --example update_feed -- --sign ".local/candidates/$RUN_ID" "$REVISION"
 node tools/build-site.mjs
 ```
 
-5. Review and commit `docs/updates/stable.json`. Deploy the website Worker using the commands above with the default site build. The same signed index provides the website download links and the app update. Verify with `cargo run --locked --example update_feed -- --check-live` and test an upgrade from the preceding portable release. Keep old assets available. Correct a bad release with a higher version.
+5. Review and commit both `docs/updates/stable.json` and `docs/updates/mac/appcast.xml`. Deploy the website Worker using the commands above with the default site build. The build verifies both feed signatures and requires matching versions. The Worker routes `/updates/mac/LanguageOS-X.Y.Z.dmg` to the same GitHub release as the ZIPs. Verify with `cargo run --locked --example update_feed -- --check-live` and test an upgrade from the preceding portable release. Keep old assets available. Correct a bad release with a higher version.
 
 The Worker redirects `/updates/vX.Y.Z/LanguageOS-<platform>.zip` to the corresponding release asset in `markusmoenig/LanguageOS`. For a website preview only, pass a saved GitHub release response to `node tools/build-site.mjs`. This previews links without changing the signed feed.

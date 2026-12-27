@@ -22,7 +22,21 @@ try{
     await p.click('#viewer button');
   }
   await p.locator('#features').screenshot({path:'../target/features.png'});
-  assert.match(await p.innerText('#downloads'),/iPad/);
+  assert.deepEqual(await p.locator('#platforms .platforms h3').allTextContents(),['macOS','Windows','Linux']);
+  assert.match(await p.innerText('#platforms .devices'),/iPad.*E-ink/s);
+  const desktopInfo=await p.innerText('#platforms .platforms');
+  await p.locator('#platforms').screenshot({path:'../target/platforms.png'});
+  const feedback=await p.locator('#feedback').boundingBox(), platforms=await p.locator('#platforms').boundingBox();
+  assert.ok(feedback.y>=platforms.y+platforms.height);
+  await p.click('nav a[href="/download"]');
+  assert.equal(new URL(p.url()).pathname,'/download');
+  await p.waitForSelector('#downloads a[href$="main.zip"]');
+  assert.equal(await p.innerText('#downloads .platforms'),desktopInfo);
+  await p.screenshot({path:'../target/download.png'});
+  await p.setViewportSize({width:375,height:810});
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375);
+  await p.screenshot({path:'../target/download-mobile.png'});
+  await p.setViewportSize({width:1380,height:950});
   await p.click('nav a[href="/library"]');
   await p.waitForSelector('.resource');
   const library=await p.evaluate(async()=> (await (await fetch('/api/catalog')).json()).catalog.resources);
@@ -92,9 +106,8 @@ try{
   await p.screenshot({path:'../target/mobile.png'});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375);
   for(const [endpoint,expected] of [['auth/get-session',200],['queue',401],['submissions',401]]){
-    const response=await p.request.get(url+'/api/'+endpoint);
-    console.log(endpoint,response.status());
-    assert.equal(response.status(),expected);
+    const status=await p.evaluate(async path=>(await fetch('/api/'+path)).status,endpoint);
+    assert.equal(status,expected);
   }
   await p.route('**/api/feedback',route=>route.fulfill({json:{sent:true}}));
   await p.fill('#message','Browser fixture');

@@ -16,14 +16,14 @@
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="/"><img src="/book.svg" width="37" height="36" alt="">LanguageOS</a>
-<a href="#features">Features</a><a href="/library">Library</a><a href="#downloads">Platforms</a><a href="#feedback">Feedback</a>
-<a class="outline" href="#community">Community ↓</a></nav></header>
+<a href="#features">Features</a><a href="/library">Library</a><a href="#community">Community</a><a href="#feedback">Feedback</a>
+<a class="outline" href="/download">Download</a></nav></header>
 <main>
 <section class="hero wrap">
 <div><a class="eyebrow" href="https://github.com/markusmoenig/LanguageOS"><i></i> Free and open source ↗</a>
 <h1>A reading desk for <em>any language.</em></h1>
 <p>Keep your texts, translations, dictionaries, grammars and notebooks open together. Explore a shared Library and help it grow in your language.</p>
-<div class="actions"><a class="btn" href="#read">Try a passage <span>↓</span></a><a href="#downloads">Desktop app</a></div>
+<div class="actions"><a class="btn" href="#read">Try a passage <span>↓</span></a><a href="/download">Download LanguageOS</a></div>
 </div>
 <figure><button type="button" id="enlarge" aria-label="Enlarge the Desk screenshot"><img id="shot" src="/white-watchword.png" width="1600" height="1000" alt="White’s Lesson 76 beside Xenophon’s dictionary entry, the Greek alphabet and a linked quotation"><span>↗</span></button>
 <figcaption><div class="tabs" id="scenes"><button aria-pressed="true">Script guide</button><button aria-pressed="false">Notebook</button><button aria-pressed="false">Parallel reading</button></div></figcaption>
@@ -79,6 +79,11 @@
 <!-- /catalog -->
 <a id="more" href="/library" hidden>See all results →</a>
 </section>
+<section class="wrap block desktop-downloads" id="platforms" aria-labelledby="desktop-title">
+<div class="eyebrow">Desktop</div>
+<h2 id="desktop-title">Download LanguageOS</h2>
+<!-- desktop downloads -->
+</section>
 <section class="wrap duo" id="community">
 <div><div class="eyebrow">Community</div>
 <h2>Bring your language to the Desk.</h2>
@@ -93,22 +98,14 @@
 <p>Improve how the Desk displays a script, finds words or handles the way you type.</p>
 </div>
 </section>
-<div class="lower"><div class="wrap duo">
-<section id="downloads"><div class="eyebrow">Platforms</div><h2>Where can I use LanguageOS?</h2>
-<h3>Mac, Windows and Linux</h3>
-<p>The desktop prototype runs on macOS (Apple silicon and Intel), Windows x64 and Linux x64. <a href="https://github.com/markusmoenig/LanguageOS/blob/main/documentation/guide.md#try-it">Run it from source ↗</a></p>
-<!-- releases --><p class="notice">Public desktop builds aren’t available yet. The <a href="#read">reading sample</a> works here without an installation.</p><!-- /releases -->
-<h3>iPad</h3><p>We plan to release a free iPad version when LanguageOS reaches 1.0.</p>
-<h3>E-ink readers</h3><p>We’re exploring how the Desk could work on e-ink screens. We’d love to hear <a href="#feedback">which reader you use</a>.</p>
-<p>LanguageOS is free and open source under the <a href="https://github.com/markusmoenig/LanguageOS/blob/main/LICENSE">Mozilla Public License 2.0</a>. Each Library edition has its own terms.</p>
-</section>
-<section id="feedback"><div class="eyebrow">Early feedback</div><h2>What would help you read?</h2>
+<div class="lower"><section class="wrap duo" id="feedback">
+<div><div class="eyebrow">Early feedback</div><h2>What would help you read?</h2></div>
 <form id="feedbackForm"><label for="message">Tell us what you study, what got in the way or which book you’d like next.</label>
 <textarea id="message" name="message" rows="4" required minlength="5" maxlength="1800" placeholder="I’m reading…"></textarea>
 <input name="website" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
 <small>Visible only to the editors. Please leave out personal details.</small>
 <div class="actions"><button class="btn">Send feedback</button><span role="status"></span></div></form>
-</section></div></div>
+</section></div>
 </main>
 <footer class="wrap"><a class="brand" href="/">LanguageOS</a><a href="https://github.com/markusmoenig/LanguageOS">GitHub</a><a href="/contribute">Contributor account</a><a href="/privacy">Privacy &amp; credits</a></footer>
 </body></html>
