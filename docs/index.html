@@ -16,7 +16,7 @@
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="/"><img src="/book.svg" width="37" height="36" alt="">LanguageOS</a>
-<a href="#read">Try a passage</a><a href="#library">Library</a><a href="#feedback">Feedback</a>
+<a href="#features">Features</a><a href="/library">Library</a><a href="#downloads">Platforms</a><a href="#feedback">Feedback</a>
 <a class="outline" href="#community">Community ↓</a></nav></header>
 <main>
 <section class="hero wrap">
@@ -30,6 +30,27 @@
 </figure>
 </section>
 <dialog id="viewer"><button class="outline">Close ×</button><img alt=""></dialog>
+<section id="features" class="wrap block">
+<div class="eyebrow">Features</div>
+<h2>What’s on your Desk?</h2>
+<div class="reading-feature">
+<div><h3>Texts and translations</h3>
+<p>Open a book from the <a href="/library">Library</a> or bring your own text. Read the original beside one translation or several. Linked readers keep the same passage in view as you scroll.</p>
+<h3>Highlights and references</h3>
+<p>Mark a sentence, annotate it in place, or copy its title, reference and exact words into a message. Each book uses its own numbering system.</p>
+<blockquote>De bello Gallico &nbsp;·&nbsp; Caes. Gal. 1.1.1 &nbsp;·&nbsp; “Gallia est omnis divisa in partes tres”</blockquote></div>
+<button class="zoom" aria-label="Enlarge the linked readers"><img loading="lazy" src="/widget-parallel.png" alt="The opening of Caesar’s Gallic War in Latin and English, aligned by section"></button>
+</div>
+<div class="features">
+<article><button class="zoom" aria-label="Enlarge the dictionary and grammar"><img loading="lazy" src="/widget-references.png" alt="A Latin dictionary lookup and the corresponding grammar table on the Desk"></button>
+<h3>Dictionaries and grammars</h3><p>Select a word to look it up. Compare dictionaries in different languages, open a grammar at the relevant rule or keep an alphabet chart in sight as you learn a script.</p></article>
+<article><button class="zoom" aria-label="Enlarge the Notebook"><img loading="lazy" src="/widget-notebook.png" alt="A Notebook chapter with the reader’s own writing and linked passages from Caesar, a dictionary and a grammar"></button>
+<h3>Notebooks</h3><p>Write at length, organize chapters and search your notes. Drag a quotation, table or diagram onto the page. Click its reference to return to the source.</p></article>
+<article><button class="zoom" aria-label="Enlarge the sticky note"><img loading="lazy" src="/widget-sticky.png" alt="A complete Latin declension table clipped to a movable sticky note"></button>
+<h3>Sticky notes</h3><p>Keep a declension beside the sentence you’re working on. Drag a table onto the Desk or write a reminder directly on a note. Move and resize it wherever you need it.</p></article>
+</div>
+<p class="feature-end">Save a different layout for each project. Choose a Desk surface, adjust each window’s type size and keep installed books with you offline. <a href="https://github.com/markusmoenig/LanguageOS/blob/main/documentation/guide.md">Explore the Desk guide ↗</a></p>
+</section>
 <div class="desk" id="read">
 <section class="wrap">
 <div class="eyebrow">The reading room</div>
@@ -45,12 +66,16 @@
 <section class="wrap block" id="library">
 <div class="eyebrow">The Library</div><h2>A Library that grows with you.</h2>
 <p>Bring your own texts or explore the first collections in Latin and Ancient Greek. Choose the language you study and the one you prefer for explanations. Installed books work offline without an account.</p>
-<div class="tools"><input type="search" id="search" aria-label="Search the Library" placeholder="Title, author or translator">
+<div class="actions"><a class="btn" id="browse" href="/library">Browse the full Library →</a></div>
+<!-- catalog -->
+<div class="tools"><input type="search" id="search" aria-label="Search the Library" placeholder="Title, author, translator or language">
 <label>Study <select id="study"><option value="">Any language</option></select></label>
 <label>Read in <select id="output"><option value="">Any language</option></select></label></div>
-<div class="bar"><div class="tabs" id="kinds"><button data-kind="book" aria-pressed="true">Books</button><button data-kind="dictionary" aria-pressed="false">Dictionaries</button><button data-kind="grammar" aria-pressed="false">Grammars</button></div>
+<div class="bar"><div class="tabs" id="kinds"><button data-kind="book" aria-pressed="true">Books</button><button data-kind="dictionary" aria-pressed="false">Dictionaries</button><button data-kind="grammar" aria-pressed="false">Grammars</button><button hidden data-kind="script" aria-pressed="false">Script guides</button></div>
 <small id="count" role="status"></small></div><div id="shelf">Opening the Library…</div>
-<button class="outline" id="more" hidden>Show more</button>
+<button class="outline" id="reset" hidden>Clear filters</button>
+<!-- /catalog -->
+<a id="more" href="/library" hidden>See all results →</a>
 </section>
 <section class="wrap duo" id="community">
 <div><div class="eyebrow">Community</div>
@@ -67,9 +92,12 @@
 </div>
 </section>
 <div class="lower"><div class="wrap duo">
-<section id="downloads"><div class="eyebrow">The desktop app</div><h2>Make the Desk yours.</h2>
-<p>Give each language its own Desk. Keep a script guide beside your first story or compare three translations side by side. Drag a passage into your Notebook and its reference brings you back to the book.</p>
+<section id="downloads"><div class="eyebrow">Platforms</div><h2>Where can I use LanguageOS?</h2>
+<h3>Mac, Windows and Linux</h3>
+<p>The desktop prototype runs on macOS (Apple silicon and Intel), Windows x64 and Linux x64. <a href="https://github.com/markusmoenig/LanguageOS/blob/main/documentation/guide.md#try-it">Run it from source ↗</a></p>
 <!-- releases --><p class="notice">Public desktop builds aren’t available yet. The <a href="#read">reading sample</a> works here without an installation.</p><!-- /releases -->
+<h3>iPad</h3><p>We plan to release a free iPad version when LanguageOS reaches 1.0.</p>
+<h3>E-ink readers</h3><p>We’re exploring how the Desk could work on e-ink screens. We’d love to hear <a href="#feedback">which reader you use</a>.</p>
 <p>LanguageOS is free and open source under the <a href="https://github.com/markusmoenig/LanguageOS/blob/main/LICENSE">Mozilla Public License 2.0</a>. Each Library edition has its own terms.</p>
 </section>
 <section id="feedback"><div class="eyebrow">Early feedback</div><h2>What would help you read?</h2>

@@ -531,6 +531,31 @@ mod tests {
                 let pixels = buf.slice(..).get_mapped_range()?;
                 assert!(pixels.as_chunks::<4>().0.iter().any(|p| p[0] < 60));
 
+                // Capture the website's close-ups from the same live frames as the Desk.
+                if readme {
+                    let capture = |name: &str, x: u32, y: u32, w: u32, h: u32| -> Result<()> {
+                        let file = std::fs::File::create(format!("target/widget-{name}.png"))?;
+                        let mut png = png::Encoder::new(std::io::BufWriter::new(file), w, h);
+                        png.set_color(png::ColorType::Rgba);
+                        let mut frame = Vec::with_capacity((w * h * 4) as usize);
+                        for row in y..y + h {
+                            let offset = ((row * width + x) * 4) as usize;
+                            frame.extend_from_slice(&pixels[offset..offset + (w * 4) as usize]);
+                        }
+                        png.write_header()?.write_image_data(&frame)?;
+                        Ok(())
+                    };
+                    match view {
+                        "readings" => capture("notebook", 1378, 108, 1340, 1470)?,
+                        "clippings" => {
+                            capture("sticky", 1924, 748, 954, 1014)?;
+                            capture("references", 1082, 118, 850, 1560)?;
+                        }
+                        "parallel" => capture("parallel", 0, 120, 3840, 1368)?,
+                        _ => (),
+                    }
+                }
+
                 let path = if readme {
                     let name = match view {
                         "readings" => "caesar-desk",

@@ -158,3 +158,18 @@ test('desktop feed stays fresh and portable assets redirect only to the fixed re
   assert.equal((await call('v1.0.0/other.zip')).status,404);
   assert.equal((await call('v1.0.0/LanguageOS-linux-x64.zip/extra')).status,404);
 });
+
+test('public downloads only proxy immutable Library packages',async()=>{
+  const path='/packages/'+'a'.repeat(64)+'.losbook.zip';
+  const env={ORIGIN:'https://languageos.org',PUBLIC_LIBRARY:{fetch:(url,options)=>{
+    assert.equal(url,'https://library'+path);
+    return new Response(options.method==='HEAD'?null:'archive',{headers:{'Content-Type':'application/zip'}});
+  }}};
+  const get=(path,method='GET')=>portal.fetch(new Request(env.ORIGIN+path,{method}),env);
+  const downloaded=await get(path+'?test');
+  assert.equal(downloaded.headers.get('Content-Disposition'),'attachment');
+  assert.equal(await downloaded.text(),'archive');
+  assert.equal((await get(path,'HEAD')).status,200);
+  assert.equal((await get(path,'POST')).status,405);
+  assert.equal((await get('/packages/draft.losbook.zip')).status,404);
+});

@@ -21,9 +21,10 @@ $('#scenes').onclick=e=>{
   $('#shot').src='/'+file+'.png';
   $('#shot').alt=description;
 };
-$('#enlarge').onclick=()=>{
-  $('#viewer img').src=$('#shot').src;
-  $('#viewer img').alt=$('#shot').alt;
+for(const button of document.querySelectorAll('#enlarge,.zoom'))button.onclick=()=>{
+  const image=button.querySelector('img');
+  $('#viewer img').src=image.src;
+  $('#viewer img').alt=image.alt;
   $('#viewer').showModal();
 };
 $('#viewer').onclick=()=>$('#viewer').close();
@@ -90,47 +91,7 @@ function sampler(works){
 }
 fetch('/samples.json').then(r=>r.json()).then(sampler).catch(()=>$('#sampleStatus').textContent='The sample could not load. Reload to try again.');
 
-async function shelf(){
-  const {catalog}=await (await fetch('/api/catalog')).json();
-  const all=catalog.resources.map(r=>r.meta);
-  const list=$('#shelf'),study=$('#study'),inLang=$('#output'),find=$('#search');
-  const subject=m=>m.language.split(' → ')[0];
-  const output=m=>m.kind==='translation'?m.language:m.language.split(' → ')[1];
-  const originals=all.filter(m=>m.kind!=='translation');
-  for(const [select,values] of [[study,originals.map(subject)],[inLang,all.map(output)]]){
-    for(const value of [...new Set(values.filter(Boolean))].sort())select.add(new Option(value,value));
-  }
-  let kind='book',max=5;
-  const match=m=>[m.title,m.author,m.translator,m.language,...(m.aliases||[])].join(' ').toLowerCase().includes(find.value.toLowerCase().trim());
-  function paint(){
-    const shown=[];
-    for(const original of originals){
-      if(original.kind!==kind||study.value&&study.value!==subject(original))continue;
-      const primary=match(original);
-      const children=all.filter(m=>m.kind==='translation'&&m.work===original.work&&(!m.translated_from||m.translated_from===original.id)&&
-        (!inLang.value||output(m)===inLang.value)&&(primary||match(m)));
-      if(!children.length&&(!primary||inLang.value&&output(original)!==inLang.value))continue;
-      const row=node('div',null,'resource');
-      const title=node('div',original.title);
-      title.append(node('small',original.author));
-      row.append(title,node('span',original.language),node('small',original.license));
-      for(const tr of children)row.append(node('small',tr.language+' · '+tr.title+' · '+tr.translator,'trans'));
-      shown.push(row);
-    }
-    list.replaceChildren(...shown.slice(0,max));
-    if(!shown.length)list.append(node('p','No matching editions. Try clearing one of the filters.'));
-    $('#count').textContent=shown.length+' results';
-    $('#more').hidden=max>=shown.length;
-  }
-  $('#more').onclick=()=>{max+=10;paint();};
-  for(const input of [study,inLang,find])input.oninput=()=>{max=5;paint();};
-  $('#kinds').onclick=e=>{
-    if(!e.target.dataset.kind)return;
-    choose(e.currentTarget,e.target);kind=e.target.dataset.kind;max=5;paint();
-  };
-  paint();
-}
-shelf().catch(()=>$('#shelf').textContent='Library unavailable. Please try again shortly.');
+import './library.js';
 $('#feedbackForm').onsubmit=async e=>{
   e.preventDefault();
   const f=e.currentTarget,status=f.querySelector('span'),send=f.querySelector('button');

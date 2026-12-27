@@ -80,3 +80,59 @@ footer{padding:2.3rem 0}footer .brand{font-size:1.5rem}
 #status{position:sticky;top:.6rem;z-index:2;background:#f7e8c9;padding:.8rem 1rem;border-radius:6px;max-width:none;color:var(--ink)}#status:empty{display:none}
 @media(max-width:940px){.hero{grid-template-columns:1fr;gap:2rem}.hero p{max-width:54ch}.hero h1{max-width:15ch}.duo{grid-template-columns:1fr;gap:3.5rem}nav a:not(.brand,.outline){order:2}.brand{font-size:1.65rem}nav{justify-content:space-between;gap:1rem}nav .brand{flex:1 1 54%}}
 @media(max-width:680px){.hero{padding:2.3rem 0}h1{font-size:clamp(2.45rem,11vw,3.9rem)}.hero p{font-size:1.1rem}nav .outline{font-size:.8rem;padding:.55rem .65rem}nav .brand{font-size:1.55rem;gap:.35rem}nav .brand img{width:28px}.tabs,#scenes{font-size:.82rem;gap:.85rem}.actions{gap:1rem}.page .grid,.resource{grid-template-columns:1fr}#verses button{grid-template-columns:1rem 1fr;padding:.7rem;gap:.4rem;font-size:1.1rem}#verses button span:last-child{grid-column:2}.tools input{flex-basis:100%}#scenes{font-size:.76rem}.end small{max-width:100%}.resource{gap:.25rem}.bar{margin-top:1.25rem}footer{font-size:.8rem}.wrap{width:91%}}
+
+/* Widget plates from the desktop renderer */
+#features{border-top:1px solid var(--rule);max-width:1200px}
+#features h3,#downloads h3{margin-top:1.35rem}
+.reading-feature,.features,.edition-layout{display:grid;gap:clamp(1.35rem,3vw,3rem)}
+.reading-feature{grid-template-columns:1fr 1.7fr;align-items:center}
+.features{grid-template-columns:.65fr 1.09fr 1.12fr;margin:3rem 0 2rem}
+.features article,.edition-layout>*{min-width:0}
+#features blockquote{font:1.07rem/1.5 var(--serif);margin:1.2rem 0 0;color:var(--rust);padding-left:1rem;border-left:2px solid #c58969}
+.zoom{display:block;cursor:zoom-in;width:100%;overflow:hidden;border-radius:7px;box-shadow:0 4px 12px #41200a18}
+.zoom:hover{outline:2px solid #bfae97;outline-offset:3px}
+.zoom img{display:block;width:100%}
+.feature-end{border-top:1px solid var(--rule);padding-top:1.5rem;margin:0;max-width:100%}
+#viewer{width:fit-content;max-width:96vw;max-height:96vh}
+#viewer img{max-width:min(94vw,1680px);width:auto;height:auto;max-height:84vh;object-fit:contain}
+#downloads a[href$=".zip"]{margin:.45rem .35rem .1rem 0}
+nav [aria-current]{color:var(--rust);text-decoration:underline}
+#kinds small{font-size:.8rem;margin-left:.25rem;font-variant-numeric:tabular-nums}
+#catalog h1,#edition h1{font-size:clamp(2.4rem,5vw,4.5rem);margin:.7rem 0 1rem;letter-spacing:-.045em}
+#library{min-height:62vh;overflow-wrap:anywhere}
+#library+footer{border-top:1px solid var(--rule)}
+#catalog #inventory{max-width:78ch}
+.resource div a{color:var(--ink);font:inherit}
+.resource a{text-decoration:none}
+.resource a:hover,.resource a:focus-visible{color:var(--rust);text-decoration:underline}
+.resource div small{font-family:system-ui,sans-serif;line-height:1.5}
+#reset{margin-right:1.25rem}
+#edition .back{display:inline-block;margin-bottom:2.5rem}
+#edition .eyebrow{margin-top:1.8rem}
+.edition-layout{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);margin-top:2rem}
+.edition-layout aside{border-left:1px solid var(--rule);padding-left:clamp(1.2rem,3vw,3rem)}
+#edition blockquote{font:1.4rem/1.6 var(--serif);background:var(--cream);padding:1.4rem 1.65rem;margin:.65rem 0 1.6rem;border-left:2px solid #c58969}
+#edition dt{font-size:.8rem;color:var(--muted);margin-top:.88rem}
+#edition dd{margin:.16rem 0 0}
+#edition .hint{font-size:.88rem}
+.related{display:block;padding:.72rem 0;border-bottom:1px solid var(--rule)}
+@media(max-width:940px){
+  .reading-feature{grid-template-columns:1fr}
+  .features{gap:1.2rem;grid-template-columns:.7fr 1fr 1fr}
+  .features p{font-size:.93rem}
+  #features p{max-width:100%}
+}
+@media(max-width:700px){
+  .features,.edition-layout{grid-template-columns:1fr}
+  .features{gap:2.3rem;margin-top:2.3rem}
+  .features .zoom{width:fit-content;margin:auto}
+  .features .zoom img{max-height:22rem;width:auto;max-width:100%}
+  .features p{font-size:1rem}
+  #edition aside{padding:.8rem 0 0;border-left:0;border-top:1px solid var(--rule)}
+  #edition blockquote{font-size:1.19rem;padding:1rem}
+  .tools label{flex-wrap:wrap}
+  .tools select{max-width:100%}
+  nav{font-size:.82rem;gap:.8rem}
+  nav .brand{flex-basis:48%}
+  nav a.outline{font-size:.76rem}
+}

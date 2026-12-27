@@ -8,7 +8,7 @@ LanguageOS brings that desk to your computer. Keep your texts, translations, dic
 
 [![A Latin Desk with Caesar open alongside a notebook, Whitaker’s dictionary, Bennett’s grammar and two sticky notes](documentation/caesar-desk.png)](documentation/caesar-desk.png)
 
-[Try a passage in your browser](https://languageos.org/#read) · [Browse the Library](https://languageos.org/#library) · [Explore the desktop prototype](documentation/guide.md#try-it)
+[Try a passage in your browser](https://languageos.org/#read) · [Browse the Library](https://languageos.org/library) · [Explore the desktop prototype](documentation/guide.md#try-it)
 
 ## Leave everything open
 
@@ -17,6 +17,8 @@ Give each project its own Desk. Keep one for learning a new script, another for 
 Arrange the windows as you like. Give the original more space, make the Greek type a little larger and tuck a dictionary into the corner. Choose [Light Oak](documentation/light-oak.png), [Dark Leather](documentation/dark-leather.png) or the quieter [Scholar](documentation/sticky-scholar.png) theme. Come back tomorrow and pick up where you left off.
 
 ## Books that work together
+
+[Browse the full Library](https://languageos.org/library) from any browser. See the translations beside their original, check the source and license, and share a link to the exact edition.
 
 Select a word in a text and the dictionary beside it turns to the entry. Keep two dictionaries open to compare their readings. The language you’re learning, the language you prefer for explanations and the language of the menus can all be different.
 
@@ -62,7 +64,9 @@ D’Ooge’s **Latin for Beginners** brings its [lessons, exercises, dictionarie
 
 ## Try LanguageOS
 
-LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.org/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). Public desktop downloads are in preparation. The [portable builds](documentation/guide.md#desktop-updates) check for new versions and let you finish your reading before installing an update.
+LanguageOS is an early desktop prototype. [Try the browser sample](https://languageos.org/#read) without an account, or [run the full Desk from source](documentation/guide.md#try-it). The desktop prototype supports macOS, Windows and Linux. Public desktop downloads are in preparation. The [portable builds](documentation/guide.md#desktop-updates) check for new versions and let you finish your reading before installing an update.
+
+We plan to offer a free iPad version at 1.0 and are exploring e-ink readers.
 
 ## Software and content licenses
 

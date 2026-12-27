@@ -118,6 +118,14 @@ export default {async fetch(request,env){
       return Response.redirect(env.ORIGIN+url.pathname+url.search,308);
     }
     if(url.pathname.startsWith('/api/'))return await api(request,env);
+    if(url.pathname.startsWith('/packages/')){
+      requireThat(['GET','HEAD'].includes(request.method),'Unknown method.',405);
+      requireThat(/^\/packages\/[a-f0-9]{64}\.losbook\.zip$/.test(url.pathname),'Unknown package.',404);
+      const resource=await env.PUBLIC_LIBRARY.fetch('https://library'+url.pathname,{method:request.method});
+      const response=new Response(resource.body,resource);
+      if(response.ok) response.headers.set('Content-Disposition','attachment');
+      return response;
+    }
     if(url.pathname.startsWith('/updates/')){
       requireThat(['GET','HEAD'].includes(request.method),'Unknown method.',405);
       if(url.pathname==='/updates/stable.json'){

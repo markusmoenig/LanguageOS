@@ -15,6 +15,58 @@ try{
   await p.screenshot({path:'../target/portal.png'});
   await p.waitForSelector('.resource');
   assert.match(await p.innerText('.hero .eyebrow'),/free and open source/i);
+  await p.locator('#features').scrollIntoViewIfNeeded();
+  for(const button of await p.locator('#features .zoom').all()){
+    await button.click();
+    await p.locator('#viewer img').evaluate(image=>image.decode());
+    await p.click('#viewer button');
+  }
+  await p.locator('#features').screenshot({path:'../target/features.png'});
+  assert.match(await p.innerText('#downloads'),/iPad/);
+  await p.click('nav a[href="/library"]');
+  await p.waitForSelector('.resource');
+  const library=await p.evaluate(async()=> (await (await fetch('/api/catalog')).json()).catalog.resources);
+  const ids=new Set();
+  for(const tab of await p.locator('#kinds button:visible').all()){
+    await tab.click();
+    for(const href of await p.locator('#shelf a').evaluateAll(links=>links.map(a=>a.href)))ids.add(new URL(href).searchParams.get('edition'));
+  }
+  assert.deepEqual(ids,new Set(library.map(r=>r.meta.id)));
+  await p.click('[data-kind=book]');
+  await p.fill('#search','Caesar');
+  await p.selectOption('#study','Latin');
+  await p.selectOption('#output','English');
+  await p.locator('#library').screenshot({path:'../target/web-library.png'});
+  await p.locator('.trans').filter({hasText:'War in Gaul'}).first().click();
+  await p.waitForSelector('#edition a[download]');
+  assert.match(await p.innerText('#edition blockquote'),/Gaul/);
+  const item=library.find(r=>r.meta.id===new URL(p.url()).searchParams.get('edition'));
+  const archive=await p.evaluate(async()=>{
+    const response=await fetch(document.querySelector('#edition a[download]').href);
+    const bytes=await response.arrayBuffer();
+    const hash=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  });
+  assert.equal(archive,item.sha256);
+  await p.locator('#library').screenshot({path:'../target/web-edition.png'});
+  await p.setViewportSize({width:375,height:810});
+  const checkWidth=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375);
+  await checkWidth();
+  await p.click('#edition .back');
+  await p.waitForSelector('.resource');
+  assert.equal(await p.inputValue('#search'),'Caesar');
+  await p.click('#reset');
+  await p.click('[data-kind=dictionary]');
+  await p.selectOption('#output','German');
+  await checkWidth();
+  await p.locator('.resource a').first().click();
+  await p.waitForSelector('#edition a[download]');
+  await checkWidth();
+  await p.goto(url);
+  await p.waitForSelector('.resource');
+  await p.locator('#features').screenshot({path:'../target/features-mobile.png'});
+  await checkWidth();
+  await p.setViewportSize({width:1380,height:950});
   await p.click('nav a[href="#community"]');
   await p.locator('#community').screenshot({path:'../target/community.png'});
   assert.equal(await p.locator('#community a[href="/contribute"]').count(),1);

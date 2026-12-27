@@ -39,7 +39,9 @@ For community editions, follow the [editor checks](contributing.md#from-review-t
 
 The [website](https://languageos.org/) runs on the `languageos` Worker. DirectNIC is the registrar. Cloudflare hosts DNS and manages the certificates and records for both Worker custom domains in [portal.jsonc](../backend/portal.jsonc). Use `https://languageos.org` as the Neon Auth trusted origin. The website redirects links from `www` and the original Workers address to the HTTPS root domain with the same path and query. Forms and uploads only accept same-origin requests on that root domain. Browser storage and cookies belong to each origin, so saved web passages and contributor sessions do not transfer between hosts. Desktop notes and downloads are unaffected.
 
-The desktop catalog keeps its separate address in [library-origin.txt](../data/library-origin.txt). The live catalog comes through a service binding to `languageos-library`. Static assets include the website, prepared reading samples, three actual Desk screenshots and the contributor client. Build from the repository root with a current Node.js installation.
+The desktop catalog keeps its separate address in [library-origin.txt](../data/library-origin.txt). The live catalog comes through a service binding to `languageos-library`. The [browser Library](https://languageos.org/library) and the home page use the same catalog and filters. Edition URLs use the package ID. A same-origin package path serves the immutable ZIP through the public Library binding. The website has no access to private submissions through this route.
+
+Static assets include the website, prepared reading samples, three Desk screenshots, four widget close-ups and the contributor client. To refresh the close-ups, run `cargo test --locked --lib gpu::tests::render_readme -- --ignored` on a machine with a graphics adapter. Review the four `target/widget-*.png` files and copy them into `documentation/`. Build from the repository root with a current Node.js installation.
 
 ```sh
 npm ci --prefix backend
@@ -51,7 +53,7 @@ npx wrangler deploy --config portal.jsonc
 node site-smoke.mjs
 ```
 
-The smoke test uses Chrome. It checks the published layout, sample interaction and anonymous access restrictions, then intercepts account and submission traffic in the test browser. It sends no emails or contributions. Verify real signup, code delivery, password reset and an approved human-authored contribution before an open contributor launch.
+The smoke test uses Chrome. It checks the published layout, catalog coverage, edition navigation, a package digest, sample interaction and anonymous access restrictions, then intercepts account and submission traffic in the test browser. It sends no emails or contributions. Verify real signup, code delivery, password reset and an approved human-authored contribution before an open contributor launch.
 
 The [initial setup](../backend/portal-setup.mjs) created the [community tables](../backend/portal.sql), [limited login](../backend/portal-grants.sql) and Worker secret `PORTAL_DATABASE`. Use the normal deploy command above to preserve the secret. The private `languageos-submissions` R2 bucket is separate from staging and public distribution. Only verified Neon Auth sessions can submit. The preview uses Neon’s shared test mail service. Configure a production sender following the [Neon Auth checklist](https://neon.com/docs/auth/production-checklist) before broad recruitment. If the hostname changes, update the trusted origin in Neon Auth, Worker configuration, social preview URL, smoke test and public links.
 

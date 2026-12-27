@@ -50,14 +50,18 @@ async function build() {
   await mkdir('target/site/updates',{recursive:true});
   await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
   await mkdir('target/site',{recursive:true});
-  for(const name of ['contribute.html','privacy.html','site.css','site.js','_headers','book.svg'])
+  for(const name of ['contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);
-  for(const name of ['white-watchword','parallel','notebook-clippings'])
+  for(const name of ['white-watchword','parallel','notebook-clippings','widget-references','widget-notebook','widget-sticky','widget-parallel'])
     await copyFile('documentation/'+name+'.png','target/site/'+name+'.png');
   const {build:bundle}=await import('../backend/node_modules/esbuild/lib/main.js');
   await bundle({entryPoints:['backend/contribute.js'],bundle:true,format:'esm',platform:'browser',
     minify:true,outfile:'target/site/contribute.js'});
   await writeFile('target/site/samples.json',JSON.stringify(await samples()));
+  const controls=html.split('<!-- catalog -->')[1]?.split('<!-- /catalog -->')[0];
+  if(!controls)throw Error('Missing Library controls');
+  const page=await readFile('docs/library.html','utf8');
+  await writeFile('target/site/library.html',page.replace('<!-- controls -->',controls));
   await writeFile('target/site/index.html',html);
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) await build();
