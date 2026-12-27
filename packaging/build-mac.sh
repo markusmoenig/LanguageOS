@@ -48,6 +48,7 @@ plutil -insert CFBundleShortVersionString -string "$version" "$plist"
 plutil -insert SUPublicEDKey -string "$(cat packaging/mac-update-key.base64)" "$plist"
 plutil -lint "$plist"
 for bin in "$app/Contents/MacOS/LanguageOS" "$app/Contents/Frameworks/Sparkle.framework/Sparkle"; do
-  lipo -verify_arch arm64 x86_64 "$bin"
+  architectures=" $(lipo -archs "$bin") "
+  [[ "$architectures" == *" arm64 "* && "$architectures" == *" x86_64 "* ]]
 done
 otool -L "$app/Contents/MacOS/LanguageOS" | grep -F '@rpath/Sparkle.framework/'
