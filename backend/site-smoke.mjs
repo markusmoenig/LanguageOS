@@ -73,7 +73,7 @@ try{
   const checkWidth=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375);
   await checkWidth();
   await p.click('#edition .back');
-  await p.waitForSelector('.resource');
+  await p.waitForSelector('#search:enabled');
   assert.equal(await p.inputValue('#search'),'Caesar');
   await p.click('#reset');
   await p.click('[data-kind=dictionary]');

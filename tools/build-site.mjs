@@ -2,6 +2,8 @@
 // Accept a saved GitHub release response or a repository name. Only public, stable
 // releases with matching uploaded assets may supply links.
 import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
+import {sitePage} from '../backend/seo.mjs';
+import {screenshots} from '../backend/screenshots.mjs';
 import { pathToFileURL } from 'node:url';
 const platforms = new Map([
   ['macos-arm64','Apple silicon ZIP'], ['macos-x64','Intel ZIP'],
@@ -89,14 +91,17 @@ async function build() {
   html=html.replace('<!-- desktop downloads -->',desktop);
   await mkdir('target/site/updates/mac',{recursive:true});
   await writeFile('target/site/updates/mac/appcast.xml',appcast);
-  await writeFile('target/site/download.html',downloads);
+  const version=release?.tag_name.replace(/^v/,'')??current?.version;
+  await writeFile('target/site/download.html',sitePage(downloads,'/download',version));
   await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
-  await mkdir('target/site',{recursive:true});
   await copyFile('data/languages.json','target/site/languages.json');
-  for(const name of ['admin.html','admin.js','admin.css','account.js','languages.js','contribute.html','privacy.html','site.css','site.js','library.js','_headers','book.svg'])
+  for(const name of ['admin.html','admin.js','admin.css','account.js','languages.js','robots.txt','site.css','site.js','library.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);
-  for(const name of ['white-watchword','parallel','notebook-clippings','widget-references','widget-notebook','widget-script','widget-sticky','widget-parallel'])
-    await copyFile('documentation/'+name+'.png','target/site/'+name+'.png');
+  for(const page of ['contribute','privacy']){
+    const source=await readFile('docs/'+page+'.html','utf8');
+    await writeFile('target/site/'+page+'.html',sitePage(source,'/'+page));
+  }
+  html=await screenshots(html);
   const {build:bundle}=await import('../backend/node_modules/esbuild/lib/main.js');
   await bundle({entryPoints:['backend/contribute.js'],bundle:true,format:'esm',platform:'browser',
     minify:true,outfile:'target/site/contribute.js'});
@@ -106,7 +111,7 @@ async function build() {
   if(!controls)throw Error('Missing Library controls');
   const page=await readFile('docs/library.html','utf8');
   await writeFile('target/site/library.html',page.replace('<!-- controls -->',controls));
-  await writeFile('target/site/index.html',html);
+  await writeFile('target/site/index.html',sitePage(html,'/',version));
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) await build();
 

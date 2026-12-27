@@ -4,13 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LanguageOS — A reading desk for any language</title>
-<meta name="description" content="A free and open source reading desk for any language. Explore a shared Library of texts, translations, dictionaries and grammars. Help it grow.">
-<link rel="canonical" href="https://languageos.org/">
-<meta property="og:url" content="https://languageos.org/">
-<meta property="og:title" content="LanguageOS · A reading desk for any language">
-<meta property="og:description" content="Free and open source. Keep your books and notes open together and help build the Library in your language.">
-<meta property="og:image" content="https://languageos.org/white-watchword.png">
+<title>LanguageOS – Free, open-source reading desk for language learners</title>
+<meta name="description" content="Read original texts alongside translations, dictionaries and grammars. Keep linked notes and study offline with a free desktop app for macOS, Windows and Linux.">
+
 <link rel="icon" href="/book.svg"><link rel="stylesheet" href="/site.css">
 <script type="module" src="/site.js"></script>
 <script type="module" src="/account.js"></script></head>
@@ -22,10 +18,10 @@
 <section class="hero wrap">
 <div><a class="eyebrow" href="https://github.com/markusmoenig/LanguageOS"><i></i> Free and open source ↗</a>
 <h1>A reading desk for <em>any language.</em></h1>
-<p>Keep your texts, translations, dictionaries, grammars and notebooks open together. Explore a shared Library and help it grow in your language.</p>
+<p>Read original texts alongside translations, dictionaries, grammars and your own notebooks. Explore a shared Library and help it grow in your language.</p>
 <div class="actions"><a class="btn" href="#read">Try a passage <span>↓</span></a><a href="/download">Download LanguageOS</a></div>
 </div>
-<figure><button type="button" id="enlarge" aria-label="Enlarge the Desk screenshot"><img id="shot" src="/white-watchword.png" width="1600" height="1000" alt="White’s Lesson 76 beside Xenophon’s dictionary entry, the Greek alphabet and a linked quotation"><span>↗</span></button>
+<figure><button type="button" id="enlarge" aria-label="Enlarge the Desk screenshot"><img id="shot" fetchpriority="high" src="/white-watchword.png" width="1600" height="1000" alt="White’s Lesson 76 beside Xenophon’s dictionary entry, the Greek alphabet and a linked quotation"><span>↗</span></button>
 <figcaption><div class="tabs" id="scenes"><button aria-pressed="true">Script guide</button><button aria-pressed="false">Notebook</button><button aria-pressed="false">Parallel reading</button></div></figcaption>
 </figure>
 </section>
@@ -67,14 +63,17 @@
 </section></div>
 <section class="wrap block" id="library">
 <div class="eyebrow">The Library</div><h2>A Library that grows with you.</h2>
-<p>Bring your own texts or explore the first collections in Latin and Ancient Greek. Choose the language you study and the one you prefer for explanations. Installed books work offline without an account.</p>
+<p>Bring your own texts or explore Latin and Ancient Greek <a href="/library">books and translations</a>, <a href="/library?kind=dictionary">dictionaries</a> and <a href="/library?kind=grammar">grammars</a>. Choose the language you study and the one you prefer for explanations. Installed books work offline without an account.</p>
 <div class="actions"><a class="btn" id="browse" href="/library">Browse the full Library →</a></div>
 <!-- catalog -->
+<fieldset id="filters" aria-label="Library filters" disabled>
 <div class="tools"><input type="search" id="search" aria-label="Search the Library" placeholder="Title, author, translator or language">
 <label>Study <input type="search" id="study" placeholder="Any language"></label>
 <label>Read in <input type="search" id="output" placeholder="Any language"></label></div>
 <div class="bar"><div class="tabs" id="kinds"><button data-kind="book" aria-pressed="true">Books</button><button data-kind="dictionary" aria-pressed="false">Dictionaries</button><button data-kind="grammar" aria-pressed="false">Grammars</button><button hidden data-kind="script" aria-pressed="false">Script guides</button></div>
-<small id="count" role="status"></small></div><div id="shelf">Opening the Library…</div>
+<small id="count" role="status"></small></div>
+</fieldset>
+<div id="shelf">Opening the Library…</div>
 <button class="outline" id="reset" hidden>Clear filters</button>
 <!-- /catalog -->
 <a id="more" href="/library" hidden>See all results →</a>

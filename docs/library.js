@@ -2,7 +2,6 @@
 import {loadLanguages,languagePicker,direction,output,keywords,name} from './languages.js';
 const $=selector=>document.querySelector(selector);
 const full=!!$('#catalog');
-const names={book:'Book',translation:'Translation',grammar:'Grammar',dictionary:'Dictionary',script:'Script guide'};
 const subject=m=>m.study_language;
 
 const belongs=(parent,tr)=>parent.kind==='book' && tr.kind==='translation' &&
@@ -17,76 +16,10 @@ function make(tag,text,cls){
 function link(label,href,cls){
   const a=make('a',label,cls);a.href=href;return a;
 }
-function editionURL(id){
-  return '/library?'+new URLSearchParams({edition:id});
-}
-function size(bytes){
-  return new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(bytes<1e6?bytes/1000:bytes/1e6)+(bytes<1e6?' KB':' MB');
-}
-function detail(item,all,back){
-  const box=$('#edition');
-  $('#catalog').hidden=true;
-  box.hidden=false;
-  box.append(link('← Browse Library',back,'back'));
-  if(!item){
-    box.append(make('h1','Edition unavailable'),make('p','This edition is no longer listed. Explore the current Library to find a related text.'));
-    return;
-  }
-  const {meta:m,preview,sha256,bytes}=item;
-  document.title=m.title+' · LanguageOS Library';
-  const main=make('section'),side=make('aside'),layout=make('div',null,'edition-layout');
-  box.append(make('div',names[m.kind]+' · '+direction(m),'eyebrow'),make('h1',m.title),layout);
-  layout.append(main,side);
-  main.append(make('h3',[m.author,m.translator&&'Translated by '+m.translator].filter(Boolean).join(' · ')));
-  if(m.description)main.append(make('p',m.description));
-  if(preview){
-    const quote=make('blockquote',preview);quote.dir='auto';
-    main.append(make('div','Preview','eyebrow'),quote);
-  }
-  if(item.tools.length){
-    const tools=make('ul');
-    for(const tool of item.tools)tools.append(make('li',tool.title+(tool.role==='script'?' · Script window':'')));
-    main.append(make('h3','Included in this course'),tools);
-  }
-  const related=all.filter(({meta})=>belongs(m,meta)||belongs(meta,m));
-  if(related.length){
-    main.append(make('h3',m.kind==='translation'?'Original text':'Translations'));
-    for(const {meta} of related)main.append(link([name(output(meta)),meta.title,meta.translator].filter(Boolean).join(' · '),editionURL(meta.id),'related'));
-  }
-  if(m.parts?.length>1){
-    const parts=make('details');
-    parts.append(make('summary','Contents · '+m.parts.length+' parts'),make('p',m.parts.map(p=>p.label).join(' · ')));
-    main.append(parts);
-  }
-  const download=link('Download package · '+size(bytes),'/packages/'+sha256+'.losbook.zip','btn');
-  download.download=m.id.replace(/[^a-zA-Z0-9._-]/g,'-')+'.losbook.zip';
-  const copy=make('button','Copy edition link','outline');
-  copy.onclick=async()=>{
-    const url=new URL(editionURL(m.id),location.origin).href;
-    try{await navigator.clipboard.writeText(url);copy.textContent='Link copied';}
-    catch{copy.replaceWith(link(url,url));}
-  };
-  const buttons=make('div',null,'actions');buttons.append(download,copy);
-  main.append(buttons,make('p','To install in LanguageOS, open the desktop Library and search for this title. The ZIP contains the edition files for offline use.','hint'));
-  const list=make('dl');
-  for(const [label,value] of [['Edition',m.edition],['Editor',m.editor],['Publisher',m.publisher],['Date',m.date],
-    ['Reference',m.citation],['License',m.license],['Source license',m.source_license],['Rights holder',m.rights_holder],
-    ['Credit',m.credit],['Package version',m.version],['Edition ID',m.id]]){
-    if(value)list.append(make('dt',label),make('dd',value));
-  }
-  side.append(make('h3','About this edition'),list);
-  if(m.source){
-    const source=make('p');
-    if(/^https:\/\//i.test(m.source))source.append(link('View original source ↗',m.source));
-    else source.textContent=m.source;
-    side.append(source);
-  }
-}
-
 async function library(){
-  await loadLanguages();
   const [response,included]=await Promise.all([
-    fetch('/api/catalog'),fetch('/components.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+    fetch('/api/catalog'),fetch('/components.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+    loadLanguages()
   ]);
   if(!response.ok)throw Error('Unavailable');
   const {catalog:{resources:all}}=await response.json();
@@ -122,10 +55,6 @@ async function library(){
     return '/library'+(query.size?'?'+query:'');
   }
   if(full){
-    if(params.has('edition')){
-      detail(all.find(r=>r.meta.id===params.get('edition')),all,url());
-      return;
-    }
     $('#inventory').textContent=all.length+' editions, including '+translations.length+' translations listed with their originals. Choose a title for a preview, its source and the complete package.';
   }
   function paint(){
@@ -172,8 +101,19 @@ async function library(){
   find.oninput=paint;
   for(const tab of tabs)tab.onclick=()=>{kind=tab.dataset.kind;paint();};
   paint();
+  $('#filters').disabled=false;
 }
-library().catch(error=>{
+if($('#edition')){
+  const copy=$('#copy-edition');
+  if(copy){
+    copy.hidden=false;
+    copy.onclick=async()=>{
+      const url=document.querySelector('link[rel=canonical]').href;
+      try{await navigator.clipboard.writeText(url);copy.textContent='Link copied';}
+      catch{copy.replaceWith(link(url,url));}
+    };
+  }
+}else library().catch(error=>{
   console.error(error);
-  $('#shelf').textContent='Library unavailable. Please reload to try again.';
+  if(!$('#shelf').querySelector('.resource'))$('#shelf').textContent='Library unavailable. Please reload to try again.';
 });

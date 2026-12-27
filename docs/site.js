@@ -18,7 +18,7 @@ $('#scenes').onclick=e=>{
   if(e.target.tagName!=='BUTTON')return;
   choose(e.currentTarget,e.target);
   const [file,description]=shots[[...e.currentTarget.children].indexOf(e.target)];
-  $('#shot').src='/'+file+'.png';
+  $('#shot').src='/'+file+'.webp';
   $('#shot').alt=description;
 };
 for(const button of document.querySelectorAll('#enlarge,.zoom'))button.onclick=()=>{

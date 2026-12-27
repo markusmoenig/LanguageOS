@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://languageos.org/sitemap.xml

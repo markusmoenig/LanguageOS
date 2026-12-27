@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {libraryPage} from './library-pages.mjs';
 import {release} from './release.mjs';
 import {neon} from '@neondatabase/serverless';
 import {handleAuthRequest,NEON_AUTH_SESSION_COOKIE_NAME,parseCookieValue} from '@neon/auth/server';
@@ -172,7 +173,16 @@ export default {async fetch(request,env){
       requireThat(request.method==='GET'||request.method==='HEAD','Use the secure LanguageOS site.',403);
       return Response.redirect(env.ORIGIN+url.pathname+url.search,308);
     }
-    if(url.pathname.startsWith('/api/'))return await api(request,env);
+    if(url.pathname==='/library'||url.pathname==='/sitemap.xml'){
+      requireThat(['GET','HEAD'].includes(request.method),'Unknown method.',405);
+      return await libraryPage(request,env,url);
+    }
+    if(url.pathname.startsWith('/api/')){
+      const result=await api(request,env);
+      const response=new Response(result.body,result);
+      response.headers.set('X-Robots-Tag','noindex');
+      return response;
+    }
     if(url.pathname.startsWith('/packages/')){
       requireThat(['GET','HEAD'].includes(request.method),'Unknown method.',405);
       requireThat(/^\/packages\/[a-f0-9]{64}\.losbook\.zip$/.test(url.pathname),'Unknown package.',404);
@@ -195,7 +205,13 @@ export default {async fetch(request,env){
       requireThat(asset,'Unknown update path.',404);
       return Response.redirect('https://github.com/markusmoenig/LanguageOS/releases/download/'+asset[1]+'/'+asset[2],302);
     }
-    return await env.ASSETS.fetch(request);
+    const asset=await env.ASSETS.fetch(request);
+    if(url.pathname==='/admin'||(url.pathname==='/contribute'&&(url.searchParams.has('desk')||url.searchParams.has('account')))){
+      const response=new Response(asset.body,asset);
+      response.headers.set('X-Robots-Tag','noindex');
+      return response;
+    }
+    return asset;
   }catch(err){
     const handled=err instanceof Problem;
     return Response.json({error:handled?err.message:'Service unavailable. Please try again later.'},
