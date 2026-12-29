@@ -39,7 +39,7 @@ test('live sitemap and plain HTML cover every public edition, including translat
     const res=await page(path+'&q=ignored');
     assert.equal(res.status,200);
     assert.equal(res.headers.get('etag'),null);
-    assert.equal(res.headers.get('Content-Security-Policy'),"script-src 'self'");
+    assert.equal(res.headers.get('Content-Security-Policy'),"script-src 'self' https://www.googletagmanager.com/gtag/js");
     const text=await res.text();
     assert(text.includes('rel="canonical" href="'+origin+path+'"'));
     assert(text.includes('property="og:url" content="'+origin+path+'"'));
@@ -54,6 +54,14 @@ test('live sitemap and plain HTML cover every public edition, including translat
   assert.equal((await page('/library?q=book')).headers.get('X-Robots-Tag'),'noindex, follow');
   assert.equal((await page('/admin')).headers.get('X-Robots-Tag'),'noindex');
   assert.equal((await page('/library',catalog,'HEAD')).body,null);
+});
+test('only the public reading and download pages allow the Google tag',async()=>{
+  for(const path of ['/','/download','/library','/privacy','/contribute?account=login','/admin']){
+    const res=await page(path);
+    const allowed=['/','/download','/library'].includes(path);
+    assert.equal(res.headers.get('Content-Security-Policy').includes('googletagmanager.com'),allowed);
+    if(!allowed&&path!=='/privacy')assert(!file('docs/'+path.slice(1).split('?')[0]+'.html').includes('analytics.js'));
+  }
 });
 test('newly published editions appear immediately and untrusted catalog text stays inert',async()=>{
   const title='</script><script>alert(1)</script>$& "Ω"';

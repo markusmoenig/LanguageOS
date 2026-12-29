@@ -8,10 +8,17 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
   const p=await browser.newPage({viewport:{width:1380,height:950}});
   const errors=[];
+  await p.setExtraHTTPHeaders({DNT:'1'});
+  await p.route('https://www.googletagmanager.com/**',route=>{
+    errors.push('Unexpected Google tag with Do Not Track enabled');
+    return route.abort();
+  });
   p.setDefaultTimeout(9000);
   p.on('pageerror',e=>{console.warn(e.message);errors.push(e.message);});
   p.on('response',res=>{if(res.url().includes('/api/'))console.log(res.status(),new URL(res.url()).pathname);});
+  const analyticsPolicy=p.waitForResponse(res=>res.url()===url+'/api/analytics-policy');
   await p.goto(url);
+  assert.deepEqual(await (await analyticsPolicy).json(),{mode:'off'});
   await p.screenshot({path:'../target/portal.png'});
   await p.waitForSelector('.resource');
   assert.match(await p.innerText('.hero .eyebrow'),/free and open source/i);
@@ -23,7 +30,8 @@ try{
   }
   await p.locator('#features').screenshot({path:'../target/features.png'});
   assert.deepEqual(await p.locator('#platforms .platforms h3').allTextContents(),['macOS','Windows','Linux']);
-  assert.match(await p.innerText('#platforms .devices'),/iPad.*E-ink/s);
+  const devices=await p.locator('#platforms .devices small').allTextContents();
+  assert.match(devices.join(' '),/iPad and Android tablets.*Free versions are planned for 1\.0\..*E-ink/s);
   const desktopInfo=await p.innerText('#platforms .platforms');
   await p.locator('#platforms').screenshot({path:'../target/platforms.png'});
   const feedback=await p.locator('#feedback').boundingBox(), platforms=await p.locator('#platforms').boundingBox();
@@ -32,6 +40,7 @@ try{
   assert.equal(new URL(p.url()).pathname,'/download');
   await p.waitForSelector('#downloads a[href$="main.zip"]');
   assert.equal(await p.innerText('#downloads .platforms'),desktopInfo);
+  assert.deepEqual(await p.locator('#downloads .devices small').allTextContents(),devices);
   await p.screenshot({path:'../target/download.png'});
   await p.setViewportSize({width:375,height:810});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),375);

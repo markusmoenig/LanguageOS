@@ -17,9 +17,9 @@ function releasePage(page,tag,links){
   for(const [platform,url] of links){
     const label=platform==='mac'?'Universal DMG':platforms.get(platform);
     if(platform.startsWith('macos-')){
-      portable.push(`<a download href="${url}">${label}</a>`);
+      portable.push(`<a download href="${url}" data-desktop="${platform}">${label}</a>`);
     }else{
-      page=page.replace(`<!-- ${platform} -->`,`<a download class="btn" href="${url}">${label} · ${tag}</a>`);
+      page=page.replace(`<!-- ${platform} -->`,`<a download class="btn" href="${url}" data-desktop="${platform}">${label} · ${tag}</a>`);
     }
   }
   return page.replace('<!-- portable -->',portable.length?`<p class="mac-options">Standalone Mac builds · ${portable.join(' · ')}</p>`:'');
@@ -95,7 +95,7 @@ async function build() {
   await writeFile('target/site/download.html',sitePage(downloads,'/download',version));
   await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
   await copyFile('data/languages.json','target/site/languages.json');
-  for(const name of ['admin.html','admin.js','admin.css','account.js','languages.js','robots.txt','site.css','site.js','library.js','_headers','book.svg'])
+  for(const name of ['admin.html','admin.js','admin.css','account.js','analytics.js','languages.js','robots.txt','site.css','site.js','library.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);
   for(const page of ['contribute','privacy']){
     const source=await readFile('docs/'+page+'.html','utf8');

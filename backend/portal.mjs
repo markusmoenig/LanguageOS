@@ -59,6 +59,13 @@ export async function api(request,env,connect=neon,identify=session){
   requireThat(url.origin===env.ORIGIN && (!post || request.headers.get('origin')===env.ORIGIN)
     && !['cross-site','same-site'].includes(request.headers.get('sec-fetch-site')),'Open the form on LanguageOS.',403);
   const route=url.pathname.slice(5);
+  if(route==='analytics-policy'){
+    requireThat(!post,'Unknown method.',405);
+    // Use only Cloudflare's request metadata. Expose the decision, never the
+    // country, and keep it out of shared caches and the public HTML.
+    const off=request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1';
+    return json({mode:off?'off':request.cf?.country==='US'?'opt-out':'opt-in'});
+  }
   if(post){
     const limiter=route==='feedback'?env.FEEDBACK_LIMIT:env.WRITE_LIMIT;
     const {success}=await limiter.limit({key:request.headers.get('cf-connecting-ip')||'local'});
@@ -165,6 +172,18 @@ export async function api(request,env,connect=neon,identify=session){
   return json({state});
 }
 
+// Only public pages with analytics controls can load the Google tag.
+function publicPage(asset){
+  const policy=asset.headers.get('Content-Security-Policy');
+  if(!policy||!asset.ok)return asset;
+  const response=new Response(asset.body,asset);
+  response.headers.set('Content-Security-Policy',policy
+    .replace("script-src 'self'","script-src 'self' https://www.googletagmanager.com/gtag/js")
+    .replace("connect-src 'self'","connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com")
+    .replace("img-src 'self'","img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com"));
+  return response;
+}
+
 export default {async fetch(request,env){
   try{
     const url=new URL(request.url);
@@ -175,7 +194,8 @@ export default {async fetch(request,env){
     }
     if(url.pathname==='/library'||url.pathname==='/sitemap.xml'){
       requireThat(['GET','HEAD'].includes(request.method),'Unknown method.',405);
-      return await libraryPage(request,env,url);
+      const page=await libraryPage(request,env,url);
+      return url.pathname==='/library'?publicPage(page):page;
     }
     if(url.pathname.startsWith('/api/')){
       const result=await api(request,env);
@@ -206,6 +226,7 @@ export default {async fetch(request,env){
       return Response.redirect('https://github.com/markusmoenig/LanguageOS/releases/download/'+asset[1]+'/'+asset[2],302);
     }
     const asset=await env.ASSETS.fetch(request);
+    if(url.pathname==='/'||url.pathname==='/download')return publicPage(asset);
     if(url.pathname==='/admin'||(url.pathname==='/contribute'&&(url.searchParams.has('desk')||url.searchParams.has('account')))){
       const response=new Response(asset.body,asset);
       response.headers.set('X-Robots-Tag','noindex');

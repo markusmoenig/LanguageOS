@@ -2,6 +2,8 @@
 
 **A personal desk for learning any language. Free and open source.**
 
+Follow LanguageOS on [Facebook](https://www.facebook.com/profile.php?id=61597810607576) and [Bluesky](https://bsky.app/profile/languageos.org) for new releases and additions to the community Library.
+
 There’s a particular pleasure in studying at a big desk. You have a book open in front of you, a translation to one side and a grammar within reach. A slip of paper marks a page you keep coming back to. You can follow a word through three different books and still have the sentence you started from right there in front of you.
 
 LanguageOS brings that desk to your computer. Keep your texts, translations, dictionaries, grammars and notebooks open together, exactly where you want them. The Library grows as people share the books they read, the translations they write and the tools they teach with.
@@ -72,7 +74,7 @@ The first public desktop preview is here. [Open the Library](https://languageos.
 
 The Mac app is signed and notarized. Windows and Linux come as portable ZIPs. The Windows build is unsigned and may show a publisher warning. [Desktop updates](documentation/guide.md#desktop-updates) are separate from updates to your books.
 
-We plan to offer a free iPad version at 1.0 and are exploring e-ink readers.
+We plan to release free versions for iPad and Android tablets with LanguageOS 1.0. We’re also exploring support for e-ink readers.
 
 ## Software and content licenses
 

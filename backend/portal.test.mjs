@@ -12,6 +12,23 @@ const m={schema:2,id:'test.author',work:'test.work',scheme:'plain',title:'Sample
   dependencies:[],kind:'book',format:'plain',author:'Example',source:'Example',rights_holder:'Example',credit:'Example',license:'CC0',distribution:'community'};
 const form = (meta=m)=>({files:{'manifest.json':JSON.stringify(meta),'text.txt':'Gallia est omnis divisa.'},evidence:'Test data',human:true,rights:true});
 
+test('regional analytics policy uses only edge country and respects browser privacy signals',async()=>{
+  const ORIGIN='https://languageos.org';
+  for(const [country,headers,mode] of [
+    ['US',{},'opt-out'],['US',{'Sec-GPC':'1'},'off'],['US',{DNT:'1'},'off'],
+    ['GB',{},'opt-in'],['DE',{'CF-IPCountry':'US'},'opt-in'],['CH',{},'opt-in'],
+    ['TH',{},'opt-in'],['XX',{},'opt-in'],['T1',{},'opt-in'],[undefined,{'CF-IPCountry':'US'},'opt-in']
+  ]){
+    const request=new Request(ORIGIN+'/api/analytics-policy',{headers});
+    if(country)request.cf={country};
+    const response=await portal.fetch(request,{ORIGIN});
+    assert.equal(response.status,200);
+    assert.equal(response.headers.get('cache-control'),'private, no-store');
+    assert.equal(response.headers.get('set-cookie'),null);
+    assert.deepEqual(await response.json(),{mode});
+  }
+});
+
 test('intake rejects private, oversized, executable, malformed or incomplete packages',()=>{
   for(const patch of [{study_language:'Latin'},{language:'la'},{translation_language:'ja'},{distribution:'private'},{version:'0.1'},{source:''},{kind:'dictionary'},{id:'../x'},{kind:'translation'}]){
     assert.throws(()=>validate(form({...m,...patch}).files));
