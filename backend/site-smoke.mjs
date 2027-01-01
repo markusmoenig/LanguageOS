@@ -49,7 +49,8 @@ try{
   await p.screenshot({path:'../target/download-mobile.png'});
   await p.setViewportSize({width:1380,height:950});
   await p.click('nav a[href="/library"]');
-  await p.waitForSelector('.resource');
+  // The server renders books before the catalog enables the other tabs.
+  await p.waitForSelector('#filters:enabled');
   const library=await p.evaluate(async()=> (await (await fetch('/api/catalog')).json()).catalog.resources);
   const ids=new Set();
   for(const tab of await p.locator('#kinds button:visible').all()){
