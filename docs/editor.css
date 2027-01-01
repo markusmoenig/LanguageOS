@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+*{box-sizing:border-box}
+body{margin:0;background:#f3efe7;color:#332920;font:15px/1.45 system-ui,sans-serif}
+header, .bar,.brand,#preview,.controls,.tool{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding:15px 3%;background:#fffcf6;gap:12px;border-bottom:1px solid #d8cebd}
+a,button,summary{color:#8c382a;cursor:pointer}
+.brand{text-decoration:none;font:italic 23px Georgia,serif;color:#302519}
+h1,h2{font:normal 23px Georgia,serif;margin:0 0 15px}
+h1{font-size:20px;border-left:1px solid #d8cebd;padding-left:17px;margin:0 auto 0 4px}
+header a{margin-right:10px}
+#status{padding:10px 3%;background:#eae3d6;color:#654d38;font-size:14px}
+#status.error{background:#fbdcd2;color:#842419}
+main:not([hidden]){display:grid;grid-template-columns:245px minmax(0,1fr) 273px;max-width:1550px;margin:22px auto;padding:0 3%;gap:23px}
+aside,section{min-width:0}
+section{padding:22px;background:#fffdf8;border:1px solid #ddd0bb;border-radius:6px;box-shadow:0 3px 9px #6049300b}
+label,p,summary{font-size:14px;color:#695b4d}
+label{display:block;margin-bottom:10px}
+input,textarea,select,button{font:inherit;background:#fffefa;color:inherit;border:1px solid #cfc3b2;padding:7px 9px;border-radius:5px;max-width:100%}
+input,textarea,label select{width:100%;display:block;color:#261f19}
+textarea,td input,th input,#title{font:18px/1.5 Georgia,serif}
+textarea{resize:vertical;min-height:75px}
+button:hover,summary:hover,button.active{background:#eee2ce;color:#833c29}
+button:disabled{opacity:.4;cursor:default}
+button.primary{background:#873729;color:white;border-color:#873729}
+button.primary:hover{background:#692417}
+details{border-top:1px solid #d5cab8;margin:16px 0}
+summary{padding:12px 0;font-weight:600;color:#843525}
+#lessons button{display:block;width:100%;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-bottom:7px}
+#number,.controls strong{margin-right:auto;font-size:13px;color:#904a31;letter-spacing:1px;text-transform:uppercase}
+#title{font-size:26px;border:0;border-bottom:1px solid #dccfb9;margin:8px 0;padding-left:0}
+article{margin:18px 0}
+article input,article textarea{margin-top:6px}
+.controls button,#delete,.tool select,.controls select{font-size:14px;padding:4px 8px}
+.controls{gap:5px}
+.add{padding-top:12px;border-top:1px solid #d8cebd}
+.tool{justify-content:space-between}
+.tool select{width:48%}
+#preview{align-items:stretch;flex-wrap:nowrap;gap:5px;margin:16px 0;background:#775446;border-radius:6px;padding:7px;min-height:150px}
+#preview div{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+#preview span{background:#fffcf4;color:#503c30;flex:1;text-align:center;align-content:center;border-radius:3px;font:13px Georgia,serif;overflow-wrap:anywhere;padding:5px 1px}
+#preview .reader{flex:1.5}
+.grid{overflow:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #d8cebd;padding:0}
+.grid input{margin:0;min-width:115px;border:0}
+th input{background:#f3ead9;font-weight:bold}
+@media(max-width:1030px){main:not([hidden]){grid-template-columns:215px minmax(0,1fr)}aside:last-child{grid-column:1/-1}}
+@media(max-width:710px){main:not([hidden]){display:block}section,aside{margin:18px 0}section{padding:13px}h1{border:none;padding:0}header{gap:7px}}
+[hidden]{display:none!important}
+textarea#title{height:auto;min-height:0;resize:vertical;field-sizing:content}
+footer{display:flex;gap:20px;justify-content:center;padding:20px 0;font-size:14px}

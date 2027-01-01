@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "id": "phi0474.phi013.perseus-eng2",
+  "version": "1.0.0",
+  "work": "phi0474.phi013",
+  "distribution": "community",
+  "kind": "translation",
+  "format": "passages",
+  "scheme": "classics.division.passage",
+  "dependencies": [],
+  "title": "In Catilinam",
+  "author": "Marcus Tullius Cicero",
+  "study_language": "la",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi013/phi0474.phi013.perseus-eng2.xml",
+  "credit": "Marcus Tullius Cicero, In Catilinam. Charles Duke Yonge · 1856. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Speech"
+    }
+  ],
+  "citation": "Cic. Catil.",
+  "translated_from": "phi0474.phi013.perseus-lat2",
+  "translator": "Charles Duke Yonge",
+  "translation_language": "en",
+  "source_license": "CC BY-SA 4.0",
+  "edition": "Charles Duke Yonge · 1856"
+}

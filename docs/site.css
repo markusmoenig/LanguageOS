@@ -184,3 +184,33 @@ nav a.outline[aria-current],nav a.outline:hover{background:var(--rust);color:var
 .tools label input{width:11rem;font-size:.92rem;padding:.48rem}
 #pair{border-left:3px solid var(--rust);padding-left:1.2rem}
 @media(max-width:940px){nav .account{order:3;margin-left:auto}}
+
+/* Dated homepage news */
+#news{max-width:1200px;display:grid;grid-template-columns:24% 1fr;gap:4%;border-top:1px solid var(--rule);padding:clamp(2rem,4vw,4rem) 0}
+#news h2{margin:0;font-size:clamp(2rem,3.4vw,3.1rem)}
+.updates article{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem}
+.updates article+article{border-top:1px solid var(--rule);padding-top:1.35rem;margin-top:1.35rem}
+.dateline{font-size:.73rem;color:var(--rust);font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.dateline time{display:block;color:var(--muted);font-size:.87rem;letter-spacing:0;text-transform:none;font-weight:500;margin:.18rem 0 .25rem}
+.updates h3{font-size:clamp(1.35rem,2vw,1.68rem);letter-spacing:-.022em}
+.updates h3 a{color:inherit;text-decoration:none}
+.updates h3 a::after{content:' ↗';font:.7em system-ui;color:var(--rust)}
+.updates h3 a:hover,.updates summary:hover{color:var(--rust);text-decoration:underline;text-underline-offset:.2em}
+.updates p{margin:.42rem 0 0;max-width:71ch;font-size:.97rem}
+.updates details{margin:0;border:0;padding:0}
+.updates summary{width:fit-content;padding:.75rem 0 .12rem;font-weight:600}
+.additions{columns:2 16rem;column-gap:1.7rem;margin-top:1rem;font-size:.91rem;overflow-wrap:anywhere}
+.additions>div{break-inside:avoid;padding-bottom:1.1rem}
+.additions h4{margin:0 0 .32rem;font:1.25rem var(--serif)}
+.additions ul{margin:0;list-style:none;padding:0}
+.additions li{padding:.18rem 0}
+@media(max-width:940px){
+  #news{display:block}
+  #news h2{margin-bottom:1.5rem}
+}
+@media(max-width:680px){
+  .updates article{display:block}
+  .dateline time{display:inline;margin-right:.8rem}
+  .dateline{margin-bottom:.4rem}
+}
+@media(max-width:420px){header nav{column-gap:.65rem;font-size:.79rem}}

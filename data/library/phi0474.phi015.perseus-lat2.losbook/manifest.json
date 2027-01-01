@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "phi0474.phi015.perseus-lat2",
+  "version": "1.0.0",
+  "work": "phi0474.phi015",
+  "distribution": "community",
+  "kind": "book",
+  "format": "sections",
+  "scheme": "classics.division.passage",
+  "dependencies": [],
+  "title": "Pro P. Sulla",
+  "author": "M. Tullius Cicero",
+  "study_language": "la",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi015/phi0474.phi015.perseus-lat2.xml",
+  "credit": "M. Tullius Cicero, Pro P. Sulla. Albert Curtis Clark · 1911. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "editor": "Albert Curtis Clark",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Section"
+    }
+  ],
+  "edition": "Albert Curtis Clark · 1911"
+}

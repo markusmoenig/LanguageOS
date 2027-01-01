@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "id": "phi0448.phi002.perseus-eng2",
+  "version": "1.0.0",
+  "work": "phi0448.phi002",
+  "distribution": "community",
+  "kind": "translation",
+  "format": "passages",
+  "scheme": "classics.book.division.passage",
+  "dependencies": [],
+  "title": "De bello civili",
+  "author": "Julius Caesar",
+  "study_language": "la",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi002/phi0448.phi002.perseus-eng2.xml",
+  "credit": "Julius Caesar, De bello civili. Arthur George Peskett · 1914. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "parts": [
+    {
+      "number": 1,
+      "label": "1"
+    },
+    {
+      "number": 2,
+      "label": "2"
+    },
+    {
+      "number": 3,
+      "label": "3"
+    }
+  ],
+  "citation": "Caes. Civ.",
+  "translated_from": "phi0448.phi002.perseus-lat2",
+  "translator": "Arthur George Peskett",
+  "translation_language": "en",
+  "source_license": "CC BY-SA 4.0",
+  "edition": "Arthur George Peskett · 1914"
+}

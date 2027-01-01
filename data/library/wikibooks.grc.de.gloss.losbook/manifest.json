@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "wikibooks.grc.de.gloss",
+  "version": "1.0.0",
+  "work": "wikibooks.grc.de.gloss",
+  "distribution": "community",
+  "kind": "dictionary",
+  "format": "entries",
+  "scheme": "headword",
+  "dependencies": [],
+  "title": "Altgriechisch · Interlinearglossen",
+  "author": "Wikibooks",
+  "study_language": "grc",
+  "rights_holder": "Wikibooks contributors",
+  "license": "CC BY-SA 4.0",
+  "source": "https://de.wikibooks.org/wiki/Altgriechisch:_Lektionen:_Sokrates,_die_Bremse",
+  "credit": "Wikibooks · Wikibooks contributors · CC BY-SA 4.0",
+  "explanation_language": "de"
+}

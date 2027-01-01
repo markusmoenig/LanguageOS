@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 let index;
-export async function loadLanguages(){
+export async function loadLanguages(embedded){
+  if(embedded){index=embedded;return;}
   const response=await fetch('/languages.json');
   if(!response.ok)throw Error('Language index unavailable.');
   index=await response.json();
@@ -25,7 +26,7 @@ export function languagePicker(input,onSelect,required=false){
       const labels=[en,native,de,id,aliases].filter(Boolean).map(fold);
       const exact=labels.slice(0,aliases? -1:undefined).includes(q);
       if(q&&!labels.some(n=>n.includes(q)))continue;
-      results.push({id,en,native,score:exact?0:labels.some(n=>n.startsWith(q))?1:2});
+      results.push({id,en,native,score:input.value.trim()===id?-2:input.value.trim()===en?-1:exact?0:labels.some(n=>n.startsWith(q))?1:2});
     }
     results.sort((a,b)=>a.score-b.score||a.en.localeCompare(b.en));
     list.replaceChildren(...results.slice(0,30).map(({id,en,native})=>{
@@ -34,7 +35,7 @@ export function languagePicker(input,onSelect,required=false){
       option.label=[native!==en&&native,id,counts?.get(id)].filter(Boolean).join(' · ');
       return option;
     }));
-    return results[0]?.score===0?results[0].id:'';
+    return results[0]?.score<=0?results[0].id:'';
   }
   input.addEventListener('input',()=>{
     selected=options();

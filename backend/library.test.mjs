@@ -38,7 +38,7 @@ test('Neon schema and signed catalog round trip', async () => {
     assert.equal(result.rows[0].document,document);
     const rows = (await db.query('SELECT * FROM library.releases')).rows;
     assert.equal(rows.length,catalog.resources.length);
-    assert.deepEqual(new Set(rows.map(row=>row.metadata.kind)),new Set(['book','translation','grammar','dictionary']));
+    assert.deepEqual(new Set(rows.map(row=>row.metadata.kind)),new Set(['book','translation','grammar','dictionary','script']));
     assert.ok(rows.some(r=>r.metadata.kind==='book' && r.work_id===rows.find(r=>r.metadata.kind==='translation').work_id));
     await assert.rejects(db.query('INSERT INTO library.snapshots(revision,document) VALUES ($1,$2)', [catalog.revision+1,document]));
     await db.exec(read('publisher-role.sql').toString());

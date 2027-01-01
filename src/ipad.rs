@@ -152,7 +152,7 @@ extern "C" fn los_frame(p: &mut Pad, width: u32, height: u32, scale: f32) -> boo
         p.desk.resize(size);
         p.dirty = true;
     }
-    let completed = p.desk.download_ready() || p.desk.poll_account();
+    let completed = p.desk.download_ready() || p.desk.news_ready() || p.desk.poll_account();
     if p.dirty || completed {
         p.canvas.begin([width, height], scale);
         p.desk.draw(&mut p.canvas);

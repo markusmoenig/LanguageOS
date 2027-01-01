@@ -7,6 +7,7 @@ const types={book:'Book',dictionary:'Dictionary',grammar:'Grammar',translation:'
 const sections={
   book:['Books and translations','Explore original texts and parallel translations. Preview an edition, check its source and download it for offline reading.'],
   dictionary:['Dictionaries','Browse dictionaries by study language and the language of the definitions. Download a dictionary to use with your own texts in LanguageOS.'],
+  script:['Script guides','Explore alphabets, letter names and sign lists alongside the books and courses that include them.'],
   grammar:['Grammars','Explore grammar references by language. Check the edition, source and license, then download a grammar to keep beside the text you are reading.']
 };
 const name=id=>languages[id]?.[0]||id;
@@ -20,7 +21,7 @@ const link=(m,cls='',title=m.title)=>'<a class="'+cls+'" href="'+esc(editionPath
 const shorten=(text,limit)=>Array.from(text).length<=limit?text:Array.from(text).slice(0,limit-1).join('').trimEnd()+'…';
 
 export function sitemap(resources){
-  const urls=[...pages,...['dictionary','grammar'].filter(k=>resources.some(r=>r.meta.kind===k)).map(categoryPath),
+  const urls=[...pages,...['dictionary','grammar','script'].filter(k=>resources.some(r=>r.meta.kind===k)).map(categoryPath),
     ...resources.map(({meta})=>editionPath(meta.id))];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     urls.map(path=>'  <url><loc>'+esc(origin+path)+'</loc></url>').join('\n')+'\n</urlset>';
@@ -70,7 +71,8 @@ function edition(item,all,tools,back){
 }
 
 function listing(all,kind,components){
-  const items=all.filter(r=>r.meta.kind===kind);
+  const items=all.filter(r=>r.meta.kind===kind||
+    (kind==='script'&&(components[r.sha256]||[]).some(t=>t.role==='script')));
   const translations=all.filter(r=>r.meta.kind==='translation');
   const languages=[...new Set(items.map(r=>name(r.meta.study_language)))];
   const [heading,summary]=sections[kind];
@@ -121,11 +123,11 @@ export async function libraryPage(request,env,url){
     page=page.replace(/<!-- metadata -->[\s\S]*?<!-- \/metadata -->/,()=>head)
       .replace(/<section id="catalog">[\s\S]*?<\/section>/,()=>body);
   }else{
-    const kind=['dictionary','grammar'].includes(params.get('kind'))?params.get('kind'):'book';
+    const kind=['dictionary','grammar','script'].includes(params.get('kind'))?params.get('kind'):'book';
     const {head,links}=listing(resources,kind,components);
     page=page.replace(/<!-- metadata -->[\s\S]*?<!-- \/metadata -->/,()=>head)
       .replace('Opening the Library…',()=>links);
-    if(['study','output','q'].some(k=>params.has(k))||params.get('kind')==='script')headers.set('X-Robots-Tag','noindex, follow');
+    if(['study','output','q'].some(k=>params.has(k)))headers.set('X-Robots-Tag','noindex, follow');
   }
   return new Response(headOnly?null:page,{status,headers});
 }

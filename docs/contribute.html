@@ -5,8 +5,9 @@
 <meta name="description" content="Contribute a book, translation, dictionary, grammar or script guide in any language. Learn how editors review sources and rights for the community Library.">
 <link rel="stylesheet" href="/site.css"><link rel="icon" href="/book.svg">
 <script type="module" src="/contribute.js"></script><script type="module" src="/account.js"></script></head>
-<body><header><nav class="wrap"><a href="/" class="brand"><img src="/book.svg" width="37" alt="">LanguageOS</a><a href="/library">Library</a><a href="/#feedback">Feedback</a><button id="logout" class="outline" hidden>Sign out</button><a class="outline" href="/download">Download</a></nav></header>
+<body><header><nav class="wrap"><a href="/" class="brand"><img src="/book.svg" width="37" alt="">LanguageOS</a><a href="/#news">News</a><a href="/library">Library</a><a href="/#feedback">Feedback</a><button id="logout" class="outline" hidden>Sign out</button><a class="outline" href="/download">Download</a></nav></header>
 <main class="page">
+<p>Building a textbook? <a href="/editor">Open the Publication Editor ↗</a></p>
 <div class="eyebrow">Contributors</div>
 <h1>Share an edition.</h1>
 <p>Offer a text, translation, dictionary, grammar or script guide for the free Library. Editors check the content and distribution rights before publication. We accept human-authored work only. You choose the licence for your own work. The software licence applies to the Desk itself.</p>
@@ -31,7 +32,7 @@
 <section><h2>Your submissions</h2><div id="history"></div></section>
 <form id="upload">
 <h2>New submission</h2>
-<label>What are you submitting?<select id="type"><option value="text">A plain text book</option><option value="package">A LanguageOS export</option></select></label>
+<label>What are you submitting?<select id="type"><option value="text">A plain text book</option><option value="draft">A Publication Editor draft</option><option value="package">A LanguageOS export</option></select></label>
 <fieldset id="text"><legend>Book details</legend>
 <div class="grid">
 <label>Title<input name="title" required maxlength="180"></label>
@@ -45,6 +46,10 @@
 <label>Public attribution<input name="credit" required maxlength="600"></label>
 <label>UTF-8 text file<input id="txt" type="file" accept=".txt,text/plain" required></label>
 <p>Missing a language? <a href="/#feedback" target="_blank">Suggest its name and script for review</a>.</p>
+</fieldset>
+<fieldset id="publication" disabled hidden><legend>Publication Editor</legend>
+<label>Saved draft<input type="file" id="draft" accept=".losdraft" required></label>
+<p>The draft is converted in your browser. Only the exported edition and your review information will be sent.</p>
 </fieldset>
 <fieldset id="folder" disabled hidden><legend>Exported folder</legend>
 <p>In the desktop editor, choose Community in Rights, finish each passage and export your work. Select the resulting .losbook folder. Keep the original edition ID when submitting a revision.</p>

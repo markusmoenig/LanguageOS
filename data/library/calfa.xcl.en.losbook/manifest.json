@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "calfa.xcl.en",
+  "version": "1.0.0",
+  "work": "calfa.xcl.en",
+  "distribution": "community",
+  "kind": "dictionary",
+  "format": "entries",
+  "scheme": "headword",
+  "dependencies": [],
+  "title": "Calfa · Armenian–English",
+  "author": "Calfa Team",
+  "study_language": "xcl",
+  "rights_holder": "Calfa Team",
+  "license": "CC BY-NC 4.0",
+  "source": "https://raw.githubusercontent.com/calfa-co/lexical-databases/main/definitions/en-definitions01.tsv",
+  "credit": "Calfa Team · Calfa.fr · CC BY-NC 4.0",
+  "explanation_language": "en"
+}

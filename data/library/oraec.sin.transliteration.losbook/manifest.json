@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "oraec.sin.transliteration",
+  "version": "1.0.0",
+  "work": "oraec.sin.transliteration",
+  "distribution": "community",
+  "kind": "book",
+  "format": "sections",
+  "scheme": "division.paragraph",
+  "dependencies": [],
+  "title": "Sinuhe · transliteration",
+  "author": "Anonymous",
+  "study_language": "egy",
+  "rights_holder": "ORAEC · AES",
+  "license": "CC BY-SA 4.0",
+  "source": "https://oraec.github.io/corpus/oraec17_text.html",
+  "credit": "Frank Feder · AED-TEI · ORAEC 17 · CC BY-SA 4.0",
+  "editor": "Frank Feder"
+}

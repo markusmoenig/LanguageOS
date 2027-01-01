@@ -26,7 +26,7 @@ test('live sitemap and plain HTML cover every public edition, including translat
   const xml=await(await page('/sitemap.xml')).text();
   assert.doesNotMatch(xml,/admin|account=|api\/|desk=|\/updates/);
   const linked=new Set();
-  for(const route of ['/library','/library?kind=dictionary','/library?kind=grammar']){
+  for(const route of ['/library','/library?kind=dictionary','/library?kind=grammar','/library?kind=script']){
     const listing=await(await page(route)).text();
     assert.equal(structured(listing).url,origin+route);
     for(const [,url] of listing.matchAll(/href="(\/library\?edition=[^"]+)"/g))linked.add(url);

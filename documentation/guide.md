@@ -16,6 +16,10 @@ Use [Account](account.png) at the top right to sign in or create an account. Lan
 
 The toolbar shows the build version beside **LanguageOS**. Include it with [feedback](https://languageos.org/#feedback).
 
+Click that version or choose **File → What’s New** to open the [news window](news.png). Expand **Library additions** and click a title to see its edition in the Library. If the edition is missing from the catalog and your installed books, the link opens its page on languageos.org. The editor and download headlines also open in your browser.
+
+The window shows the latest saved news immediately. With an online Library it checks for new posts when opened. Use the circular arrow to refresh. News and software updates are separate. Opening the window never installs anything.
+
 A fresh Desk opens **Library → Books** and fetches the [signed Library catalog](https://languageos-library.languageos-library.workers.dev/catalog.json) in the background. Browsing and installing public editions require no account. The Desk keeps the last verified catalog and installed books on this computer. For an entirely offline first run from the checkout, use `LANGUAGEOS_CATALOG="$PWD/data/catalog" cargo run --locked`.
 
 For a first Latin lesson, [start with D’Ooge](#study-latin-for-beginners). For Greek, [study with White](classics.md#study-with-white) or [read John 1 in parallel](ancient-greek.md). For Latin with German explanations, [try the Anfängerkurs](classics.md#try-latin-with-german-explanations). To try parallel reading, follow these steps.

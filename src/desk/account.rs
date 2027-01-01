@@ -129,10 +129,10 @@ impl Desk {
             Ok(Response::Started(code, signup)) => {
                 a.code = Some(code);
                 a.next = Some(Instant::now() + Duration::from_secs(5));
-                if !open_portal(if signup {
-                    "?desk=signup"
+                if !open_site(if signup {
+                    "/contribute?desk=signup"
                 } else {
-                    "?desk=login"
+                    "/contribute?desk=login"
                 }) {
                     a.notice = "Open languageos.org/contribute?desk=login".into()
                 }
@@ -186,7 +186,7 @@ impl Desk {
             Action::Login(signup) => self.account.start(signup),
             Action::Logout => self.account.end(),
             Action::Submissions => {
-                if !open_portal("#history") {
+                if !open_site("/contribute#history") {
                     self.message("Open languageos.org/contribute to see your submissions.".into())
                 }
             }
@@ -213,12 +213,12 @@ impl Desk {
     }
 }
 #[cfg(target_os = "ios")]
-fn open_portal(path: &str) -> bool {
-    crate::ipad::open_url(&format!("{ORIGIN}/contribute{path}"))
+pub(super) fn open_site(path: &str) -> bool {
+    crate::ipad::open_url(&format!("{ORIGIN}{path}"))
 }
 #[cfg(not(target_os = "ios"))]
-fn open_portal(path: &str) -> bool {
-    let url = format!("{ORIGIN}/contribute{path}");
+pub(super) fn open_site(path: &str) -> bool {
+    let url = format!("{ORIGIN}{path}");
     #[cfg(target_os = "macos")]
     let mut command = std::process::Command::new("open");
     #[cfg(windows)]

@@ -24,13 +24,13 @@ const ARCHIVE_LIMIT: u64 = 64 * 1024 * 1024;
 pub(crate) fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
-fn read_limited(input: impl Read, max: u64) -> Result<Vec<u8>> {
+pub(crate) fn read_limited(input: impl Read, max: u64) -> Result<Vec<u8>> {
     let mut bytes = Vec::new();
     input.take(max + 1).read_to_end(&mut bytes)?;
     ensure!(bytes.len() as u64 <= max, "Size limit exceeded");
     Ok(bytes)
 }
-fn atomic(path: &Path, bytes: &[u8]) -> Result<()> {
+pub(crate) fn atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     let parent = path.parent().context("No parent directory")?;
     fs::create_dir_all(parent)?;
     let mut tmp = tempfile::NamedTempFile::new_in(parent)?;

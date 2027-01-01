@@ -92,6 +92,8 @@ fn search_languages() {
         ("Altgriechisch", "grc"),
         ("zh-hant", "zh-Hant"),
         ("Sumerian", "sux"),
+        ("Biblical Hebrew", "hbo"),
+        ("Grabar", "xcl"),
     ] {
         assert_eq!(resolve(q), Some(id));
     }

@@ -1535,6 +1535,11 @@ pub(crate) fn study_preview(d: &mut Desk, c: &mut Canvas) {
 pub(crate) fn arrange_readme(d: &mut Desk, scene: &str) {
     let s = &mut d.session;
     match scene {
+        "news" => {
+            s.windows.retain(|w| matches!(w.kind, Reader | News));
+            s.windows[0].rect = Rect(35., 70., 605., 698.);
+            s.windows[1].rect = Rect(665., 90., 580., 548.);
+        }
         "readings" => {
             let notebook = s.windows.iter_mut().find(|w| w.kind == Notebook).unwrap();
             notebook.zoom = 4;
@@ -3522,4 +3527,123 @@ fn account_menu_and_private_submission_boundary() {
     assert_eq!(body["files"].as_object().unwrap().len(), 2);
     assert!(!body["files"].to_string().contains("Private evidence"));
     assert_eq!(body["evidence"], "Private evidence");
+}
+
+/// Exercise the private editorial set using exactly the normal reader and session format.
+/// The launcher creates a separate, new home for each review.
+#[test]
+#[ignore = "requires extracted review editions and an isolated LANGUAGEOS_HOME"]
+fn preview_collection_desks() {
+    use std::io::Write;
+    let home = std::path::PathBuf::from(std::env::var_os("LANGUAGEOS_HOME").unwrap());
+    let size = [1280., 820.];
+    let catalog = Catalog::local(&[]);
+    assert!(catalog.errors.is_empty(), "{:?}", catalog.errors);
+    let mut d = Desk::new(size, Some(Desk::fresh(size, catalog)));
+    let mut canvas = Canvas::new().unwrap();
+    let layouts: std::collections::BTreeMap<String, Vec<String>> =
+        serde_json::from_slice(&fs::read("tools/preview-desks.json").unwrap()).unwrap();
+    for (name, ids) in &layouts {
+        let docs: Vec<_> = ids
+            .iter()
+            .map(|id| {
+                d.session
+                    .docs
+                    .iter()
+                    .position(|doc| doc.source.package().is_some_and(|p| &p.meta.id == id))
+                    .unwrap_or_else(|| panic!("Missing {id}"))
+            })
+            .collect();
+        if docs.len() == 1 {
+            d.study_course(docs[0]);
+        } else {
+            d.create_desk(name);
+            let width = if docs.len() == 4 { 387. } else { 774. };
+            for (&doc, (kind, rect)) in docs.iter().zip([
+                (Reader, Rect(12., 49., width, 758.)),
+                (Dictionary, Rect(798., 49., 470., 345.)),
+                (Grammar, Rect(798., 406., 470., 401.)),
+                (Reader, Rect(411., 49., 375., 758.)),
+            ]) {
+                assert!(kind.accepts(d.session.docs[doc].source.package().unwrap()));
+                let mut w = Window::new(kind, rect, doc, None);
+                if kind != Reader {
+                    w.choose(Some(doc));
+                }
+                d.session.windows.push(w);
+            }
+        }
+        draw(&mut d, &mut canvas);
+        assert!(d.session.windows.iter().any(|w| w.kind == Reader));
+    }
+    let data = d.session.save().unwrap();
+    let saved = Session::load_with(&data, Catalog::local).unwrap();
+    assert_eq!(saved.parked.len(), layouts.len());
+    assert!(saved.issues.is_empty());
+    fs::File::create_new(home.join("desks.json"))
+        .unwrap()
+        .write_all(&data)
+        .unwrap();
+}
+
+#[test]
+fn news_window_opens_the_edition_and_restores_its_layout() {
+    let dir = tempfile::tempdir().unwrap();
+    let size = [1080., 740.];
+    let session = Desk::fresh(size, crate::repository::sample(dir.path()));
+    let mut d = Desk::new(size, Some(session));
+    let mut c = Canvas::new().unwrap();
+    click(&mut d, &mut c, Menu(0));
+    click(&mut d, &mut c, WhatsNew);
+    click(&mut d, &mut c, WhatsNew);
+    assert_eq!(
+        d.session.windows.iter().filter(|w| w.kind == News).count(),
+        1
+    );
+    let post = d
+        .news
+        .posts
+        .iter()
+        .position(|p| !p.editions.is_empty())
+        .unwrap();
+    click(&mut d, &mut c, NewsList(post));
+    let expected = d.news.posts[post].editions[0].id.clone();
+    click(&mut d, &mut c, NewsLink(post, Some(0)));
+    let page = &d.browser().unwrap().current;
+    assert_eq!(page.listing.as_deref(), Some(expected.as_str()));
+    assert_eq!(page.destination, Destination::Discover);
+    click(&mut d, &mut c, WhatsNew);
+    click(&mut d, &mut c, Zoom(1));
+    let w = d.session.windows.last_mut().unwrap();
+    assert_eq!(w.kind, News);
+    assert_eq!(w.zoom, 1);
+    w.rect = Rect(50., 60., 340., 230.);
+    draw(&mut d, &mut c);
+    d.motion([155., 210.]);
+    assert!(d.scroll_by(4000.));
+    draw(&mut d, &mut c);
+    let w = d.session.windows.last().unwrap();
+    assert!((w.scroll - w.limit).abs() < 0.01);
+    assert!(w.limit > 0.);
+    assert!(!d.hits.iter().any(|h| h.action == NewsLink(post, Some(0))));
+    let bytes = d.session.save().unwrap();
+    let restored = Session::load_with(&bytes, |_| crate::repository::sample(dir.path())).unwrap();
+    assert_eq!(restored.windows.last().unwrap().kind, News);
+    click(&mut d, &mut c, Close);
+    assert_eq!(
+        d.browser().unwrap().current.listing.as_deref(),
+        Some(expected.as_str())
+    );
+}
+
+#[test]
+fn arrange_handles_news_alongside_the_notebook() {
+    let mut d = desk();
+    let mut c = Canvas::new().unwrap();
+    d.open(Notebook, 0, None);
+    d.show_news();
+    click(&mut d, &mut c, Menu(2));
+    click(&mut d, &mut c, Arrange);
+    assert_eq!(d.session.windows.last().unwrap().kind, News);
+    assert!(d.session.windows.iter().any(|w| w.kind == Notebook));
 }

@@ -1,0 +1,235 @@
+[
+  {
+    "id": "library-15",
+    "date": "2027-01-01",
+    "category": "Library",
+    "title": "40 new resources across seven languages",
+    "body": "Read eight of Plato’s dialogues alongside English translations, explore Old English with Henry Sweet’s Anglo-Saxon Primer, or look up Armenian words in English and French.",
+    "editions": [
+      {
+        "language": "Ancient Greek",
+        "id": "wikibooks.grc.de.gloss",
+        "title": "Altgriechisch · Interlinearglossen"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg005.perseus-grc2",
+        "title": "Cratylus"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg005.perseus-eng2",
+        "title": "Cratylus · English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg001.perseus-grc1",
+        "title": "Euthyphro"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg001.perseus-eng2",
+        "title": "Euthyphro · English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0016.tlg001.perseus-eng2",
+        "title": "Histories in English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg009.perseus-grc2",
+        "title": "Parmenides"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg009.perseus-eng2",
+        "title": "Parmenides · English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg004.perseus-grc2",
+        "title": "Phaedo"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg004.perseus-eng2",
+        "title": "Phaedo · English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg010.perseus-grc2",
+        "title": "Philebus"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg010.perseus-eng2",
+        "title": "Philebus · English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg007.perseus-grc2",
+        "title": "Sophist"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg007.perseus-eng2",
+        "title": "Sophist · English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg008.perseus-grc2",
+        "title": "Statesman"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg008.perseus-eng2",
+        "title": "Statesman · English"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg006.perseus-grc2",
+        "title": "Theaetetus"
+      },
+      {
+        "language": "Ancient Greek",
+        "id": "tlg0059.tlg006.perseus-eng2",
+        "title": "Theaetetus · English"
+      },
+      {
+        "language": "Latin",
+        "id": "phi0448.phi002.perseus-eng2",
+        "title": "De bello civili in English"
+      },
+      {
+        "language": "Latin",
+        "id": "phi0690.phi002.perseus-eng2",
+        "title": "Georgics in English"
+      },
+      {
+        "language": "Latin",
+        "id": "phi0474.phi013.perseus-eng2",
+        "title": "In Catilinam in English"
+      },
+      {
+        "language": "Latin",
+        "id": "wikibooks.la.fr.gloss",
+        "title": "Latin · Vocabulaire des leçons (extraits)"
+      },
+      {
+        "language": "Latin",
+        "id": "phi0474.phi014.perseus-lat2",
+        "title": "Pro L. Murena"
+      },
+      {
+        "language": "Latin",
+        "id": "phi0474.phi014.perseus-eng2",
+        "title": "Pro L. Murena · English"
+      },
+      {
+        "language": "Latin",
+        "id": "phi0474.phi015.perseus-lat2",
+        "title": "Pro P. Sulla"
+      },
+      {
+        "language": "Latin",
+        "id": "phi0474.phi015.perseus-eng2",
+        "title": "Pro P. Sulla · English"
+      },
+      {
+        "language": "Classical Armenian",
+        "id": "calfa.xcl.en",
+        "title": "Calfa · Armenian–English"
+      },
+      {
+        "language": "Classical Armenian",
+        "id": "calfa.letters",
+        "title": "Calfa · Armenian–English · Letter entries"
+      },
+      {
+        "language": "Classical Armenian",
+        "id": "calfa.xcl.fr",
+        "title": "Calfa · Arménien–français"
+      },
+      {
+        "language": "Biblical Hebrew",
+        "id": "gesenius.letters",
+        "title": "Gesenius’ Hebrew Grammar · §5. The Consonants"
+      },
+      {
+        "language": "Biblical Hebrew",
+        "id": "wlc.oshb",
+        "title": "Hebrew Bible · Westminster Leningrad Codex"
+      },
+      {
+        "language": "Biblical Hebrew",
+        "id": "strong.oshb",
+        "title": "Strong’s Hebrew and Aramaic Dictionary"
+      },
+      {
+        "language": "Egyptian",
+        "id": "oraec.ipu.transliteration",
+        "title": "Admonitions of Ipuwer · transliteration"
+      },
+      {
+        "language": "Egyptian",
+        "id": "unicode.egy",
+        "title": "Egyptian Hieroglyphs · Unicode 16.0"
+      },
+      {
+        "language": "Egyptian",
+        "id": "oraec.lexicon",
+        "title": "ORAEC · Egyptian lemmata (German, partial English)"
+      },
+      {
+        "language": "Egyptian",
+        "id": "oraec.sin.transliteration",
+        "title": "Sinuhe · transliteration"
+      },
+      {
+        "language": "Old English",
+        "id": "sweet.primer",
+        "title": "Anglo-Saxon Primer"
+      },
+      {
+        "language": "Old English",
+        "id": "sweet.glossary",
+        "title": "Anglo-Saxon Primer · Glossary"
+      },
+      {
+        "language": "Old English",
+        "id": "beowulf.harrison",
+        "title": "Bēowulf"
+      },
+      {
+        "language": "Sanskrit",
+        "id": "freedict.san.deu",
+        "title": "Sanskrit-German FreeDict Dictionary"
+      }
+    ]
+  },
+  {
+    "id": "desktop-0-2-0",
+    "date": "2027-01-01",
+    "category": "Desktop",
+    "title": "LanguageOS 0.2.0 brings news to your Desk",
+    "body": "Click the version beside LanguageOS to see new editions and open them in the Library. Hebrew dictionary searches now work with or without vowel points and cantillation marks.",
+    "action": "download"
+  },
+  {
+    "id": "publication-editor",
+    "date": "2027-01-01",
+    "category": "Contributors",
+    "title": "Build a textbook in your browser",
+    "body": "In the new Publication Editor, you can link vocabulary and grammar to each lesson and choose which tools open beside the text.",
+    "action": "editor"
+  },
+  {
+    "id": "desktop-0-1-0",
+    "date": "2026-12-27",
+    "category": "Desktop",
+    "title": "LanguageOS 0.1.0 is here",
+    "body": "The first free desktop preview is available for macOS, Windows and Linux.",
+    "action": "download"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "Latin": ["wikibooks.la.fr"],
+  "Ancient Greek": ["wikibooks.grc.de"],
+  "Old English": ["sweet.primer"],
+  "Sanskrit": ["wikibooks.sa.en"],
+  "Bhagavad Gita": ["gita.sanskrit", "freedict.san.deu", "whitney.alphabet"],
+  "Middle Egyptian": ["oraec.sin.hieroglyphs", "oraec.lexicon", "unicode.egy", "oraec.sin.transliteration"],
+  "Biblical Hebrew": ["wlc.oshb", "strong.oshb", "gesenius.letters"],
+  "Classical Armenian": ["caval.mx.hist_i", "calfa.xcl.en", "calfa.letters"]
+}

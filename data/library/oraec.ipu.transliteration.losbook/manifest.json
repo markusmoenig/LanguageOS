@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "oraec.ipu.transliteration",
+  "version": "1.0.0",
+  "work": "oraec.ipu.transliteration",
+  "distribution": "community",
+  "kind": "book",
+  "format": "sections",
+  "scheme": "division.paragraph",
+  "dependencies": [],
+  "title": "Admonitions of Ipuwer · transliteration",
+  "author": "Anonymous",
+  "study_language": "egy",
+  "rights_holder": "ORAEC · AES",
+  "license": "CC BY-SA 4.0",
+  "source": "https://oraec.github.io/corpus/oraec21_text.html",
+  "credit": "Roland Enmarch · AED-TEI · ORAEC 21 · CC BY-SA 4.0",
+  "editor": "Roland Enmarch"
+}

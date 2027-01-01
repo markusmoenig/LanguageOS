@@ -1,0 +1,494 @@
+{
+  "armdev": {
+    "sha256": "32681925f152dcf714cefa9c2e79563a5a351fe4276c8d0bbb65fb55acdd55e6",
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Classical_Armenian-CAVaL/master/xcl_caval-ud-dev.conllu"
+  },
+  "armtest": {
+    "sha256": "a874f7106b2573d31b2f88ed7d5bcfaf58a7a8a46d322088710e62d89988c28d",
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Classical_Armenian-CAVaL/master/xcl_caval-ud-test.conllu"
+  },
+  "armtrain": {
+    "sha256": "bad3ab342604fa24de8c00644734de31f81a2054c6ee828aa8606c509c77731b",
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Classical_Armenian-CAVaL/master/xcl_caval-ud-train.conllu"
+  },
+  "beowulf": {
+    "sha256": "f270c80fef845982882681cd696d39e8665ca227ff1c4a31f32ed5531b40a3b5",
+    "url": "https://www.gutenberg.org/cache/epub/9701/pg9701-images.html"
+  },
+  "bgita": {
+    "sha256": "bb599e666e552bd65080f1f8da6d488f067237f64091ab265978861cf3fadec7",
+    "url": "https://raw.githubusercontent.com/gita/gita/main/data/verse.json"
+  },
+  "bglic": {
+    "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+    "url": "https://raw.githubusercontent.com/gita/gita/main/LICENSE"
+  },
+  "calread": {
+    "sha256": "6a334157a0235524a1ee868058fc8652c91607ba7a738c979ddeab10a3044f92",
+    "url": "https://raw.githubusercontent.com/calfa-co/lexical-databases/main/README.md"
+  },
+  "cfen": {
+    "sha256": "3bd0b179af99e1798ac3bda5c0f2763c2c714e6ed5987fce0bafdb6517bdd58e",
+    "url": "https://raw.githubusercontent.com/calfa-co/lexical-databases/main/definitions/en-definitions01.tsv"
+  },
+  "cffr": {
+    "sha256": "198bf95a3032a41d091a03947ce2fc43cefaf533b16c64cdbeb3f65a9f78ca2c",
+    "url": "https://raw.githubusercontent.com/calfa-co/lexical-databases/main/definitions/fr-definitions01.tsv"
+  },
+  "dede1": {
+    "sha256": "716b557014fd5bc3aacf5d545a980eca022148a5f4613f811a533c479deed697",
+    "url": "https://de.wikibooks.org/wiki/Altgriechisch:_Griechische_Schrift"
+  },
+  "egylex": {
+    "sha256": "beea22e6686e1845b77fe8755500204760c583a5010f4e1d52dc459e2b4260d6",
+    "url": "https://oraec.github.io/corpus/all_lemmata_in_ORAEC.html"
+  },
+  "fr1": {
+    "sha256": "e6760213ed644f153d5389766762475e6dbef8458fb80ad4f9d410330b902ac5",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Notions_pr%C3%A9liminaires"
+  },
+  "fr10": {
+    "sha256": "3bb08915e1195b1d34dff12b72f2000e3b6568a122bb2c4504ce0b332f1a22c3",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_9"
+  },
+  "fr13": {
+    "sha256": "4a55f057cdc0c17190b9bd4bfa49de3989549e481795678fc1b8c53e0c1b387e",
+    "url": "https://fr.wikibooks.org/wiki/Latin/D%C3%A9clinaisons"
+  },
+  "fr14": {
+    "sha256": "813ceb8b45b8ec0611bba2c5f85bef8a61aeb20e225fae2abf3e3934ac0375fc",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Les_degr%C3%A9s_de_l%27adjectif_qualificatif"
+  },
+  "fr15": {
+    "sha256": "2734a0f5e858844402f25d39ce0d1e3cae9edaa86eb3e542a5589692eb771a5c",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Les_pronoms_et_les_adjectifs_pronoms"
+  },
+  "fr16": {
+    "sha256": "70fb2a367796cba22cad5dad1ad468e54927ed5d9dbc593e468387d068bd36dd",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Les_mots_invariables"
+  },
+  "fr17": {
+    "sha256": "048143f15c7d5ee73e8ce8325e650f9432a3b87aa6e0beef8721d34f661ee419",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Conjugaisons"
+  },
+  "fr18": {
+    "sha256": "62c3affc779bceee24d498e78424f2310630c5727c102a29644bb976c44aa79f",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Conjonctions"
+  },
+  "fr19": {
+    "sha256": "789c151abd1c32162f026d57369c4b6673e397a060598d87ad35fce993afa6da",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le_r%C3%B4le_des_cas"
+  },
+  "fr2": {
+    "sha256": "767be491ee77ad0509b6dadea0b0077c483c093f67170c5740ba0df177746335",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_1"
+  },
+  "fr20": {
+    "sha256": "b79f5eba9952a59ce6ab73c6f35ba456f2ef6856176329812a2c89cb4f611207",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Les_formes_impersonnelles"
+  },
+  "fr21": {
+    "sha256": "ef865db305ddd8331f7311c59d75c144216f130eb43f8f517f5d64e33ab55a22",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Tableau_des_emplois_de_ut"
+  },
+  "fr22": {
+    "sha256": "b7a504b0ad18b981d356bb2edfc16169978f272e2efa3b8e4a200df8f24c65df",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Petite_syntaxe_%C3%A0_l%27usage_de_la_version"
+  },
+  "fr23": {
+    "sha256": "879037fba2dd02da4bc4a3104abf92e78b16eb50e48a802d586df1bcdba7012a",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Vocabulaire/Les_400_mots_les_plus_fr%C3%A9quents"
+  },
+  "fr3": {
+    "sha256": "ed1a2fefc047a9b5051a3c7116249907a25fc5bf9c94cd8a5a56bac77bc880f6",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_2"
+  },
+  "fr4": {
+    "sha256": "a950260369b9bc04fa27990498e717bd6c41999340970d9657893deb0f6f493a",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_3"
+  },
+  "fr5": {
+    "sha256": "ff679fa2fd820e9e816df8cb8234f2c2bd01be01b404d70a8bea886f947522e8",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_4"
+  },
+  "fr6": {
+    "sha256": "d05d04c2acb4eb8fc994c258ffc2bba6205007fadbd5b64763ae3063cbc089b5",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_5"
+  },
+  "fr7": {
+    "sha256": "d2eddeea70e694e4ed60e22cc69440db6c677e3656f84928b821a3f1dc2e2235",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_6"
+  },
+  "fr8": {
+    "sha256": "7a8084e492f266cd569b8ef23691251b973ae0ee85dedb00f4dc670c7fa28d18",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_7"
+  },
+  "fr9": {
+    "sha256": "1713d4b25581e7ee1aeb3355f9500a89032dccf6ae82e956d6e92c8d5100fc79",
+    "url": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_8"
+  },
+  "freg": {
+    "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+    "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/san-deu/COPYING"
+  },
+  "gd2": {
+    "sha256": "2bbc65f52e25890e5f3e0c79351a8dfc1439a27e8c0e9880ba375b5a133a3446",
+    "url": "https://de.wikibooks.org/wiki/Altgriechisch:_Lektionen:_Sokrates,_die_Bremse"
+  },
+  "gd3": {
+    "sha256": "5801240bfed0e74b88b899064bd8c8485edf60ddb3057576a2d0f1fe35d29cff",
+    "url": "https://de.wikibooks.org/wiki/Altgriechisch:_Lektionen:_Ein_Leib,_viele_Glieder"
+  },
+  "gd4": {
+    "sha256": "46cfc91fcaba6ff0f063921091b4ea1929087df8c800bbe67dc343f7c9509a9a",
+    "url": "https://de.wikibooks.org/wiki/Altgriechisch:_Lektionen:_Der_Ursprung_der_Tiere"
+  },
+  "gd5": {
+    "sha256": "d06b6cf3269907d83b6b8bf79c21ebc5bc9e1c809f1aeae53ca5d59a13e75ac1",
+    "url": "https://de.wikibooks.org/wiki/Altgriechisch:_Lektionen:_Sokrates,_die_Hebamme"
+  },
+  "ges5": {
+    "sha256": "261962819c1ac4c2b0e6b0a87737748d12c2b289b9b97b607318616e9dde02eb",
+    "url": "https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/5"
+  },
+  "grfr": {
+    "sha256": "650de7e531e646d5deb8cc6e3ac00149c3731ca7156adda0548fd3aad9915bda",
+    "url": "https://fr.wikibooks.org/wiki/Grec_ancien/Version_imprimable"
+  },
+  "hb1Chr.xml": {
+    "sha256": "8b59992b6607c6ca0fc423813be8cc244f011c1da32bc8485c0c0f581a897ed4",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/1Chr.xml"
+  },
+  "hb1Kgs.xml": {
+    "sha256": "832ba10f605dce34c4888ee0a795d91edc2b293391d6ae9c36c36c6350761a3e",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/1Kgs.xml"
+  },
+  "hb1Sam.xml": {
+    "sha256": "960432732c22286b82d80b6b25af8d10dc5f2e82a4e5e48b2e3a1b1eea17f3cb",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/1Sam.xml"
+  },
+  "hb2Chr.xml": {
+    "sha256": "507294e8ca0fcf31ec25fe62fa24a7f2581f53116519bf08cfe96ff85e9c99fb",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/2Chr.xml"
+  },
+  "hb2Kgs.xml": {
+    "sha256": "056db5393beaef0a1159d9bcaac7dfd865df9bab2eb240ea90e9fa3f0c0e7449",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/2Kgs.xml"
+  },
+  "hb2Sam.xml": {
+    "sha256": "e7793e141ed94eadbd2dfb23936abbb4062e81a7dcd41114a6e36644f50b8333",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/2Sam.xml"
+  },
+  "hbAmos.xml": {
+    "sha256": "6ad94c6a18076762f1a458720c62156d354e5111ee25719b7792b70792d0084d",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Amos.xml"
+  },
+  "hbDan.xml": {
+    "sha256": "bc69d0fa9708dacb11ea6d587509250bf1bcc1b4343eac2d6e97f8b41518fc0d",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Dan.xml"
+  },
+  "hbDeut.xml": {
+    "sha256": "04f8087442a1e67a631cd70f2ac4e42fe0a780ae132edb165a3a29f3f290358f",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Deut.xml"
+  },
+  "hbEccl.xml": {
+    "sha256": "2dfc858d19048f6479eca33b9fe781c2d7e9059e9ae3ab0b37b802d3afec02bb",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Eccl.xml"
+  },
+  "hbEsth.xml": {
+    "sha256": "f9b5b8adaf504dcac409bb6a27c9328967f47eeb4e920070cd53ef5301299019",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Esth.xml"
+  },
+  "hbExod.xml": {
+    "sha256": "04868367cdacb6ccdc61488e923e20f918172042e6437842a0621f63ac5b847f",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Exod.xml"
+  },
+  "hbEzek.xml": {
+    "sha256": "90bf8adfa66b2f6695c702263fe668755c99c6afc386202c12de4f704f5d4e46",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Ezek.xml"
+  },
+  "hbEzra.xml": {
+    "sha256": "fb28ff697d0ee17eba5b4db47fb7261ee1870cea0d5701bfc77c9e28d4138129",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Ezra.xml"
+  },
+  "hbGen.xml": {
+    "sha256": "0526e5c9a5fb4d907847645f954ed3d1268fa69decbd872056cedd2668d86449",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Gen.xml"
+  },
+  "hbHab.xml": {
+    "sha256": "2592b212d816775adc8dac46bd0c46263982c308a186dde64dfb8239c57bd2d1",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Hab.xml"
+  },
+  "hbHag.xml": {
+    "sha256": "26ebbae4fe491cf89ce70e1264cbcbf66a562b497cb214b677e67a9a43ad545c",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Hag.xml"
+  },
+  "hbHos.xml": {
+    "sha256": "f38ae44a3a97d142768bd5f4d40e77b69265184f9a5aec9e6af1b9b226e8daae",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Hos.xml"
+  },
+  "hbIsa.xml": {
+    "sha256": "0807678de609bdef284bed5400b94ddab570d101b593c7f59ae1939015572fa2",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Isa.xml"
+  },
+  "hbJer.xml": {
+    "sha256": "1a7ad7bc26a2cae1d3964230e8eb73043bc1f32505cb86cd69a25261dc39f493",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Jer.xml"
+  },
+  "hbJob.xml": {
+    "sha256": "7db3311184122f37a8fd52f3c7c0c4a6d2da7b77ee82f4fdb26bcba9171d297f",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Job.xml"
+  },
+  "hbJoel.xml": {
+    "sha256": "c0fefc6881afe949b023968106cdccc05a690734b8bb6e9aa48914d77e5369af",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Joel.xml"
+  },
+  "hbJonah.xml": {
+    "sha256": "1e1afcc3aaba1399d5c884ee106894c6bfca87c8c81fa57783ab75a923eee17d",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Jonah.xml"
+  },
+  "hbJosh.xml": {
+    "sha256": "a066200ab2269c0a86a2e9ba119a3d0fce8c5f7ecc44bb53ec134b83dffc6006",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Josh.xml"
+  },
+  "hbJudg.xml": {
+    "sha256": "3b3a909f04041dbd52dc6b7293a96ce75d94db8a90fdeda878943db7b8fac57f",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Judg.xml"
+  },
+  "hbLam.xml": {
+    "sha256": "be68fc6a913313367280c2596e28733ee8cf877c12a65227237733b40d0248c4",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Lam.xml"
+  },
+  "hbLev.xml": {
+    "sha256": "e21e70265c9ef500182f8ccb4f4e1186e5a79e1169d24cef23cc479baf07b191",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Lev.xml"
+  },
+  "hbMal.xml": {
+    "sha256": "1583e6a701406dce7b8c2bf85e3522ec31383756de130685fc7c2eb6df8964b2",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Mal.xml"
+  },
+  "hbMic.xml": {
+    "sha256": "267e111adc1b941e32444816af07aa136ecde02cb315cd42597f78b393e67a01",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Mic.xml"
+  },
+  "hbNah.xml": {
+    "sha256": "5993b28bdbee3c922e3e93002d343a655493e8bd45e3472f3b62d77beadcb62c",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Nah.xml"
+  },
+  "hbNeh.xml": {
+    "sha256": "be082e95c206469122455b9849d4dd08da50c817732d8198c1beece90402801a",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Neh.xml"
+  },
+  "hbNum.xml": {
+    "sha256": "02e4febfcc027d10b3e35e4f091eae67a40d26f37b6254faac6b4af053fe4896",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Num.xml"
+  },
+  "hbObad.xml": {
+    "sha256": "1e893e552a7ed7e2e6d4048637ff5da8a2853a9e4432f4095cede80b959d850c",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Obad.xml"
+  },
+  "hbProv.xml": {
+    "sha256": "964f99c00239b53b854c4686c99490c8d1ac7664784a30afdfc23781a3abb161",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Prov.xml"
+  },
+  "hbPs.xml": {
+    "sha256": "f8ca52eb40aff5bbcc69f5d9a4e6a668d93a5756d616e233986fa6602abec334",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Ps.xml"
+  },
+  "hbRuth.xml": {
+    "sha256": "fb6a2660383c7176941cb87b2be182ef634b66d49d057635869f4d9cb1f0a11e",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Ruth.xml"
+  },
+  "hbSong.xml": {
+    "sha256": "5cd6ae36d32c059aaf794af5a5eaed914ac643486db3e412eb0b969760db82ca",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Song.xml"
+  },
+  "hbZech.xml": {
+    "sha256": "2e287c8d0e0abd3bf601eb8ef9b4ee6ca3ae12cf36c0ed1612a7dcca54a2e777",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Zech.xml"
+  },
+  "hbZeph.xml": {
+    "sha256": "eb5bd2a745fba1ffeed31dfafd834ce7c290929c992390be1a2b9451d22dea2e",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Zeph.xml"
+  },
+  "hbo": {
+    "sha256": "9bf4a2890c25372e4c1dc750d550bfb4eacfbfcb63c53123b0628159370d1878",
+    "url": "https://raw.githubusercontent.com/openscriptures/morphhb/master/LICENSE.md"
+  },
+  "ipumd": {
+    "sha256": "70d01c611d13edb26f39fae223c645367efddc641261841467d9f2622248d930",
+    "url": "https://raw.githubusercontent.com/oraec/formerly-mdc-now_unicode/main/AES/oraec21.md"
+  },
+  "iputext": {
+    "sha256": "b364aa46f579f0f0280697d35ce456ae5a46f0f0bc51e71edf716c01580afaf8",
+    "url": "https://oraec.github.io/corpus/oraec21_text.html"
+  },
+  "oraec": {
+    "sha256": "eb424f63c2c6dd90ad36b3708b0d573d06bd942f0a44efc75e58eac9840d08cf",
+    "url": "https://oraec.github.io/corpus/"
+  },
+  "osdict": {
+    "sha256": "a628f4f89f8bdaf2483fd3faf1abc8653cc6717758dfc9f24beb7571d9bdd0c4",
+    "url": "https://raw.githubusercontent.com/openscriptures/HebrewLexicon/master/HebrewStrong.xml"
+  },
+  "osrights": {
+    "sha256": "9a129c25674387c494571c3828aa3a8eb78459c165e275c313ae26994ce8ff22",
+    "url": "https://raw.githubusercontent.com/openscriptures/HebrewLexicon/master/readme.md"
+  },
+  "phi0448_002eng2": {
+    "sha256": "90665a4ad046e9199f2896eeded5f8427d43c4f2d84dc721c64254d37d762ff6",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0448/phi002/phi0448.phi002.perseus-eng2.xml"
+  },
+  "phi0474_013eng2": {
+    "sha256": "751291a78be36354ec39ee579e9e2c556c85bcbfc329fca7cee7d0915f5066c7",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi013/phi0474.phi013.perseus-eng2.xml"
+  },
+  "phi0474_014eng2": {
+    "sha256": "b345df341e31de56ef8ce0e6839771cea3ee1d21ba56952a5e0f53d461a8b0ec",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi014/phi0474.phi014.perseus-eng2.xml"
+  },
+  "phi0474_014lat2": {
+    "sha256": "0d7ca0e109df0f7550740ef949eb69daef34869f8161da9be2386d856640b0a1",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi014/phi0474.phi014.perseus-lat2.xml"
+  },
+  "phi0474_015eng2": {
+    "sha256": "a2b8a85fea1e6bd3fc59d4820dbf8e5e2c2a4142223f9d23157378e0bb8b4f5f",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi015/phi0474.phi015.perseus-eng2.xml"
+  },
+  "phi0474_015lat2": {
+    "sha256": "3545229424b97fd6d5a3a29dcec05c2cb4d1d7b6bd0f3e51351cc6e035d96486",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi015/phi0474.phi015.perseus-lat2.xml"
+  },
+  "phi0690_002eng2": {
+    "sha256": "664bfe22534e7fb71e1222e942e5e2889eaf1cd30feb48aadfe2e17b7accd879",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-eng2.xml"
+  },
+  "readmeGR": {
+    "sha256": "9733e53be0cb9adf77c1e3359fffc81911bbf0dc17b9095b3912768b1a663275",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/README.md"
+  },
+  "readmeLA": {
+    "sha256": "7ea684aea5b084c38fc919da2adf0df8339490243a43bf744fb8e27384d82623",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/README.md"
+  },
+  "sa1": {
+    "sha256": "4de93bbcc5d8e29d5082bf3ed505a4b54e87b5e7ba9d4fca51fbd0052bdd2473",
+    "url": "https://en.wikibooks.org/wiki/Sanskrit/Basic_grammar"
+  },
+  "sa2": {
+    "sha256": "dcb6b605c867560294fd2ac8f1edf34ae40364edaab029184c785344108a348a",
+    "url": "https://en.wikibooks.org/wiki/Sanskrit/Nouns"
+  },
+  "sa3": {
+    "sha256": "b69a206cf2b9ae5feedb9da2b732fd4923ca0cb037eddd02460f90aab57e9706",
+    "url": "https://en.wikibooks.org/wiki/Sanskrit/Verbs"
+  },
+  "sa4": {
+    "sha256": "0a4a2d1f8239bb3390e65ef93575272dab80f1117e4384667187c33f9551313d",
+    "url": "https://en.wikibooks.org/wiki/Sanskrit/Sandhi"
+  },
+  "sanDE": {
+    "sha256": "af1828e4d75dbe2e3efdcae44234cad9e0e56d0c5507b18d3d2dd3c05fc18ae9",
+    "url": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/san-deu/san-deu.tei"
+  },
+  "signlicense": {
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "url": "https://www.unicode.org/license.txt"
+  },
+  "signlist": {
+    "sha256": "ff58e5823bd095166564a006e47d111130813dcf8bf234ef79fa51a870edb48f",
+    "url": "https://www.unicode.org/Public/16.0.0/ucd/UnicodeData.txt"
+  },
+  "sinmd": {
+    "sha256": "368bc5c6c0713117176e74cb40118bc5c63513e0e1aff4f350231f21293984a0",
+    "url": "https://raw.githubusercontent.com/oraec/formerly-mdc-now_unicode/main/AES/oraec17.md"
+  },
+  "sintext": {
+    "sha256": "e8965a7ea3b84007430633a85ed58b03885e3cc34cfa52b76a92ee2c5d26ef51",
+    "url": "https://oraec.github.io/corpus/oraec17_text.html"
+  },
+  "ss1": {
+    "sha256": "adb799d6d39337221be725fc63b7f2bfdc873b46bbec7af547fab2293e324b0b",
+    "url": "https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_I"
+  },
+  "sweet": {
+    "sha256": "2b84a67dab866ef3e2c7f54602a0ed0ac6934257df3c1e3cd9c245a754c4945d",
+    "url": "https://www.gutenberg.org/cache/epub/34316/pg34316-images.html"
+  },
+  "tlg0016_001eng2": {
+    "sha256": "517fcce78c9f461dad4f7d9e9cd599b325b6ee53241c46ddfd1a49a511303a3e",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml"
+  },
+  "tlg0059_001eng2": {
+    "sha256": "b7d19e69c54e857424e6be967b6f625a95a1e9e6c44d91eda79c17bd1e06cd85",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg001/tlg0059.tlg001.perseus-eng2.xml"
+  },
+  "tlg0059_001grc1": {
+    "sha256": "45ea0a0f2951ebdd4fb841dea02db341dc205da5001e4ff50bc20898a31955e1",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml"
+  },
+  "tlg0059_004eng2": {
+    "sha256": "b097e08a8d4a971e9c16eb876198355bcbd10e64114a9e3976bebe0c23f4fd46",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg004/tlg0059.tlg004.perseus-eng2.xml"
+  },
+  "tlg0059_004grc2": {
+    "sha256": "f7e26d7d4126e46f6546600ae9ad445836814fad8c3551e1a5b0f454f3e9e1a6",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg004/tlg0059.tlg004.perseus-grc2.xml"
+  },
+  "tlg0059_005eng2": {
+    "sha256": "545fbde1f98a374ffd8dd3aa321ef3957aba9b33ae829eca9b0e86ec19486fc9",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg005/tlg0059.tlg005.perseus-eng2.xml"
+  },
+  "tlg0059_005grc2": {
+    "sha256": "b55c8e9dbc6b5a2eabea4e1a55db8ee855ac06996eb93bf39771570de4f51c9f",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg005/tlg0059.tlg005.perseus-grc2.xml"
+  },
+  "tlg0059_006eng2": {
+    "sha256": "235ba402c2d9b68183a4841cfe25b5ba0ae0d6459ff86f14f09b9e0ae6e77b2a",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg006/tlg0059.tlg006.perseus-eng2.xml"
+  },
+  "tlg0059_006grc2": {
+    "sha256": "b1457d6fe4b3eed6110f6dda1e878705fa717a6438298adfbf3ca3319a8163fe",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml"
+  },
+  "tlg0059_007eng2": {
+    "sha256": "28b39e541974910a252eca7c9dc1d32107378f7a693f99aeb72e8b5835807d2f",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg007/tlg0059.tlg007.perseus-eng2.xml"
+  },
+  "tlg0059_007grc2": {
+    "sha256": "83a44ba4eb09f458d4189f016233ead0863f321246a6f1bef92fc8d461c76b2b",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml"
+  },
+  "tlg0059_008eng2": {
+    "sha256": "00eaede28d19e1eb9a3d4e11b007f1c914a9f5c77f2362fa2589dc64d9228438",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg008/tlg0059.tlg008.perseus-eng2.xml"
+  },
+  "tlg0059_008grc2": {
+    "sha256": "87c46a79067e0edc552136cc12650f95f4893c8295201b21d4971117c20e8484",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg008/tlg0059.tlg008.perseus-grc2.xml"
+  },
+  "tlg0059_009eng2": {
+    "sha256": "859bd2b4927f8bf4eeb58aca98f4cae47a5d66f482aac45d51b9433557ada3ef",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-eng2.xml"
+  },
+  "tlg0059_009grc2": {
+    "sha256": "e0c75d9e5856bbb92ba51b205c078b7692127492b331d89c73e857fb7babe00e",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml"
+  },
+  "tlg0059_010eng2": {
+    "sha256": "8259c786aa30d82ab58ddeb4584537e64c92b34948176fbaab36935946fe1c34",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg010/tlg0059.tlg010.perseus-eng2.xml"
+  },
+  "tlg0059_010grc2": {
+    "sha256": "aa9914ccd1d3c013b0948fd150730a9beb902971ae27a95b47e19cdaf3009ea2",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg010/tlg0059.tlg010.perseus-grc2.xml"
+  },
+  "xcllic": {
+    "sha256": "f26f88bcce10dab8296ba1d7c4d455db46a73b18fd3a88626e882a5779cd49fe",
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Classical_Armenian-CAVaL/master/LICENSE.txt"
+  },
+  "xclread": {
+    "sha256": "6be18ddda2a02f6ee92ef7a01b4b2cad02dfc3e0750bf027b1c52398d64105f3",
+    "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Classical_Armenian-CAVaL/master/README.md"
+  }
+}

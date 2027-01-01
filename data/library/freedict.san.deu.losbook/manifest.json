@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "id": "freedict.san.deu",
+  "version": "1.0.0",
+  "work": "freedict.san.deu",
+  "distribution": "community",
+  "kind": "dictionary",
+  "format": "entries",
+  "scheme": "headword",
+  "dependencies": [],
+  "title": "Sanskrit-German FreeDict Dictionary",
+  "author": "FreeDict contributors",
+  "study_language": "sa",
+  "rights_holder": "FreeDict contributors",
+  "license": "GPL-2.0-or-later",
+  "source": "https://raw.githubusercontent.com/freedict/fd-dictionaries/master/san-deu/san-deu.tei",
+  "credit": "FreeDict · Michael Bunk and contributors · GPL-2.0-or-later",
+  "explanation_language": "de",
+  "editor": "Michael Bunk"
+}

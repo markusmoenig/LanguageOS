@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "id": "tlg0016.tlg001.perseus-eng2",
+  "version": "1.0.0",
+  "work": "tlg0016.tlg001",
+  "distribution": "community",
+  "kind": "translation",
+  "format": "passages",
+  "scheme": "classics.book.division.passage",
+  "dependencies": [],
+  "title": "Histories",
+  "author": "Herodotus",
+  "study_language": "grc",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0016/tlg001/tlg0016.tlg001.perseus-eng2.xml",
+  "credit": "Herodotus, Histories. A. D. Godley · 1920-1925. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "parts": [
+    {
+      "number": 1,
+      "label": "1"
+    },
+    {
+      "number": 2,
+      "label": "2"
+    },
+    {
+      "number": 3,
+      "label": "3"
+    },
+    {
+      "number": 4,
+      "label": "4"
+    },
+    {
+      "number": 5,
+      "label": "5"
+    },
+    {
+      "number": 6,
+      "label": "6"
+    },
+    {
+      "number": 7,
+      "label": "7"
+    },
+    {
+      "number": 8,
+      "label": "8"
+    },
+    {
+      "number": 9,
+      "label": "9"
+    }
+  ],
+  "citation": "Hdt.",
+  "translated_from": "tlg0016.tlg001.perseus-grc2",
+  "translator": "A. D. Godley",
+  "translation_language": "en",
+  "source_license": "CC BY-SA 4.0",
+  "edition": "A. D. Godley · 1920-1925 · Modernized by Perseus"
+}

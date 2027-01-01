@@ -108,3 +108,9 @@ node tools/build-site.mjs
 5. Review and commit both `docs/updates/stable.json` and `docs/updates/mac/appcast.xml`. Deploy the website Worker using the commands above with the default site build. The build verifies both feed signatures and requires matching versions. The Worker routes `/updates/mac/LanguageOS-X.Y.Z.dmg` to the same GitHub release as the ZIPs. Verify with `cargo run --locked --example update_feed -- --check-live` and test an upgrade from the preceding portable release. Keep old assets available. Correct a bad release with a higher version.
 
 The Worker redirects `/updates/vX.Y.Z/LanguageOS-<platform>.zip` to the corresponding release asset in `markusmoenig/LanguageOS`. For a website preview only, pass a saved GitHub release response to `node tools/build-site.mjs`. This previews links without changing the signed feed.
+
+## Website and Desk news
+
+Edit [docs/news.json](../docs/news.json) once for both surfaces. Prepend dated posts in descending order with a unique HTML anchor ID, ISO date, category, title and plain text body. Optional actions are `editor` and `download`. Group optional editions by language and use the published catalog IDs. The Desk accepts up to 32 posts and 128 KiB. Archive older posts before exceeding those limits.
+
+Run `node tools/build-site.mjs` to render the homepage and copy the feed unchanged to `/news.json`. After a website deployment, verify that the served file matches the source. The Desk bundles a copy at build time, fetches newer posts over HTTPS and keeps a local copy for offline use. A news post neither publishes an edition nor changes a signed application update feed.

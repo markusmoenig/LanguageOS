@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "id": "wlc.oshb",
+  "version": "1.0.0",
+  "work": "wlc.oshb",
+  "distribution": "community",
+  "kind": "book",
+  "format": "sections",
+  "scheme": "bible.book-chapter-verse",
+  "dependencies": [],
+  "title": "Hebrew Bible · Westminster Leningrad Codex",
+  "author": "Various authors",
+  "study_language": "hbo",
+  "rights_holder": "Open Scriptures Hebrew Bible",
+  "license": "CC BY 4.0",
+  "source": "https://github.com/openscriptures/morphhb/tree/master/wlc",
+  "credit": "Westminster Leningrad Codex · Christopher V. Kimball · Open Scriptures Hebrew Bible Project · CC BY 4.0",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Gen"
+    },
+    {
+      "number": 2,
+      "label": "Exod"
+    },
+    {
+      "number": 3,
+      "label": "Lev"
+    },
+    {
+      "number": 4,
+      "label": "Num"
+    },
+    {
+      "number": 5,
+      "label": "Deut"
+    },
+    {
+      "number": 6,
+      "label": "Josh"
+    },
+    {
+      "number": 7,
+      "label": "Judg"
+    },
+    {
+      "number": 8,
+      "label": "1Sam"
+    },
+    {
+      "number": 9,
+      "label": "2Sam"
+    },
+    {
+      "number": 10,
+      "label": "1Kgs"
+    },
+    {
+      "number": 11,
+      "label": "2Kgs"
+    },
+    {
+      "number": 12,
+      "label": "Isa"
+    },
+    {
+      "number": 13,
+      "label": "Jer"
+    },
+    {
+      "number": 14,
+      "label": "Ezek"
+    },
+    {
+      "number": 15,
+      "label": "Hos"
+    },
+    {
+      "number": 16,
+      "label": "Joel"
+    },
+    {
+      "number": 17,
+      "label": "Amos"
+    },
+    {
+      "number": 18,
+      "label": "Obad"
+    },
+    {
+      "number": 19,
+      "label": "Jonah"
+    },
+    {
+      "number": 20,
+      "label": "Mic"
+    },
+    {
+      "number": 21,
+      "label": "Nah"
+    },
+    {
+      "number": 22,
+      "label": "Hab"
+    },
+    {
+      "number": 23,
+      "label": "Zeph"
+    },
+    {
+      "number": 24,
+      "label": "Hag"
+    },
+    {
+      "number": 25,
+      "label": "Zech"
+    },
+    {
+      "number": 26,
+      "label": "Mal"
+    },
+    {
+      "number": 27,
+      "label": "Ps"
+    },
+    {
+      "number": 28,
+      "label": "Prov"
+    },
+    {
+      "number": 29,
+      "label": "Job"
+    },
+    {
+      "number": 30,
+      "label": "Song"
+    },
+    {
+      "number": 31,
+      "label": "Ruth"
+    },
+    {
+      "number": 32,
+      "label": "Lam"
+    },
+    {
+      "number": 33,
+      "label": "Eccl"
+    },
+    {
+      "number": 34,
+      "label": "Esth"
+    },
+    {
+      "number": 35,
+      "label": "Dan"
+    },
+    {
+      "number": 36,
+      "label": "Ezra"
+    },
+    {
+      "number": 37,
+      "label": "Neh"
+    },
+    {
+      "number": 38,
+      "label": "1Chr"
+    },
+    {
+      "number": 39,
+      "label": "2Chr"
+    }
+  ],
+  "editor": "Daniel Owens and David Troidl"
+}

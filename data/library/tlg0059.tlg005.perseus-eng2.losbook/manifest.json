@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "id": "tlg0059.tlg005.perseus-eng2",
+  "version": "1.0.0",
+  "work": "tlg0059.tlg005",
+  "distribution": "community",
+  "kind": "translation",
+  "format": "passages",
+  "scheme": "classics.division.passage",
+  "dependencies": [],
+  "title": "Cratylus",
+  "author": "Plato",
+  "study_language": "grc",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg005/tlg0059.tlg005.perseus-eng2.xml",
+  "credit": "Plato, Cratylus. Harold North Fowler · 1926. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Page"
+    }
+  ],
+  "translated_from": "tlg0059.tlg005.perseus-grc2",
+  "translator": "Harold North Fowler",
+  "translation_language": "en",
+  "source_license": "CC BY-SA 4.0",
+  "edition": "Harold North Fowler · 1926"
+}

@@ -7,6 +7,7 @@ mod authoring;
 mod course;
 mod downloads;
 mod markers;
+pub(crate) mod news;
 mod notebook;
 mod workspaces;
 use crate::author::{Field, Form};
@@ -29,12 +30,13 @@ pub use notebook::{PageCopy, WritingKey};
 use serde::{Deserialize, Serialize};
 use unicode_segmentation::UnicodeSegmentation;
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize, Deserialize)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Hash, Serialize, Deserialize)]
 pub enum Kind {
     Reader,
     Dictionary,
     Grammar,
     Books,
+    News,
     Notebook,
 }
 use Kind::*;
@@ -43,6 +45,7 @@ impl Kind {
         match self {
             Notebook => [362., 238.],
             Books => [348., 312.],
+            News => [340., 230.],
             Reader => [370., 300.],
             Dictionary | Grammar => [335., 225.],
         }
@@ -383,6 +386,10 @@ pub enum Action {
     CloseSlip(usize),
     File,
     CheckUpdates,
+    WhatsNew,
+    RefreshNews,
+    NewsList(usize),
+    NewsLink(usize, Option<usize>),
     Paste,
     Bring(usize),
     Library,
@@ -802,6 +809,7 @@ pub struct Picker {
 }
 
 pub struct Desk {
+    pub(crate) news: news::Bulletin,
     pub(crate) account: Account,
     pub language_search: String,
     download: Option<std::thread::JoinHandle<anyhow::Result<Catalog>>>,
@@ -838,6 +846,11 @@ fn layout(kind: Kind, [w, h]: [f32; 2]) -> Rect {
             let width = (left * 0.86).clamp(380., 632.);
             let height = (room * 0.49).clamp(265., 460.);
             Rect(margin + 18., h - height - 52., width, height)
+        }
+        News => {
+            let width = (w - 40.).clamp(340., 570.);
+            let height = (room - 54.).clamp(230., 540.);
+            Rect((w - width) / 2., 37. + (room - height) / 2., width, height)
         }
         Books => {
             let width = right.max(348.);
@@ -912,7 +925,14 @@ impl Desk {
     }
     pub fn new(size: [f32; 2], previous: Option<Session>) -> Self {
         let session = previous.unwrap_or_else(|| Self::fresh(size, Catalog::discover(&[])));
+        let mut news = news::Bulletin::new(session.store.as_ref().is_some_and(Store::remote));
+        if session.windows.iter().any(|w| w.kind == News)
+            && session.store.as_ref().is_some_and(Store::remote)
+        {
+            news.refresh();
+        }
         let mut d = Self {
+            news,
             session,
             download: None,
             account: Account::default(),
@@ -2144,6 +2164,12 @@ impl Desk {
             }
             Open(k) => self.open(k, 0, None),
             Library => self.browse(),
+            WhatsNew => self.show_news(),
+            RefreshNews => self.news.refresh(),
+            NewsList(i) => {
+                self.news.expanded = (self.news.expanded != Some(i)).then_some(i);
+            }
+            NewsLink(index, edition) => self.news_link(index, edition),
             Contents => {
                 let win = s.windows.last()?;
                 let v = s.docs[win.doc].source.volume()?;
@@ -2230,9 +2256,9 @@ impl Desk {
             }
             Arrange => {
                 self.focus = false;
-                let mut offsets = [0.; 5];
+                let mut offsets = std::collections::HashMap::new();
                 for w in &mut s.windows {
-                    let n = &mut offsets[w.kind as usize];
+                    let n = offsets.entry(w.kind).or_insert(0.);
                     w.rect = layout(w.kind, self.size);
                     w.rect.0 += *n;
                     w.rect.1 += *n;
@@ -2332,6 +2358,7 @@ impl Desk {
     }
     pub fn draw(&mut self, c: &mut Canvas) {
         self.poll_download();
+        self.poll_news();
         self.sync_course();
         crate::ui::draw(self, c)
     }

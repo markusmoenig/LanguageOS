@@ -18,6 +18,10 @@ for(const entry of source.split('%%')){
 for(const tag of ['zh-Hans','zh-Hant','sr-Latn','sr-Cyrl','az-Arab','pa-Arab','pa-Guru']){
   languages[tag]=[english.of(tag),german.of(tag),names(tag).of(tag)||'',''];
 }
+// Alternate search terms for historical language collections.
+languages.hbo[3]='Biblical Hebrew';
+languages.egy[3]+=' Middle Egyptian';
+languages.xcl[3]='Grabar';
 if(Object.keys(languages).length<7500) throw Error('Incomplete registry');
 writeFileSync('data/languages.json',JSON.stringify(languages,null,0).replaceAll('],"','],\n"')+'\n');
 console.log(source.split('\n')[0],process.versions.cldr,Object.keys(languages).length);

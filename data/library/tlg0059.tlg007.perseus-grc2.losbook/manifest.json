@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "tlg0059.tlg007.perseus-grc2",
+  "version": "1.0.0",
+  "work": "tlg0059.tlg007",
+  "distribution": "community",
+  "kind": "book",
+  "format": "sections",
+  "scheme": "classics.division.passage",
+  "dependencies": [],
+  "title": "Sophist",
+  "author": "Plato",
+  "study_language": "grc",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml",
+  "credit": "Plato, Sophist. John Burnet · 1905. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "editor": "John Burnet",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Page"
+    }
+  ],
+  "edition": "John Burnet · 1905"
+}

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {renderNews} from '../tools/news.mjs';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -33,10 +34,29 @@ test('the Mac feed is signed by LanguageOS and matches the release channel',asyn
 });
 
 test('the toolbar opens a separate download page',()=>{
-  for(const page of ['index','library','download','contribute','privacy','admin']){
+  for(const page of ['index','library','download','contribute','editor','privacy','admin']){
     const html=readFileSync(new URL('../docs/'+page+'.html',import.meta.url),'utf8');
     assert.match(html,/<nav[^>]*>[\s\S]*href="\/download"[^>]*>Download<\/a>/);
     assert.doesNotMatch(html,/#downloads/);
     assert.ok(html.includes('href="mailto:markus@moenig.io">Contact</a>'));
   }
+});
+
+test('homepage news links to all 40 editions in the seven-language Library update',()=>{
+  const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+  const html=read('docs/index.html');
+  assert.match(html,/<a href="#news">News<\/a>/);
+  assert.ok(html.includes('<!-- news -->'));
+  const news=renderNews(JSON.parse(read('docs/news.json')));
+  const dates=[...news.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(dates.length>=3);
+  assert.deepEqual(dates,dates.toSorted().reverse());
+  const update=news.split('<article id="library-15">')[1].split('</article>')[0];
+  const ids=[...update.matchAll(/href="\/library\?edition=([^"]+)"/g)].map(m=>m[1]);
+  const {catalog}=JSON.parse(read('data/catalog/catalog.json'));
+  const entries=new Map(catalog.resources.map(({meta})=>[meta.id,meta]));
+  assert.equal(ids.length,40);
+  assert.equal(new Set(ids).size,40);
+  for(const id of ids)assert.ok(entries.has(id),id);
+  assert.equal(new Set(ids.map(id=>entries.get(id).study_language)).size,7);
 });

@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: MPL-2.0
+// Run from backend after the website and catalog example are built.
+import {pathToFileURL} from 'node:url';
+import {chromium} from 'playwright-core';
+import {unzipSync,strFromU8} from 'fflate';
+import {readFileSync,mkdirSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {validate} from './intake.mjs';
+import assert from 'node:assert/strict';
+const dir='../data/library/white.losbook/';
+const meta=JSON.parse(readFileSync(dir+'manifest.json'));
+const rows=readFileSync(dir+'sections.tsv','utf8').split('\n').map(s=>s.split('\t')[1]);
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try{
+  const page=await browser.newPage({viewport:{width:1440,height:990}});
+  page.setDefaultTimeout(4000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',r=>r.fulfill({path:'../target/site/'+new URL(r.request().url()).pathname.slice(1)}));
+  await page.goto('https://languageos.org/editor.html');
+  await page.locator('details').first().evaluate(el=>el.open=true);
+  for(const k of ['title','author','study_language','explanation_language','license','source','rights_holder','credit'])
+    await page.fill('#meta-'+k,meta[k]);
+  await page.locator('details').first().evaluate(el=>el.open=false);
+  await page.fill('#title',rows[0]);
+  const add=async k=>{await page.selectOption('#kind',k);await page.click('#add')};
+  await add('paragraph');
+  await page.fill('article textarea',rows[2]);
+  await add('table');
+  await page.selectOption('article select','script');
+  await page.fill('article input',rows[1]);
+  const tsv=rows.slice(4,10).map(s=>s.replace(/^(\S+ \S+) (.+) (\S+)$/,'$1\t$2\t$3'));
+  await page.locator('td input,th input').first().evaluate((e,text)=>{
+    const clipboardData=new DataTransfer();
+    clipboardData.setData('text/plain',text);
+    e.dispatchEvent(new ClipboardEvent('paste',{clipboardData,cancelable:true}));
+  },['Form\tPhonetic Value\tName',...tsv].join('\n'));
+  const download=async id=>{
+    const [f]=await Promise.all([page.waitForEvent('download'),page.click(id)]);
+    return readFileSync(await f.path());
+  };
+  const draft=await download('#save');
+  await page.reload();
+  await page.waitForSelector('#add');
+  await page.setInputFiles('#file',{name:'test.losdraft',mimeType:'application/octet-stream',buffer:draft});
+  await page.waitForSelector('th');
+  assert.equal(await page.locator('td').count(),18);
+  if(process.argv.includes('--capture'))await page.screenshot({path:'../documentation/publication-editor.png'});
+  const zip=unzipSync(await download('#export'));
+  const files=Object.fromEntries(Object.entries(zip).map(([k,v])=>[k.split('/')[1],strFromU8(v)]));
+  validate(files);
+  const manifest=JSON.parse(files["manifest.json"]);
+  assert.equal(manifest.explanation_language,meta.explanation_language);
+  assert.equal(manifest.study_language,meta.study_language);
+  const out=mkdtempSync('../target/editor-')+'/sample.losbook';
+  mkdirSync(out);
+  for(const [name,text] of Object.entries(files))writeFileSync(out+'/'+name,text);
+  execFileSync('../target/debug/examples/catalog',['check',out],{stdio:'inherit'});
+  await page.route('**/api/**',r=>{
+    const api=new URL(r.request().url()).pathname;
+    assert.equal(r.request().method(),'GET');
+    return r.fulfill({json:api==='/api/me'?{name:'Editor',id:'test',email:'test@example.org'}:[]});
+  });
+  await page.goto('https://languageos.org/contribute.html');
+  await page.selectOption('#type','draft');
+  await page.setInputFiles('#draft',{name:'test.losdraft',mimeType:'application/octet-stream',buffer:draft});
+  await page.fill('[name=evidence]',meta.source);
+  for(const k of ['rights','human'])await page.check('[name='+k+']');
+  await page.click('#upload button.btn');
+  await page.waitForSelector('#confirm');
+  assert.deepEqual(JSON.parse(await page.locator('#confirm pre').first().textContent()),manifest);
+  await page.goto('https://languageos.org/editor.html');
+  await page.waitForSelector('#add');
+  await page.setInputFiles('#file',{name:'test.losdraft',mimeType:'application/octet-stream',buffer:draft});
+  await page.waitForSelector('th');
+  await page.setViewportSize({width:390,height:850});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const offline=await browser.newPage();
+  offline.setDefaultTimeout(5000);
+  await offline.context().setOffline(true);
+  await offline.goto(pathToFileURL('../target/LanguageOS-Editor.html').href);
+  await offline.waitForSelector('#add');
+  await offline.setInputFiles('#file',{name:'test.losdraft',mimeType:'application/octet-stream',buffer:draft});
+  await offline.waitForSelector('th');
+  assert.equal(await offline.locator('#meta-explanation_language').inputValue(),'English');
+  const [file]=await Promise.all([offline.waitForEvent('download'),offline.click('#export')]);
+  const local=unzipSync(readFileSync(await file.path()));
+  assert.deepEqual(local,zip);
+  assert.deepEqual(errors,[]);
+}finally{await browser.close()}

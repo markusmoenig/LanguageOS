@@ -42,6 +42,14 @@ Imagine reading a Thai story with a script guide beside it. Or working through a
 
 That’s where we want to take LanguageOS. Books and reference tools come in independent packages, so a new collection can grow around a language without waiting for a new version of the app. You can bring your own texts, build a dictionary, write a translation and share your work with the next person learning the language.
 
+## Give a textbook its own Desk
+
+A teacher can put an alphabet beside the first lesson, let readers look up words in the book’s own glossary and keep exercises open beside the passage they belong to. In the [Publication Editor](documentation/publication-editor.md), the teacher chooses how the Desk opens. From there the reader can rearrange it, clip a table or start a notebook.
+
+![The Publication Editor showing an alphabet table from White’s First Greek Book and the proposed arrangement of the reader, script guide and notebook](documentation/publication-editor.png)
+
+*John Williams White, The First Greek Book. Digital edition by Jeff Rydberg-Cox, University of Missouri–Kansas City, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). [Source](https://daedalus.umkc.edu/FirstGreekBook/). The illustration shows an excerpt in an editable layout.*
+
 ## Build a Library in your language
 
 A teacher shares a short reader. A translator adds a parallel edition in another language. Someone else contributes a dictionary that works with every story in the collection. Each person can add one piece, and every reader can choose which pieces to keep on their Desk.
@@ -54,7 +62,13 @@ You can read without an account. When you’re ready to contribute, [connect you
 
 ## In the Library today
 
-The first collections are **Latin and Ancient Greek**, from introductory courses to [Homer, Xenophon, Caesar and Virgil](documentation/classics.md#reading-editions). Download your books and reference works once and read offline. Your notes, annotations and drafts stay on your computer unless you choose to share an edition.
+In LanguageOS 0.2, [What’s New](documentation/news.png) brings Library additions and project news to your Desk. Open an edition from the list while your current passage stays in view.
+
+Read [Plato’s *Phaedo*](https://languageos.org/library?edition=tlg0059.tlg004.perseus-grc2) beside Harold North Fowler’s English translation, or keep [Henry Sweet’s glossary](https://languageos.org/library?edition=sweet.glossary) open as you read [*Bēowulf*](https://languageos.org/library?edition=beowulf.harrison). The [Latin and Greek collections](documentation/classics.md#reading-editions) also include Homer, Xenophon, Caesar and Virgil.
+
+The [Library](https://languageos.org/library) offers Biblical Hebrew texts and references, Egyptian transliterations and a sign list, Armenian dictionaries in English and French, and a small Sanskrit–German dictionary. Each collection grows as readers contribute editions.
+
+Download your books and reference works once and read offline. Your notes, annotations and drafts stay on your computer unless you choose to share an edition.
 
 ### A whole course on the Desk
 
@@ -70,7 +84,7 @@ D’Ooge’s **Latin for Beginners** brings its [lessons, exercises, dictionarie
 
 [**Download LanguageOS for macOS, Windows or Linux**](https://languageos.org/download) · [Try a passage in your browser](https://languageos.org/#read) · [Build from source](documentation/guide.md#try-it)
 
-The first public desktop preview is here. [Open the Library](https://languageos.org/library), find a book you’d like to read and try a few pages on your Desk. No account required. We’d love to hear [what helped and what got in the way](https://languageos.org/#feedback).
+[Open the Library](https://languageos.org/library), find a book you’d like to read and try a few pages on your Desk. No account required. We’d love to hear [what helped and what got in the way](https://languageos.org/#feedback).
 
 The Mac app is signed and notarized. Windows and Linux come as portable ZIPs. The Windows build is unsigned and may show a publisher warning. [Desktop updates](documentation/guide.md#desktop-updates) are separate from updates to your books.
 

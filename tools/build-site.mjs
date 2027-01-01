@@ -2,6 +2,7 @@
 // Accept a saved GitHub release response or a repository name. Only public, stable
 // releases with matching uploaded assets may supply links.
 import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
+import {renderNews} from './news.mjs';
 import {sitePage} from '../backend/seo.mjs';
 import {screenshots} from '../backend/screenshots.mjs';
 import { pathToFileURL } from 'node:url';
@@ -95,16 +96,19 @@ async function build() {
   await writeFile('target/site/download.html',sitePage(downloads,'/download',version));
   await copyFile('docs/updates/stable.json','target/site/updates/stable.json');
   await copyFile('data/languages.json','target/site/languages.json');
-  for(const name of ['admin.html','admin.js','admin.css','account.js','analytics.js','languages.js','robots.txt','site.css','site.js','library.js','_headers','book.svg'])
+  for(const name of ['admin.html','admin.js','admin.css','editor.css','account.js','analytics.js','languages.js','robots.txt','site.css','site.js','library.js','_headers','book.svg'])
     await copyFile('docs/'+name,'target/site/'+name);
-  for(const page of ['contribute','privacy']){
+  for(const page of ['contribute','editor','privacy']){
     const source=await readFile('docs/'+page+'.html','utf8');
     await writeFile('target/site/'+page+'.html',sitePage(source,'/'+page));
   }
+  const news=await readFile('docs/news.json','utf8');
+  html=html.replace('<!-- news -->',()=>renderNews(JSON.parse(news)));
+  await writeFile('target/site/news.json',news);
   html=await screenshots(html);
   const {build:bundle}=await import('../backend/node_modules/esbuild/lib/main.js');
-  await bundle({entryPoints:['backend/contribute.js'],bundle:true,format:'esm',platform:'browser',
-    minify:true,outfile:'target/site/contribute.js'});
+  await bundle({entryPoints:['backend/contribute.js','backend/editor.js'],bundle:true,format:'esm',platform:'browser',
+    minify:true,outdir:'target/site'});
   await writeFile('target/site/components.json',JSON.stringify(await components()));
   await writeFile('target/site/samples.json',JSON.stringify(await samples()));
   const controls=html.split('<!-- catalog -->')[1]?.split('<!-- /catalog -->')[0];

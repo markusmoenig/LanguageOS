@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "id": "phi0690.phi002.perseus-eng2",
+  "version": "1.0.0",
+  "work": "phi0690.phi002",
+  "distribution": "community",
+  "kind": "translation",
+  "format": "passages",
+  "scheme": "classics.division.passage",
+  "dependencies": [],
+  "title": "Georgics",
+  "author": "Vergil",
+  "study_language": "la",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi002/phi0690.phi002.perseus-eng2.xml",
+  "credit": "Vergil, Georgics. James Rhoades · 1921. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Book"
+    }
+  ],
+  "citation": "Verg. G.",
+  "translated_from": "phi0690.phi002.perseus-lat2",
+  "translator": "James Rhoades",
+  "translation_language": "en",
+  "source_license": "CC BY-SA 4.0",
+  "edition": "James Rhoades · 1921"
+}

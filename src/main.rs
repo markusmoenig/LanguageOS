@@ -579,8 +579,8 @@ impl ApplicationHandler for Host {
         if let Some(at) = s.desk.account_wait() {
             wake = Some(wake.map_or(at, |w| w.min(at)));
         }
-        if s.desk.downloading() {
-            if s.desk.download_ready() {
+        if s.desk.downloading() || s.desk.news_loading() {
+            if s.desk.download_ready() || s.desk.news_ready() {
                 s.window.request_redraw();
             }
             let at = now + Duration::from_millis(40);

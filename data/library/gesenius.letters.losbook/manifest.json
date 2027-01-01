@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "id": "gesenius.letters",
+  "version": "1.0.0",
+  "work": "gesenius.letters",
+  "distribution": "community",
+  "kind": "script",
+  "format": "topics",
+  "scheme": "topic",
+  "dependencies": [],
+  "title": "Gesenius’ Hebrew Grammar · §5. The Consonants",
+  "author": "Wilhelm Gesenius",
+  "study_language": "hbo",
+  "rights_holder": "Wikisource contributors",
+  "license": "CC BY-SA 4.0",
+  "source": "https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/5",
+  "credit": "Wilhelm Gesenius · Emil Kautzsch · A. E. Cowley · Wikisource contributors · CC BY-SA 4.0",
+  "explanation_language": "en",
+  "editor": "Emil Kautzsch",
+  "translator": "A. E. Cowley"
+}

@@ -51,8 +51,13 @@ impl Ui<'_> {
         ];
         let version = concat!("v", env!("CARGO_PKG_VERSION"));
         let vx = 19. + self.c.width(Italic, 17., "LanguageOS") + 8.;
-        self.c.text(UiFont, 11., vx, 23., version, FAINT);
-        let mut x = vx + self.c.width(UiFont, 11., version) + 10.;
+        let version_width = self.c.width(UiFont, 11., version);
+        let badge = Rect(vx - 4., 3., version_width + 10., 31.);
+        if self.hit(badge, WhatsNew) {
+            self.c.fill(badge, 0., SELECT);
+        }
+        self.c.text(UiFont, 11., vx, 23., version, BLUE);
+        let mut x = vx + version_width + 10.;
         let inset = if w < 960. { 6. } else { 15. };
         let mut offsets = [0.; 6];
         for (i, name) in names {
@@ -235,18 +240,16 @@ impl Ui<'_> {
                         ));
                     }
                 }
+                rows.extend([Rule, item(self.name(News), WhatsNew)]);
                 #[cfg(feature = "desktop")]
-                rows.extend([
-                    Rule,
-                    item(
-                        self.t(
-                            "Check for Updates…",
-                            "Nach Updates suchen…",
-                            "Novam versiōnem quaere…",
-                        ),
-                        CheckUpdates,
+                rows.push(item(
+                    self.t(
+                        "Check for Updates…",
+                        "Nach Updates suchen…",
+                        "Novam versiōnem quaere…",
                     ),
-                ]);
+                    CheckUpdates,
+                ));
                 rows
             }
             1 => {

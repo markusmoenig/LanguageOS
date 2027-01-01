@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publication Editor | LanguageOS</title>
+<meta name="description" content="Prepare a language textbook with linked grammar, dictionary entries, exercises and tables. Choose a reading Desk layout and export a community edition.">
+<link rel="icon" href="/book.svg"><link rel="stylesheet" href="/editor.css">
+<script type="module" src="/editor.js"></script></head>
+<body>
+<header><a href="/" class="brand"><img src="/book.svg" alt="" width="33">LanguageOS</a>
+<h1>Publication Editor</h1><nav><a href="/contribute" target="_blank" rel="noopener">Contribute ↗</a><a href="/download" target="_blank" rel="noopener">Download</a></nav>
+<input hidden id="file" type="file" accept=".losdraft"><button id="load">Open draft</button><button id="save">Save draft</button><button class="primary" id="export">Export edition</button></header>
+<div id="status" role="status">Loading languages…</div>
+<main hidden>
+<aside>
+<h2>Edition</h2><div id="metadata"></div>
+<details><summary>Source &amp; rights</summary><div id="rights"></div></details>
+<h2>Lessons</h2>
+<div id="lessons"></div>
+<button id="new">＋ Lesson</button>
+</aside>
+<section>
+<div class="bar"><span id="number"></span><button id="delete">Delete lesson</button></div>
+<textarea rows="1" aria-label="Lesson heading" id="title" placeholder="Lesson heading" dir="auto"></textarea>
+<div id="blocks"></div>
+<div class="bar add"><select id="kind" aria-label="Block type"></select><button class="primary" id="add">＋ Add block</button></div>
+<p>Use the author’s wording. Each line becomes a paragraph. A linked topic opens the same passage in a study tool.</p>
+</section>
+<aside>
+<h2>Opening Desk</h2>
+<label>Start at<select id="start"></select></label>
+<div id="preview"></div>
+<div id="tools"></div>
+<p>Choose a column for each tool. Only tools with source material appear. Small screens may open fewer windows.</p>
+<details><summary>Sharing your edition</summary><p>Save a draft to continue editing later. Select “A Publication Editor draft” on the <a href="/contribute" target="_blank" rel="noopener">contributor page</a> and preview the exported files. Include distribution rights and attribution. Only human-authored materials are eligible for review.</p></details>
+</aside></main>
+<footer><a href="/privacy" target="_blank" rel="noopener">Privacy &amp; credits</a><a href="mailto:markus@moenig.io">Contact</a></footer>
+</body></html>

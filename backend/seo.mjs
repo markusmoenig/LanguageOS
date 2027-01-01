@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Public URLs and page metadata shared by the static build and the Library Worker.
 export const origin='https://languageos.org';
-export const pages=['/','/download','/library','/contribute','/privacy'];
+export const pages=['/','/download','/library','/contribute','/editor','/privacy'];
 export const editionPath=id=>'/library?'+new URLSearchParams({edition:id});
 export const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'

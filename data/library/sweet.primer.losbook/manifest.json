@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "sweet.primer",
+  "version": "1.0.0",
+  "work": "sweet.primer",
+  "distribution": "community",
+  "kind": "book",
+  "format": "sections",
+  "scheme": "lesson.paragraph",
+  "dependencies": [],
+  "title": "Anglo-Saxon Primer",
+  "author": "Henry Sweet",
+  "study_language": "ang",
+  "rights_holder": "None (public domain)",
+  "license": "Public domain",
+  "source": "https://www.gutenberg.org/cache/epub/34316/pg34316-images.html",
+  "credit": "Henry Sweet · Clarendon Press, Oxford · 1905 · Public domain",
+  "edition": "Eighth edition, revised · Oxford · 1905",
+  "explanation_language": "en",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Section"
+    }
+  ]
+}

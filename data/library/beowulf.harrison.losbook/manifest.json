@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "id": "beowulf.harrison",
+  "version": "1.0.0",
+  "work": "beowulf.harrison",
+  "distribution": "community",
+  "kind": "book",
+  "format": "sections",
+  "scheme": "fitt.line",
+  "dependencies": [],
+  "title": "Bēowulf",
+  "author": "Anonymous",
+  "study_language": "ang",
+  "rights_holder": "None (public domain)",
+  "license": "Public domain",
+  "source": "https://www.gutenberg.org/cache/epub/9701/pg9701-images.html",
+  "credit": "James A. Harrison and Robert Sharp · Karl Hagen and PG Distributed Proofreaders · Public domain",
+  "editor": "James A. Harrison and Robert Sharp",
+  "edition": "Fourth edition"
+}

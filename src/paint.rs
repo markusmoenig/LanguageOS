@@ -549,6 +549,10 @@ fn system_fallback_shapes_mixed_script_without_missing_glyphs() {
         "ภาษาไทย",
         "العربية",
         "עברית",
+        "בְּרֵאשִׁ֖ית",
+        "Գիրք",
+        "धर्मक्षेत्रे",
+        "𓀀𓂋",
         "中文",
         "English · 日本語 · العربية",
     ] {

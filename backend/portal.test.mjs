@@ -25,7 +25,10 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   const db=new PGlite();
   t.after(()=>db.close());
   await db.exec(read('schema.sql'));
-  await db.query('INSERT INTO library.snapshots(revision,document) VALUES (14,$1)',[read('../data/catalog/catalog.json')]);
+  const snapshot=read('../data/catalog/catalog.json');
+  const base=JSON.parse(snapshot).catalog.revision;
+  const next=base+1;
+  await db.query('INSERT INTO library.snapshots(revision,document) VALUES ($1,$2)',[base,snapshot]);
   await db.exec(read('portal.sql'));
   await db.exec("CREATE ROLE los_portal; INSERT INTO community.editors VALUES ('ed',now());");
   await db.exec(read('portal-grants.sql'));
@@ -110,7 +113,7 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   const {sha}=checked;
   const review={ready:true,report:'Test findings',changes:'Test correction'};
   const archive='b'.repeat(64);
-  const candidate={base:14,archive,document:JSON.stringify({catalog:{schema:1,revision:15,resources:[{meta:m,sha256:archive}]},signature:Array(64).fill(0)})};
+  const candidate={base,archive,document:JSON.stringify({catalog:{schema:1,revision:next,resources:[{meta:m,sha256:archive}]},signature:Array(64).fill(0)})};
   await assert.rejects(call('ed',item,decision),{status:409});
   await assert.rejects(recordReview(sql,row,'ed',review,checked,candidate),/permission denied/);
   await db.exec('RESET ROLE');
@@ -129,13 +132,13 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   await assert.rejects(call('ed',publish,{sha:b.digest}),{status:409});
   let attempts=0;
   env.PUBLIC_LIBRARY={async promote(...args){
-    assert.deepEqual(args,[15,m.id,archive]);
-    return ++attempts===1?null:15;
+    assert.deepEqual(args,[next,m.id,archive]);
+    return ++attempts===1?null:next;
   }};
   await assert.rejects(call('ed',publish,{sha}),{status:503});
   assert.equal((await call('alice','submissions')).find(r=>r.id===b.id).state,'approved');
-  assert.equal((await call('ed',publish,{sha})).revision,15);
-  assert.equal((await call('ed',publish,{sha})).revision,15);
+  assert.equal((await call('ed',publish,{sha})).revision,next);
+  assert.equal((await call('ed',publish,{sha})).revision,next);
   assert.equal(attempts,2);
   assert.equal((await call('alice','submissions')).find(r=>r.id===b.id).state,'published');
   const c=await call('ed','submissions',form({...m,id:'other'}));

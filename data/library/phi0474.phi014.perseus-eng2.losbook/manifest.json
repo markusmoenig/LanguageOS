@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "id": "phi0474.phi014.perseus-eng2",
+  "version": "1.0.0",
+  "work": "phi0474.phi014",
+  "distribution": "community",
+  "kind": "translation",
+  "format": "passages",
+  "scheme": "classics.division.passage",
+  "dependencies": [],
+  "title": "Pro L. Murena",
+  "author": "M. Tullius Cicero",
+  "study_language": "la",
+  "rights_holder": "Trustees of Tufts University",
+  "license": "CC BY-SA 4.0",
+  "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi014/phi0474.phi014.perseus-eng2.xml",
+  "credit": "M. Tullius Cicero, Pro L. Murena. Charles Duke Yonge · 1856. Perseus Digital Library, Tufts University · CC BY-SA 4.0",
+  "parts": [
+    {
+      "number": 1,
+      "label": "Section"
+    }
+  ],
+  "translated_from": "phi0474.phi014.perseus-lat2",
+  "translator": "Charles Duke Yonge",
+  "translation_language": "en",
+  "source_license": "CC BY-SA 4.0",
+  "edition": "Charles Duke Yonge · 1856"
+}

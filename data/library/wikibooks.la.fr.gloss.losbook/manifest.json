@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "wikibooks.la.fr.gloss",
+  "version": "1.0.0",
+  "work": "wikibooks.la.fr.gloss",
+  "distribution": "community",
+  "kind": "dictionary",
+  "format": "entries",
+  "scheme": "headword",
+  "dependencies": [],
+  "title": "Latin · Vocabulaire des leçons (extraits)",
+  "author": "Wikilivres",
+  "study_language": "la",
+  "rights_holder": "Wikibooks contributors",
+  "license": "CC BY-SA 4.0",
+  "source": "https://fr.wikibooks.org/wiki/Latin/Le%C3%A7on_1",
+  "credit": "Wikilivres · Wikibooks contributors · CC BY-SA 4.0",
+  "explanation_language": "fr"
+}

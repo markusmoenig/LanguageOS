@@ -161,6 +161,23 @@ impl Ui<'_> {
                 "Haftnotiz entfernen",
                 "Schedulam dēlē",
             ),
+            WhatsNew => self.t("What’s New", "Neuigkeiten", "Quid novī?"),
+            RefreshNews => self.t(
+                "Refresh news",
+                "Neuigkeiten aktualisieren",
+                "Nūntiōs renovā",
+            ),
+            NewsList(_) => self.t(
+                "Show or hide the editions",
+                "Ausgaben ein- oder ausblenden",
+                "Ēditiōnēs ostende aut cēlā",
+            ),
+            NewsLink(_, Some(_)) => self.t("View edition", "Ausgabe ansehen", "Ēditiōnem inspice"),
+            NewsLink(_, None) => self.t(
+                "Open on languageos.org",
+                "Auf languageos.org öffnen",
+                "Apud languageos.org aperī",
+            ),
             CheckUpdates => self.t(
                 "Check for a new version of LanguageOS",
                 "Nach einer neuen LanguageOS-Version suchen",

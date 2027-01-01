@@ -221,6 +221,7 @@ mod tests {
                 match skin {
                     DarkLeather => &[(3840, 2160, 2., "readings"), (3840, 2460, 3., "drag")],
                     LightOak => &[
+                        (2560, 1640, 2., "news"),
                         (2560, 1640, 2., "account"),
                         (2560, 1640, 2., "share"),
                         (2560, 1640, 2., "tables"),
@@ -304,7 +305,12 @@ mod tests {
                     "data/library/gallic-war.losbook".into(),
                     "data/library/gallic-war.mcdevitte.losbook".into(),
                 ];
-                if preview || matches!(view, "desk" | "forms" | "library" | "search" | "topics") {
+                if preview
+                    || matches!(
+                        view,
+                        "news" | "desk" | "forms" | "library" | "search" | "topics"
+                    )
+                {
                     paths.push("data/library/whitaker.losbook".into());
                     paths.push("data/library/bennett.losbook".into());
                 }
@@ -364,6 +370,9 @@ mod tests {
                             ..Default::default()
                         });
                     }
+                }
+                if view == "news" {
+                    desk.show_news();
                 }
                 if view == "white" {
                     crate::desk::author_tests::white_preview(&mut desk, &mut canvas);

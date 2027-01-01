@@ -3,6 +3,7 @@ mod authoring;
 mod discover;
 mod help;
 mod menu;
+mod news;
 mod notebook;
 mod reference_selection;
 mod search;
@@ -61,6 +62,7 @@ use crate::paint::Face::Ui as UiFont;
 use unicode_segmentation::UnicodeSegmentation;
 const LENS: &str = "M17 17L22 22M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5Z";
 const PENCIL: &str = "M4 16L16 4Q18 2 20 4Q22 6 20 8L8 20L3 21ZM14 6L18 10";
+const REFRESH: &str = "M20 11A8 8 0 1 0 19 16M20 4V11H13";
 const BACK: &str = "M15 5L8 12L15 19";
 const AHEAD: &str = "M9 5L16 12L9 19";
 const NOTE: &str = "M3 4H21V17H11L6 21V17H3ZM7 9H17M7 12H14";
@@ -126,6 +128,7 @@ impl Ui<'_> {
             Notebook => self.t("Notebook", "Notizbuch", "Commentāriī"),
             Reader => self.t("Reader", "Leser", "Liber"),
             Dictionary => self.t("Dictionary", "Wörterbuch", "Lexicon"),
+            News => self.t("What’s New", "Neuigkeiten", "Quid novī?"),
             Books => self.t("Library", "Bibliothek", "Bibliothēca"),
             Grammar => self.t("Grammar", "Grammatik", "Grammatica"),
         }
@@ -279,7 +282,6 @@ impl Ui<'_> {
         focus: bool,
     ) -> f32 {
         const HOME: &str = "M3 11L12 3L21 11M5 10V21H10V15H14V21H19V10";
-        const REFRESH: &str = "M20 11A8 8 0 1 0 19 16M20 4V11H13";
         let Rect(x, y, w, h) = r;
         let hover = self.hit(r, Raise);
         self.skin.page(self.c, r, active);
@@ -853,7 +855,7 @@ impl Ui<'_> {
                 &edition
             }
             Reader => doc.unwrap().title.as_str(),
-            Books | Notebook => unreachable!(),
+            Books | News | Notebook => unreachable!(),
             Dictionary | Grammar if show_language && doc.is_some() => {
                 edition = self.reference_name(doc.unwrap());
                 &edition
@@ -2286,6 +2288,18 @@ pub fn draw(d: &mut Desk, c: &mut Canvas) {
         } else {
             [-1.; 2]
         };
+        if win.kind == News {
+            let win = &mut d.session.windows[i];
+            let mark = (ui.hits.len(), ui.c.quads.len());
+            win.limit = ui.news(&d.news, win, r, active, d.focus);
+            if win.scroll > win.limit {
+                win.scroll = win.limit;
+                ui.hits.truncate(mark.0);
+                ui.c.quads.truncate(mark.1);
+                ui.news(&d.news, win, r, active, d.focus);
+            }
+            continue;
+        }
         if win.kind == Notebook {
             let win = &mut d.session.windows[i];
             let mark = (ui.hits.len(), ui.c.quads.len(), win.scroll);

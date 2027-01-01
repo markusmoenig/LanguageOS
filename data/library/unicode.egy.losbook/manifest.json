@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "unicode.egy",
+  "version": "1.0.0",
+  "work": "unicode.egy",
+  "distribution": "community",
+  "kind": "script",
+  "format": "topics",
+  "scheme": "topic",
+  "dependencies": [],
+  "title": "Egyptian Hieroglyphs · Unicode 16.0",
+  "author": "Unicode, Inc.",
+  "study_language": "egy",
+  "rights_holder": "Unicode, Inc.",
+  "license": "Unicode License v3",
+  "source": "https://www.unicode.org/Public/16.0.0/ucd/UnicodeData.txt",
+  "credit": "Unicode, Inc. · Unicode, Inc. · Unicode License v3",
+  "explanation_language": "en"
+}

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import {loadLanguages,languagePicker,direction} from '../docs/languages.js';
+import {compile, readDraft} from './publication.mjs';
 import {createAuthClient} from '@neon/auth';
 const auth=createAuthClient(location.origin+'/api/auth');
 const $=s=>document.querySelector(s);
@@ -138,13 +139,18 @@ async function refresh(){
 }
 $('#reload').onclick=run(refresh);
 $('#type').onchange=()=>{
-  const packaged=$('#type').value==='package';
-  $('#folder').hidden=$('#folder').disabled=!packaged;
-  $('#text').hidden=$('#text').disabled=packaged;
+  for(const [type,sel] of [['package','#folder'],['text','#text'],['draft','#publication']]){
+    $(sel).hidden=$(sel).disabled=$('#type').value!==type;
+  }
+  upload.oninput();
 };
 upload.oninput=()=>{prepared=null;$('#confirm').hidden=true;};
-upload.onsubmit=run(async()=>{
-  const {rights,human,evidence,...info}=Object.fromEntries(new FormData(upload));
+async function edition(info){
+  if($('#type').value==='draft'){
+    const draft=$('#draft').files[0];
+    if(!draft||draft.size>16*1024*1024)throw Error('Choose a draft smaller than 16 MiB.');
+    return compile(readDraft(await draft.text()));
+  }
   const files={};
   const pack=$('#type').value==='package';
   const selected=[...(pack?$('#files'):$('#txt')).files].filter(f=>f.name!=='.DS_Store');
@@ -161,6 +167,11 @@ upload.onsubmit=run(async()=>{
     files['manifest.json']=JSON.stringify({...info,study_language:study.value,explanation_language:explanation.value||null,id,work:id,format:'plain',scheme:'paragraph',schema:2,version:'1.0.0',dependencies:[],distribution:'community',kind:'book'},null,2);
   }
   if(!files['manifest.json'])throw Error('A .losbook folder needs manifest.json.');
+  return files;
+}
+upload.onsubmit=run(async()=>{
+  const {rights,human,evidence,...info}=Object.fromEntries(new FormData(upload));
+  const files=await edition(info);
   const box=$('#confirm div');box.replaceChildren();
   showFiles(box,files);
   add(box,'p','Private evidence · '+evidence);
