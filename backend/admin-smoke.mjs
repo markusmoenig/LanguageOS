@@ -9,7 +9,7 @@ const user={editor:false,publisher:false,id:'editor'};
 const row={id:'fixture',manifest,edition:manifest.id,version:manifest.version,declared_at:'2025-02-01',
   contributor:'reader',digest:'a'.repeat(64),candidate_sha:'b'.repeat(64),state:'pending',
   report:'<script>throw Error()</script>',changes:'Example correction',ready:true,base_revision:14,current_revision:14};
-let uploads=[],delivered=false;
+let uploads=[],delivered=false,signedIn=true;
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
   const page=await browser.newPage({viewport:{width:1350,height:970}});
@@ -18,9 +18,12 @@ try{
   page.setDefaultTimeout(4000);
   await page.route('**/*',route=>{
     const req=route.request(),url=new URL(req.url()),path=url.pathname;
-    if(path==='/api/me')return route.fulfill({json:user});
+    if(path==='/api/me')return route.fulfill(signedIn?{json:user}:{status:401,json:{error:'Sign in'}});
     if(path==='/api/catalog')return route.fulfill({json:doc});
-    if(path==='/api/feedback')return route.fulfill({json:[]});
+    if(path==='/api/feedback')return route.fulfill({json:[
+      {id:'2',created_at:'2026-12-25',message:'Newer feedback'},
+      {id:'1',created_at:'2026-12-24',message:'Selected feedback'}
+    ]});
     if(path==='/api/queue')return route.fulfill({json:uploads});
     if(path==='/api/submissions/fixture/candidate'){
       assert.equal(url.searchParams.get('sha'),row.candidate_sha);
@@ -38,7 +41,7 @@ try{
       return route.fulfill({json:{edition:row.edition,revision:15}});
     }
     if(!/^\/[\w.-]+$/.test(path))return route.abort();
-    return route.fulfill({path:'../target/site'+(path==='/admin'?'/admin.html':path)});
+    return route.fulfill({path:'../target/site'+(path==='/admin'||path==='/contribute'?path+'.html':path)});
   });
   await page.goto('https://example.invalid/admin');
   await page.getByText(/does not have editor access/).waitFor();
@@ -50,6 +53,19 @@ try{
   await page.getByRole('button',{name:/Published/}).click();
   await page.getByText('View in Library').waitFor();
   await page.screenshot({path:'../target/admin.png'});
+  signedIn=false;
+  await page.goto('https://example.invalid/admin?test#feedback/1');
+  await page.locator('#status a').waitFor();
+  signedIn=true;
+  await page.locator('#status a').click();
+  await page.locator('#detail').getByText('Selected feedback').waitFor();
+  assert.equal(new URL(page.url()).pathname,'/admin');
+  const targetId='c13d4547-4b8e-47f3-8266-41541b634ff1';
+  uploads=[row,{...row,id:targetId}];
+  await page.goto('https://example.invalid/admin#upload/'+targetId);
+  await page.locator('#detail').getByText(targetId).waitFor();
+  assert.equal(await page.locator('#entries button[aria-current=true]').count(),1);
+  console.log('Admin notifications selected the correct upload and feedback after sign-in.');
   uploads=[row];
   await page.click('#refresh');
   await page.getByRole('button',{name:/Inbox/}).click();

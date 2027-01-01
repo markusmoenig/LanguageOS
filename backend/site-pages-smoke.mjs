@@ -25,7 +25,6 @@ try{
     page.setDefaultTimeout(5000);
     const errors=[];
     const tags=[];
-    let country='DE',policyUnavailable=false;
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',async route=>{
       const url=route.request().url();
@@ -35,12 +34,6 @@ try{
       }
       assert.equal(new URL(url).origin,origin);
       const request=new Request(url);
-      if(new URL(url).pathname==='/api/analytics-policy'){
-        assert.equal(route.request().headers().referer,undefined);
-        assert.equal(route.request().headers().cookie,undefined);
-        if(policyUnavailable)return route.fulfill({status:503});
-        request.cf={country};
-      }
       const response=await portal.fetch(request,env);
       await route.fulfill({status:response.status,body:Buffer.from(await response.arrayBuffer()),headers:Object.fromEntries(response.headers)});
     });
@@ -58,8 +51,10 @@ try{
       assert(readFileSync('../README.md','utf8').includes(`[${name}](${href})`));
     }
     if(javaScriptEnabled){
-      await page.locator('aside.analytics-choice').waitFor();
-      assert.equal(tags.length,0);
+      await page.waitForFunction(()=>document.cookie.includes('_ga=fixture'));
+      assert.equal(tags.length,1);
+      assert.equal(await page.locator('.analytics-choice').count(),0);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('languageos.analytics')),null);
       await page.screenshot({path:'../target/seo-home.png'});
       for(const [width,height] of [[320,700],[375,812],[940,768],[1024,768],[1366,768],[1360,960]]){
         await page.setViewportSize({width,height});
@@ -87,17 +82,11 @@ try{
     assert.match(await page.title(),/War in Gaul/);
     assert.equal(await page.locator('#copy-edition').isVisible(),javaScriptEnabled);
     if(javaScriptEnabled){
-      const choose=label=>page.getByRole('button',{name:label,exact:true}).click();
-      await choose('Decline');
-      await page.goto(origin+'/download');
-      await page.waitForLoadState('networkidle');
-      assert.equal(await page.locator('.analytics-choice').isVisible(),false);
-      assert.equal(tags.length,0);
-      await page.getByText('Analytics settings').click();
-      await choose('Allow');
-      assert.equal(tags.length,0);
+      const before=tags.length;
+      const tagResponse=()=>page.waitForResponse(r=>r.url().includes('googletagmanager.com/gtag/js'));
+      const libraryTag=tagResponse();
       await page.goto(origin+'/library?q=personal-search#private');
-      await page.waitForFunction(()=>document.cookie.includes('_ga=fixture'));
+      await libraryTag;
       const config=await page.evaluate(()=>window.dataLayer.find(item=>item[0]==='set')[1]);
       assert.equal(config.page_location,origin+'/library');
       assert.equal(config.page_title,'Library');
@@ -106,61 +95,46 @@ try{
       assert.equal(config.send_page_view,false);
       assert.deepEqual(await page.evaluate(()=>window.dataLayer.slice(0,5).map(a=>a[0]==='event'?a[1]:a[0])),
         ['consent','set','js','config','page_view']);
-      const downloadTag=page.waitForResponse(r=>r.url().includes('googletagmanager.com/gtag/js'));
+      assert.equal(await page.evaluate(()=>window.dataLayer.find(a=>a[0]==='config')[2].anonymize_ip),true);
+      const downloadTag=tagResponse();
       await page.goto(origin+'/download');
       await downloadTag;
-      assert.equal(tags.length,2);
+      assert.equal(tags.length,before+2);
       const builds=await page.locator('[data-desktop]').all();
       assert.equal(builds.length,5);
       await page.evaluate(()=>document.addEventListener('click',e=>e.preventDefault()));
       for(const build of builds)await build.click();
       const files=await page.evaluate(()=>window.dataLayer.filter(item=>item[1]==='file_download').map(item=>item[2].file_name));
+      assert.equal(files.length,builds.length);
       assert.equal(new Set(files).size,5);
       assert(files.every(file=>/^LanguageOS-.*\.(zip|dmg)$/.test(file)));
       await page.goto(origin+'/privacy#analytics');
-      await choose('Decline');
+      const toggle=page.locator('#analytics-settings button');
+      await toggle.click();
+      assert.equal(await toggle.textContent(),'Turn on analytics');
       assert(!(await page.context().cookies()).some(c=>c.name==='_ga'));
       await page.goto(origin);
-      assert.equal(tags.length,2);
-      console.log('Consent, private queries, desktop download events and withdrawal passed');
-      country='US';
-      const panel=page.locator('aside.analytics-choice');
-      const optOut=page.getByRole('button',{name:'Turn off analytics'});
+      await page.waitForLoadState('networkidle');
+      assert.equal(tags.length,before+2,'Saved declines must prevent Google requests');
+      assert.equal(await page.locator('.analytics-choice').count(),0);
       await page.goto(origin+'/privacy#analytics');
-      await page.getByText('Analytics is off in this browser.').waitFor();
+      await toggle.click();
+      assert.equal(await toggle.textContent(),'Turn off analytics');
+      assert.equal(tags.length,before+2,'Privacy must not start GA');
+      const homeTag=tagResponse();
       await page.goto(origin);
-      await page.waitForLoadState('networkidle');
-      assert(!await panel.isVisible());
-      assert.equal(tags.length,2,'Decline must persist across regions');
-      await page.evaluate(()=>localStorage.removeItem('languageos.analytics'));
-      await page.goto(origin);
-      await optOut.waitFor();
-      await page.waitForFunction(()=>document.cookie.includes('_ga=fixture'));
-      assert(!await panel.isVisible());
-      assert.equal(await page.evaluate(()=>localStorage.getItem('languageos.analytics')),null);
-      country='TH';
-      await page.goto(origin);
-      await panel.waitFor();
-      assert.equal(tags.length,3,'Regional defaults must not grant consent in a new country');
-      assert(!(await page.context().cookies()).some(c=>c.name==='_ga'));
-      country='US';
-      policyUnavailable=true;
-      await page.goto(origin);
-      await panel.waitFor();
-      assert.equal(tags.length,3);
-      policyUnavailable=false;
-      await page.goto(origin);
-      await page.waitForFunction(()=>document.cookie.includes('_ga=fixture'));
-      await optOut.click();
-      assert.equal(await page.evaluate(()=>localStorage.getItem('languageos.analytics')),'decline');
-      assert(!(await page.context().cookies()).some(c=>c.name==='_ga'));
-      await page.evaluate(()=>localStorage.setItem('languageos.analytics','allow'));
-      await page.addInitScript(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:true}));
-      await page.goto(origin);
-      await page.waitForLoadState('networkidle');
-      assert(!await panel.isVisible());
-      assert.equal(tags.length,4,'The browser privacy signal must override saved consent');
-      console.log('Regional defaults, opt-out, travel, policy failure and browser privacy signals passed');
+      await homeTag;
+      await page.addInitScript(()=>{
+        const signal=new URLSearchParams(location.search).get('signal');
+        Object.defineProperty(navigator,'doNotTrack',{value:signal==='doNotTrack'?'1':null});
+        Object.defineProperty(navigator,'globalPrivacyControl',{value:signal==='globalPrivacyControl'});
+      });
+      for(const name of ['doNotTrack','globalPrivacyControl']){
+        await page.goto(origin+'/?signal='+name);
+        await page.waitForLoadState('networkidle');
+        assert.equal(tags.length,before+3,name+' should prevent analytics');
+      }
+      console.log('Direct GA startup, private queries, download clicks, opt-out and browser signals passed');
     }
     assert.deepEqual(errors,[]);
     console.log('Desktop and mobile Library navigation passed with JavaScript',javaScriptEnabled?'enabled':'disabled');

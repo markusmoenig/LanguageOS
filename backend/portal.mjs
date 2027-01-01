@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import {libraryPage} from './library-pages.mjs';
 import {release} from './release.mjs';
+import {notifyAdmin} from './notifications.mjs';
 import {neon} from '@neondatabase/serverless';
 import {handleAuthRequest,NEON_AUTH_SESSION_COOKIE_NAME,parseCookieValue} from '@neon/auth/server';
 import {Problem,parse,requireThat,submit,digest,limit} from './intake.mjs';
@@ -52,20 +53,13 @@ async function auth(request,env,path){
   return new Response(response.body,{status:response.status,headers});
 }
 
-export async function api(request,env,connect=neon,identify=session){
+export async function api(request,env,connect=neon,identify=session,ctx){
   const url=new URL(request.url);
   const post=request.method==='POST';
   requireThat(post || request.method==='GET','Unknown method.',405);
   requireThat(url.origin===env.ORIGIN && (!post || request.headers.get('origin')===env.ORIGIN)
     && !['cross-site','same-site'].includes(request.headers.get('sec-fetch-site')),'Open the form on LanguageOS.',403);
   const route=url.pathname.slice(5);
-  if(route==='analytics-policy'){
-    requireThat(!post,'Unknown method.',405);
-    // Use only Cloudflare's request metadata. Expose the decision, never the
-    // country, and keep it out of shared caches and the public HTML.
-    const off=request.headers.get('Sec-GPC')==='1'||request.headers.get('DNT')==='1';
-    return json({mode:off?'off':request.cf?.country==='US'?'opt-out':'opt-in'});
-  }
   if(post){
     const limiter=route==='feedback'?env.FEEDBACK_LIMIT:env.WRITE_LIMIT;
     const {success}=await limiter.limit({key:request.headers.get('cf-connecting-ip')||'local'});
@@ -74,10 +68,16 @@ export async function api(request,env,connect=neon,identify=session){
   if(route.startsWith('auth/')) return auth(request,env,route.slice(5));
   if(route==='catalog'&&!post) return env.PUBLIC_LIBRARY.fetch('https://library/catalog.json');
   const sql=connect(env.PORTAL_DATABASE);
+  async function acceptUpload(contributor){
+    const result=await submit(sql,env.UPLOADS,contributor,await read(request,limit+16384));
+    ctx.waitUntil(notifyAdmin(env,'upload',result.id));
+    return json(result);
+  }
   if(route==='feedback' && post){
     const {message,website}=await read(request,10000);
     requireThat(!website && typeof message==='string' && message.trim().length>=5 && message.length<=1800,'Please write 5–1,800 characters.');
-    await sql`INSERT INTO community.feedback(message) VALUES(${message.trim()})`;
+    const [row]=await sql`INSERT INTO community.feedback(message) VALUES(${message.trim()}) RETURNING id::text`;
+    ctx.waitUntil(notifyAdmin(env,'feedback',row.id));
     return json({sent:true});
   }
   // A Desk credential is deliberately not a web session. Its only write is intake.
@@ -99,7 +99,7 @@ export async function api(request,env,connect=neon,identify=session){
     requireThat(desk,'Desk sign-in expired. Please sign in again.',401);
     if(!post && route==='desk/status')return json({name:desk.display_name});
     requireThat(desk.contributor && post && route==='desk/submit','This Desk cannot perform that operation.',403);
-    return json(await submit(sql,env.UPLOADS,desk.contributor,await read(request,limit+16384)));
+    return acceptUpload(desk.contributor);
   }
   const user=await identify(request,env);
   requireThat(user,'Sign in with a verified email address.',401);
@@ -120,7 +120,7 @@ export async function api(request,env,connect=neon,identify=session){
   const editor=role.editor===true;
   if(route==='me'&&!post) return json({id:user.id,name:user.name,email:user.email,editor,publisher:role.publisher});
   if(route==='submissions'){
-    if(post) return json(await submit(sql,env.UPLOADS,user.id,await read(request,limit+16384)));
+    if(post) return acceptUpload(user.id);
     return json(await sql`SELECT id,version,manifest,state,digest,bytes,decision,declared_at,published_revision FROM community.submissions
       WHERE contributor=${user.id} ORDER BY declared_at DESC LIMIT 100`);
   }
@@ -135,7 +135,7 @@ export async function api(request,env,connect=neon,identify=session){
     const {sha}=await read(request,1024);
     return json(await release(sql,dispatch[1],user.id,sha,(...args)=>env.PUBLIC_LIBRARY.promote(...args)));
   }
-  if(route==='feedback'&&!post && editor) return json(await sql`SELECT message,created_at FROM community.feedback ORDER BY id DESC LIMIT 200`);
+  if(route==='feedback'&&!post && editor) return json(await sql`SELECT id::text AS id,message,created_at FROM community.feedback ORDER BY community.feedback.id DESC LIMIT 200`);
   const match=/^submissions\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(\/candidate)?$/.exec(route);
   requireThat(match,'Resource unavailable.',404);
   const id=match[1];
@@ -172,7 +172,7 @@ export async function api(request,env,connect=neon,identify=session){
   return json({state});
 }
 
-// Only public pages with analytics controls can load the Google tag.
+// Only the homepage, Library and download page can load the Google tag.
 function publicPage(asset){
   const policy=asset.headers.get('Content-Security-Policy');
   if(!policy||!asset.ok)return asset;
@@ -184,7 +184,7 @@ function publicPage(asset){
   return response;
 }
 
-export default {async fetch(request,env){
+export default {async fetch(request,env,ctx){
   try{
     const url=new URL(request.url);
     if(url.origin!==env.ORIGIN){
@@ -198,7 +198,7 @@ export default {async fetch(request,env){
       return url.pathname==='/library'?publicPage(page):page;
     }
     if(url.pathname.startsWith('/api/')){
-      const result=await api(request,env);
+      const result=await api(request,env,neon,session,ctx);
       const response=new Response(result.body,result);
       response.headers.set('X-Robots-Tag','noindex');
       return response;

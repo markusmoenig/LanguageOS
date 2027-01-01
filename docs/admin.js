@@ -31,7 +31,7 @@ async function api(path,body){
   if(res.status===401){
     $('#workspace').hidden=true;
     status.textContent='Sign in with an editor account. ';
-    add(status,'a','Sign in').href='/contribute?account=login';
+    add(status,'a','Sign in').href='/contribute?account=login&returnTo=admin'+location.hash;
     throw Error('Sign in required.');
   }
   const data=await res.json();
@@ -174,7 +174,7 @@ function draw(){
     Published:catalog.resources.map(item=>({id:item.meta.id,title:item.meta.title,description:version(item.meta),
       info:item.meta.author,terms:[item.meta.license],show:()=>live(item)})),
     Contributors:contributors(),
-    Feedback:feedback.map(r=>({id:r.created_at,title:r.message.slice(0,65),description:date(r.created_at),terms:[r.message],
+    Feedback:feedback.map(r=>({id:r.id,title:r.message.slice(0,65),description:date(r.created_at),terms:[r.message],
       show(){add(detail,'div','Reader feedback · '+date(r.created_at),'eyebrow');add(detail,'p',r.message);}}))
   };
   $('#sections').replaceChildren();
@@ -220,6 +220,21 @@ function draw(){
   });
   active.show();
   entries.scrollTop=0;
+  if(selected===active.id)buttons[rows.indexOf(active)].scrollIntoView({block:'nearest'});
+}
+function notification(){
+  const match=/^#(upload|feedback)\/([a-f0-9-]+)$/.exec(location.hash);
+  if(!match||!queue||!feedback)return false;
+  const [,kind,id]=match;
+  const message=kind==='feedback';
+  const item=(message?feedback:queue).find(row=>row.id===id);
+  history.replaceState(null,'','/admin');
+  open(message?'Feedback':item&&item.state!=='pending'?'Reviewed':'Inbox',id);
+  if(!item){
+    detail.replaceChildren();
+    add(detail,'p','This item is no longer in the list.');
+  }else if(matchMedia('(max-width:760px)').matches)detail.focus();
+  return true;
 }
 async function refresh(){
   $('#refresh').hidden=false;
@@ -234,9 +249,10 @@ async function refresh(){
   }
   queue=submissions;
   [feedback,{catalog}]=await Promise.all([api('feedback'),api('catalog'),loadLanguages()]);
-  draw();
   $('#workspace').hidden=false;
+  if(!notification())draw();
 }
+window.addEventListener('hashchange',run(refresh));
 $('#refresh').onclick=run(refresh);
 search.oninput=()=>{selected=undefined;draw();};
 run(refresh)();

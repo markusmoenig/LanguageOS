@@ -6,19 +6,6 @@ button{font:inherit;border:none;background:none;padding:0}button:disabled{cursor
 :focus-visible{outline:3px solid #267092;outline-offset:4px}
 .wrap{width:min(90%,1360px);margin:auto}
 header{border-bottom:1px solid var(--rule)}
-.analytics-choice:not([hidden]){display:flex;align-items:center;gap:.45rem;font-size:.84rem;background:var(--paper)}
-.analytics-choice p{margin:0 .3rem 0 0;line-height:1.4}
-.analytics-choice button.outline{font-size:.83rem;min-width:4.65rem;padding:.5rem .75rem}
-aside.analytics-choice{position:sticky;bottom:max(.8rem,env(safe-area-inset-bottom));z-index:2;max-width:calc(100% - 1.6rem);width:fit-content;margin:0 .8rem .8rem auto;padding:.65rem .85rem;border:1px solid var(--rule);border-radius:9px;box-shadow:0 3px 18px #41200a14}
-aside.analytics-choice p{max-width:34ch}
-html:has(aside.analytics-choice:not([hidden])){scroll-padding-bottom:6rem}
-footer button{text-decoration:underline}
-#analytics-settings{flex-wrap:wrap;background:var(--cream);padding:1rem}
-@media(max-width:510px){
-  aside.analytics-choice{flex-wrap:wrap;justify-content:flex-end}
-  aside.analytics-choice p{flex-basis:100%;max-width:none}
-  html:has(aside.analytics-choice:not([hidden])){scroll-padding-bottom:9rem}
-}
 nav,footer,.bar,.end,.tabs,.tools,.actions,.source,.eyebrow,.brand{display:flex;gap:1.35rem;align-items:center;flex-wrap:wrap}
 nav,footer{padding:1.25rem 0;gap:clamp(1rem,2.7vw,2.8rem);font-weight:500;font-size:.92rem}
 nav a,.btn,.outline,.brand{text-decoration:none}

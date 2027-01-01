@@ -12,23 +12,6 @@ const m={schema:2,id:'test.author',work:'test.work',scheme:'plain',title:'Sample
   dependencies:[],kind:'book',format:'plain',author:'Example',source:'Example',rights_holder:'Example',credit:'Example',license:'CC0',distribution:'community'};
 const form = (meta=m)=>({files:{'manifest.json':JSON.stringify(meta),'text.txt':'Gallia est omnis divisa.'},evidence:'Test data',human:true,rights:true});
 
-test('regional analytics policy uses only edge country and respects browser privacy signals',async()=>{
-  const ORIGIN='https://languageos.org';
-  for(const [country,headers,mode] of [
-    ['US',{},'opt-out'],['US',{'Sec-GPC':'1'},'off'],['US',{DNT:'1'},'off'],
-    ['GB',{},'opt-in'],['DE',{'CF-IPCountry':'US'},'opt-in'],['CH',{},'opt-in'],
-    ['TH',{},'opt-in'],['XX',{},'opt-in'],['T1',{},'opt-in'],[undefined,{'CF-IPCountry':'US'},'opt-in']
-  ]){
-    const request=new Request(ORIGIN+'/api/analytics-policy',{headers});
-    if(country)request.cf={country};
-    const response=await portal.fetch(request,{ORIGIN});
-    assert.equal(response.status,200);
-    assert.equal(response.headers.get('cache-control'),'private, no-store');
-    assert.equal(response.headers.get('set-cookie'),null);
-    assert.deepEqual(await response.json(),{mode});
-  }
-});
-
 test('intake rejects private, oversized, executable, malformed or incomplete packages',()=>{
   for(const patch of [{study_language:'Latin'},{language:'la'},{translation_language:'ja'},{distribution:'private'},{version:'0.1'},{source:''},{kind:'dictionary'},{id:'../x'},{kind:'translation'}]){
     assert.throws(()=>validate(form({...m,...patch}).files));
@@ -52,8 +35,11 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   await assert.rejects(db.exec("INSERT INTO community.editors VALUES ('evil',now())"));
   const sql=async (strings,...args)=>(await db.query(strings.reduce((s,v,i)=>s+'$'+i+v),args)).rows;
   const objects=new Map();
+  const messages=[],tasks=[];
+  const ctx={waitUntil:task=>tasks.push(task)};
   const limit={limit:async()=>({success:true})};
-  const env={ORIGIN:'https://example.test',WRITE_LIMIT:limit,FEEDBACK_LIMIT:limit,UPLOADS:{
+  const env={ORIGIN:'https://example.test',WRITE_LIMIT:limit,FEEDBACK_LIMIT:limit,
+    ADMIN_EMAIL:{async send(message){messages.push(message);}},UPLOADS:{
     async put(k,v){assert(!objects.has(k)); objects.set(k,v);return {};},
     async get(k){return objects.has(k)?{arrayBuffer:()=>objects.get(k)}:null;},
     async list({prefix}){return {objects:[...objects.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))};},
@@ -61,13 +47,13 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   }};
   const call=async (id,path,body,origin=env.ORIGIN)=>{
     const req=new Request(env.ORIGIN+'/api/'+path,{method:body?'POST':'GET',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const res=await api(req,env,()=>sql,async()=>id?{id,name:id}:null);
+    const res=await api(req,env,()=>sql,async()=>id?{id,name:id}:null,ctx);
     return res.json();
   };
   const desk=async(path,body,token='a'.repeat(64))=>{
     const req=new Request(env.ORIGIN+'/api/'+path,{method:body?'POST':'GET',headers:{origin:env.ORIGIN,
       'Content-Type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});
-    return (await api(req,env,()=>sql,async()=>null)).json();
+    return (await api(req,env,()=>sql,async()=>null,ctx)).json();
   };
   const {code}=await desk('desk/start',{});
   assert.match(code,/^[0-9A-F]{10}$/);
@@ -79,6 +65,8 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   assert.equal((await desk('desk/status')).name,'author');
   await assert.rejects(desk('queue'),{status:401});
   const submitted=await desk('desk/submit',form({...m,id:'desk.translation-test',study_language:'ja',explanation_language:'es'}));
+  assert.equal(messages.length,1);
+  assert(messages[0].text.includes(env.ORIGIN+'/admin#upload/'+submitted.id));
   const [mine]=await call('author','submissions');
   assert.equal(mine.id,submitted.id);
   assert.equal(mine.manifest.study_language,'ja');
@@ -98,6 +86,8 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   await assert.rejects(call('bob','submissions',form({...m,id:'bible.nt.nestle1904',version:'4.0.0'})),{status:409});
   assert.equal(objects.size,0);
   const a=await call('alice','submissions',form());
+  assert.equal(messages.length,2);
+  assert(messages[1].html.includes(env.ORIGIN+'/admin#upload/'+a.id));
   const path='submissions/'+a.id;
   assert.equal((await call('ed','queue')).filter(row=>row.state==='pending').length,1);
   assert.equal((await call('bob','submissions')).length,0);
@@ -152,11 +142,49 @@ test('private review, ownership, editor decisions, quotas, feedback and edition 
   await assert.rejects(call('ed','submissions/'+c.id,{...decision,sha:c.digest}),{status:403});
   await call('ed','submissions/'+c.id,{state:'withdrawn',sha:c.digest});
   assert(!objects.has('submissions/'+c.id));
-  await call(null,'feedback',{message:'Bigger Greek letters'});
-  assert.equal((await call('ed','feedback')).length,1);
+  await assert.rejects(call(null,'feedback',{message:'Bigger Greek letters',website:'spam'}),{status:400});
+  assert.equal(messages.length,4);
+  await call(null,'feedback',{message:'Bigger Greek letters',to:'invalid@example.test'});
+  const feedback=await call('ed','feedback');
+  assert.equal(feedback.length,1);
+  assert.equal(messages.length,5);
+  assert(messages[4].text.includes(env.ORIGIN+'/admin#feedback/'+feedback[0].id));
+  assert(messages[4].html.includes(env.ORIGIN+'/admin#feedback/'+feedback[0].id));
+  for(const mail of messages){
+    assert.equal(mail.to,'markus@moenig.io');
+    assert.equal(mail.from.email,'admin@notify.languageos.org');
+    assert.doesNotMatch(JSON.stringify(mail),/Bigger Greek|Gallia|Test data|example\.test\/api|invalid@/);
+  }
   await assert.rejects(call('bob','feedback'),{status:404});
   for(let i=0;i<4;i++)await call('alice','submissions',form({...m,id:'test.'+i}));
   await assert.rejects(call('alice','submissions',form({...m,id:'last'})),{status:429});
+  await Promise.all(tasks);
+  assert.equal(messages.length,9);
+  assert.equal(tasks.length,9);
+});
+
+test('mail failures never reject saved feedback and only transient failures retry',async t=>{
+  const log=t.mock.method(console,'error',()=>{});
+  const origin='https://example.test';
+  const tasks=[];
+  let sends=0;
+  const env={ORIGIN:origin,FEEDBACK_LIMIT:{limit:async()=>({success:true})},ADMIN_EMAIL:{
+    async send(){
+      sends++;
+      if(sends===1)throw Object.assign(Error(),{code:'E_RATE_LIMIT_EXCEEDED'});
+      if(sends===3)throw Object.assign(Error(),{code:'E_RECIPIENT_NOT_ALLOWED'});
+    }
+  }};
+  for(let id=1;id<=2;id++){
+    const req=new Request(origin+'/api/feedback',{method:'POST',headers:{origin,'content-type':'application/json'},
+      body:JSON.stringify({message:'Test feedback'})});
+    const result=await api(req,env,()=>async()=>[{id:String(id)}],null,{waitUntil:task=>tasks.push(task)});
+    assert.deepEqual(await result.json(),{sent:true});
+    await tasks.shift();
+  }
+  assert.equal(sends,3);
+  assert.equal(log.mock.callCount(),1);
+  assert.deepEqual(log.mock.calls[0].arguments,['Admin notification failed','feedback','2','E_RECIPIENT_NOT_ALLOWED']);
 });
 
 import {zipSync,strToU8} from 'fflate';

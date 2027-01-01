@@ -39,7 +39,7 @@ For community editions, follow the [editor checks](contributing.md#from-review-t
 
 The LanguageOS GA4 property (571870899) uses web stream 16645961503. Keep enhanced measurement off. [Website analytics](../docs/analytics.js) runs only on the production homepage, Library and download page. The `file_download` event records a desktop link click and identifies the build in `link_text` and `file_name`. GitHub counts file requests separately, including automated downloads. Neither metric establishes successful installs.
 
-The Worker uses Cloudflare’s `request.cf.country` for the regional default. The uncached `/api/analytics-policy` response contains only the mode. US visitors can opt out in the footer. Other regions and unknown locations require opt-in. A regional default is never saved as a visitor’s choice. Global Privacy Control, Do Not Track and a saved decline override the regional default. [Privacy](https://languageos.org/privacy#analytics) lets visitors change their choice without loading Google. Review the policy before extending opt-out to another region.
+The site loads the Google tag directly without a regional lookup or banner. A saved opt-out, Global Privacy Control or Do Not Track disables analytics. [Privacy](https://languageos.org/privacy#analytics) lets visitors change their browser preference without loading Google.
 
 The [website](https://languageos.org/) runs on the `languageos` Worker. DirectNIC is the registrar. Cloudflare hosts DNS and manages the certificates and records for both Worker custom domains in [portal.jsonc](../backend/portal.jsonc). Use `https://languageos.org` as the Neon Auth trusted origin. The website redirects links from `www` and the original Workers address to the HTTPS root domain with the same path and query. Forms and uploads only accept same-origin requests on that root domain. Browser storage and cookies belong to each origin, so saved web passages and contributor sessions do not transfer between hosts. Desktop notes and downloads are unaffected.
 
@@ -58,6 +58,14 @@ node site-smoke.mjs
 ```
 
 The smoke test uses Chrome. It checks the published layout, catalog coverage, edition navigation, a package digest, sample interaction and anonymous access restrictions, then intercepts account and submission traffic in the test browser. It sends no emails or contributions. Verify real signup, code delivery, password reset and an approved human-authored contribution before an open contributor launch.
+
+### Admin email notifications
+
+The portal sends an alert to `markus@moenig.io` after it saves a website or Desk submission or a website feedback message. Cloudflare Email Sending must be active for `notify.languageos.org` and the destination must be verified. The `ADMIN_EMAIL` binding in [portal.jsonc](../backend/portal.jsonc) restricts delivery to that address. No email API key is required.
+
+The email links to the item in [Library Admin](https://languageos.org/admin). The link carries an item ID and requires editor access. Contributor details, submitted files and feedback stay out of the email. The Feedback view lists the latest 200 messages.
+
+The Worker sends in the background and retries explicit temporary errors twice. A permanent failure leaves the item in Admin and logs `Admin notification failed` with its type, ID and error code. Check Cloudflare Email Sending activity for delivery status. Run `npm test` and `node admin-smoke.mjs` in `backend/` after building the website to exercise notifications and links without sending real email.
 
 The [initial setup](../backend/portal-setup.mjs) created the [community tables](../backend/portal.sql), [limited login](../backend/portal-grants.sql) and Worker secret `PORTAL_DATABASE`. Use the normal deploy command above to preserve the secret. The private `languageos-submissions` R2 bucket is separate from staging and public distribution. Only verified Neon Auth sessions can submit. The preview uses Neon’s shared test mail service. Configure a production sender following the [Neon Auth checklist](https://neon.com/docs/auth/production-checklist) before broad recruitment. If the hostname changes, update the trusted origin in Neon Auth, Worker configuration, social preview URL, smoke test and public links.
 

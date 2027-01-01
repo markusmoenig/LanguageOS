@@ -124,6 +124,10 @@ async function refresh(){
     form.hidden=false;$('#workspace').hidden=$('#logout').hidden=true;
     enter((params.get('desk')||params.get('account'))==='signup'?'signup':'login');return;
   }
+  if(me.editor&&params.get('returnTo')==='admin'){
+    location.replace('/admin'+location.hash);
+    return;
+  }
   pair.hidden=!params.has('desk');
   form.hidden=true;$('#workspace').hidden=$('#logout').hidden=false;
   const who=$('#identity');who.replaceChildren();

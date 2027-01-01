@@ -8,17 +8,19 @@ const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
   const p=await browser.newPage({viewport:{width:1380,height:950}});
   const errors=[];
-  await p.setExtraHTTPHeaders({DNT:'1'});
+  // Verify direct startup without adding test traffic to GA.
+  const tags=[];
   await p.route('https://www.googletagmanager.com/**',route=>{
-    errors.push('Unexpected Google tag with Do Not Track enabled');
-    return route.abort();
+    tags.push(route.request().url());
+    return route.fulfill({contentType:'text/javascript',body:''});
   });
   p.setDefaultTimeout(9000);
   p.on('pageerror',e=>{console.warn(e.message);errors.push(e.message);});
   p.on('response',res=>{if(res.url().includes('/api/'))console.log(res.status(),new URL(res.url()).pathname);});
-  const analyticsPolicy=p.waitForResponse(res=>res.url()===url+'/api/analytics-policy');
   await p.goto(url);
-  assert.deepEqual(await (await analyticsPolicy).json(),{mode:'off'});
+  await p.waitForLoadState('networkidle');
+  assert.deepEqual(tags,['https://www.googletagmanager.com/gtag/js?id=G-REG0NW22SY']);
+  assert.equal(await p.locator('.analytics-choice').count(),0);
   await p.screenshot({path:'../target/portal.png'});
   await p.waitForSelector('.resource');
   assert.match(await p.innerText('.hero .eyebrow'),/free and open source/i);
